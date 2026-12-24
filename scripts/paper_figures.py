@@ -111,11 +111,16 @@ METRICS = ["auc", "tpr_at_fpr_0.01"]
 # the TabPFN release at 0.72 AUC where MeLoMIA-TabPFN reads BRCA's at 0.96, so
 # the column would have understated TabPFN badly.  melomia_tabpfn is building
 # for GTEx, MSCCR and ALS (scripts/queue_melomia_tabpfn_new.sh); melomia_tabsyn
-# is not built for any of the three.  Drop each pair from this set when both of
-# its MeLoMIA backends have five splits, and empty the set when all of them do.
+# is not built for any of the three and will not be (Steven, 2026-12-24: ~60
+# GPU-hours a cohort), so `cells` falls the TabSyn column back to MeLoMIA-ND.
+#
+# That leaves only TabPFN to wait for, and only until melomia_tabpfn lands:
+# GTEx's TabSyn column is reported now on the fallback, and MSCCR's and ALS's
+# five splits are still building.  Drop each pair once its column can be filled,
+# and empty the set when all of them can.
 NOT_IN_PAPER = {("MSCCR", TABSYN), ("MSCCR", "tabpfn"),
                 ("ALS", TABSYN), ("ALS", "tabpfn"),
-                ("GTEX", TABSYN), ("GTEX", "tabpfn")}
+                ("GTEX", "tabpfn")}
 
 
 def load_runs() -> pd.DataFrame:
@@ -154,7 +159,19 @@ def cells(df) -> pd.DataFrame:
             mine = {r["row"]: r for r in rows if r["dataset"] == ds and r["generator"] == g
                     and r["group"] == "ours"}
             for name in MAIN_OURS:
-                src = MELOMIA_BACKEND.get(g, MELOMIA_DEFAULT) if name == "MeLoMIA" else name
+                if name == "MeLoMIA":
+                    # The generator's own family where that version exists for this
+                    # cohort, and the diffusion backend otherwise (Steven, 2026-12-24),
+                    # as the paper already does for MVN and DP-PGM.  Falling back
+                    # rather than dropping the row matters: without it a cohort with
+                    # no melomia_tabsyn / melomia_tabpfn loses the whole MeLoMIA row
+                    # of that column.  `backend` records which one filled the cell,
+                    # so a caption can name the fallbacks.
+                    src = MELOMIA_BACKEND.get(g, MELOMIA_DEFAULT)
+                    if src not in mine:
+                        src = MELOMIA_DEFAULT
+                else:
+                    src = name
                 if src in mine:
                     rows.append(dict(mine[src], row=name, group="main", backend=src))
             c = cell(df, ds, g, REDSIGMA)
@@ -607,6 +624,20 @@ def latex_grid(c: pd.DataFrame,
         sd = d.auc_sd.max()
         lines.append(f"% largest split-to-split SD of AUC in {ds}: {sd:.3f}")
     return "\n".join(lines)
+
+
+def melomia_fallbacks(c: pd.DataFrame) -> str:
+    """The main-text MeLoMIA cells filled by the diffusion backend because the
+    generator's own family has no version on that cohort.  Write the figure's
+    caption from this rather than by hand."""
+    m = c[(c.row == "MeLoMIA") & (c.group == "main")]
+    out = []
+    for _, r in m.iterrows():
+        want = MELOMIA_BACKEND.get(r.generator)
+        if want and r.backend != want:
+            out.append(f"{COHORTS[r.dataset]} / {GENERATORS[r.generator]}: {want} not built, "
+                       f"{r.backend} used ({r.auc:.3f})")
+    return "\n".join(out) or "none: every cell has its own family's version"
 
 
 def main() -> None:

@@ -155,9 +155,13 @@ TCGA-COMBINED.  `configs/experiments/melomia_tabpfn_{mscr,als,gtex}.yaml` and
 (cross-fitted pool terms plus 30 truncated TabPFN shadow releases, about 9 GPU-
 minutes for the pool and a few hours for the shadows) is built once by
 `--prepare-only`, which needs no target, and then serves all five splits and
-every generator.  `melomia_tabsyn` is **not** built for this cohort: its stack
-is roughly 60 GPU-hours and 15 GB, so the TabSyn column's MeLoMIA row stays
-empty until that is run.
+every generator.  `melomia_tabsyn` is **not** built for this cohort and will not
+be: its stack is roughly 60 GPU-hours and 15 GB, and Steven's call (2026-12-24)
+is to fall back instead.  `cells` in `scripts/paper_figures.py` therefore fills
+a MeLoMIA cell with the diffusion backend when the generator's own family has no
+version on the cohort, as the paper already does for MVN and DP-PGM, and records
+which backend filled it; `paper_figures.melomia_fallbacks()` lists them, and the
+main-text figure's caption should be written from that list rather than by hand.
 
 ## Results
 
