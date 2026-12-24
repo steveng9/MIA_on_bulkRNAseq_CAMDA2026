@@ -5,9 +5,12 @@
 # memory_saving_mode="auto" shrinks its batches when the card is busy, so it
 # tolerates us starting beside it; the reverse does not hold.
 cd ~/MIA_on_bulkRNAseq_CAMDA2026
-need=25000          # MiB free on GPU 0, twice in a row, 5 min apart
+# 35 GB, three checks 5 min apart.  A TabSyn fit needs about 11 GB and is NOT
+# adaptive, so it must not start into a card that MeLoMIA-TabPFN is about to
+# grow back into; TabPFN itself shrinks to fit, so the asymmetry is deliberate.
+need=35000
 ok=0
-while [ $ok -lt 2 ]; do
+while [ $ok -lt 3 ]; do
   free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 0)
   if [ "${free:-0}" -ge "$need" ]; then ok=$((ok + 1)); else ok=0; fi
   sleep 300
