@@ -1,0 +1,24 @@
+# ALS (GSE153960, NYGC ALS Consortium): 999 postmortem CNS samples from 295
+# donors sequenced on NovaSeq, in the October 2020 release.  The paper's fifth
+# cohort and its rare-disease one (ALS: about 5 per 100,000), added 2026-12-24
+# at Steven's advisor's request.  978 landmark genes, the challenge's VST
+# recipe, the diagnostic group as the class.
+#
+# Donors are deceased: worth a sentence where the cohort is introduced and a
+# footnote elsewhere, no more.  Membership still bears on living relatives
+# (ALS has familial forms), but postmortem tissue is outside HIPAA's and the
+# GDPR's protection of living persons, so this cohort is not evidence of a
+# direct harm to the people in it.
+#
+# Donors are the unit: reference donors are drawn first, then one CNS region is
+# reserved per multi-region candidate donor as a donor-linked probe
+# (ALS_extras_vst.tsv), and the five splits are a donor-grouped 5-fold
+# partition of the rest.  625 candidates against 978 genes makes this the one
+# cohort with fewer training samples than genes.  Counts are RSEM expected
+# counts, not the challenge's STAR counts.  Built by
+# scripts/external/als_prepare.py.
+expression: ~/data/GSE153960/processed/ALS_candidates_vst.tsv
+labels: ~/data/GSE153960/processed/ALS_meta.csv
+label_col: diagnosis
+reference: ~/data/GSE153960/processed/ALS_reference_vst.tsv
+splits: ~/data/GSE153960/processed/ALS_splits.yaml

@@ -1,0 +1,18 @@
+# MSCCR (GSE193677): 2,490 endoscopic intestinal biopsies from 1,162 adults in
+# the Mount Sinai Crohn's and Colitis Registry -- Crohn's disease, ulcerative
+# colitis or neither.  The paper's fourth cohort, added 2026-12-24 for Hakime's
+# several-samples-per-donor review point and to cover biology that is neither
+# tumour (TCGA) nor healthy baseline (GTEx).  978 landmark genes, the
+# challenge's VST recipe, disease x endoscopic inflammation as the class.
+#
+# Donors are the unit.  962 participants gave two or more biopsies, so one
+# biopsy of each is reserved as a donor-linked probe and never shown to a
+# generator (MSCCR_extras_vst.tsv); the reference set is whole donors (16%, as
+# COMBINED); the five splits are a donor-grouped 5-fold partition of the rest,
+# so no donor has biopsies on both sides.  Built by
+# scripts/external/mscr_prepare.py.
+expression: ~/data/GSE193677/processed/MSCCR_candidates_vst.tsv
+labels: ~/data/GSE193677/processed/MSCCR_meta.csv
+label_col: disease_state
+reference: ~/data/GSE193677/processed/MSCCR_reference_vst.tsv
+splits: ~/data/GSE193677/processed/MSCCR_splits.yaml

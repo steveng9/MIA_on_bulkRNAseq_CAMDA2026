@@ -23,8 +23,14 @@ legacy_exact_n`, our earlier stand-in built from Steven's StratHiM-PGM fork
 
 The code below mirrors `PGG_PGM_DataGenerator.discretize / label / train /
 generate / dediscretize` line for line; only the file I/O is replaced by the
-`fit(X, y)` interface.  PRO-GENE-GEN ships its own (older) `mbi`, which is put
-first on sys.path; build pgg targets in their own process.
+`fit(X, y)` interface.  The one deliberate departure is the `bin_mean`
+parameter (2026-12-24), which exposes an off-by-one in the submission's
+fallback bin mean -- see `_empty_bin_mean`.  It defaults to `as_released`, so
+every cohort the challenge covers is unchanged; only a cohort with an empty
+third bin needs `pgg@bin_mean=corrected`.
+
+PRO-GENE-GEN ships its own (older) `mbi`, which is put first on sys.path; build
+pgg targets in their own process.
 """
 
 from __future__ import annotations
@@ -71,11 +77,50 @@ class PGGGenerator(Generator):
     epsilon: float = 10.0
     delta: float = 1e-5
     iterations: int = 10000
+    # Fallback bin mean for a bin no training record occupies: see `_empty_bin_mean`.
+    # "as_released" keeps the winner's off-by-one, so the four cohorts the challenge
+    # covers stay bit-identical to its release; "corrected" is the intended midpoint.
+    bin_mean: str = "as_released"
 
     name = "pgg"
 
     def __post_init__(self):
         self._model = None
+
+    def _empty_bin_mean(self, q: np.ndarray, b: int, col: str) -> float:
+        """Value released for a middle bin that no training record fell into.
+
+        `np.digitize(x, q)` with q = (q25, q50, q75) puts bin b, for 0 < b < 3,
+        on [q[b-1], q[b]), so the midpoint of the bin's own interval is
+        (q[b-1] + q[b]) / 2.  The winning submission writes (q[b] + q[b+1]) / 2,
+        the *next* bin's interval, which is an off-by-one: at b = 2 it reads
+        q[3] of a length-3 array and raises IndexError.
+
+        A middle bin is empty only when a gene's quartiles tie (q25 == q50, so
+        nothing lands in bin 1), which happens for genes that are near-constant
+        in the cohort.  It occurs for exactly one gene in each of TCGA-BRCA,
+        TCGA-COMBINED, GTEx and MSCCR -- where b is 1, so the original code
+        returns a wrong but finite value -- and for five genes in ALS, two of
+        them with an empty bin 2, which is why ALS cannot use the released code.
+
+        The CAMDA-26 DP-PGM release was produced by this code, so reproducing
+        that release requires reproducing the off-by-one; `bin_mean` makes the
+        choice explicit and puts it in the target name and fingerprint rather
+        than leaving it to a silent branch.
+        """
+        if self.bin_mean == "corrected":
+            return float((q[b - 1] + q[b]) / 2)
+        if self.bin_mean != "as_released":
+            raise ValueError(f"bin_mean must be 'as_released' or 'corrected', "
+                             f"not {self.bin_mean!r}")
+        if b + 1 >= len(q):
+            raise IndexError(
+                f"gene {col}: bin {b} is empty and bin_mean='as_released' would read "
+                f"q[{b + 1}] of {len(q)} quartiles -- the winning submission's off-by-one. "
+                "The challenge never released this cohort, so there is no artifact to "
+                "reproduce: build it as pgg@bin_mean=corrected."
+            )
+        return float((q[b] + q[b + 1]) / 2)
 
     def fit(self, X: np.ndarray, y: np.ndarray, n_classes: int) -> "PGGGenerator":
         Private_PGM = _import_private_pgm()
@@ -102,7 +147,7 @@ class PGGGenerator(Generator):
                     elif b == self.num_bins - 1:
                         m = (np.max(data_copy[col]) + q[-1]) / 2
                     else:
-                        m = (q[b] + q[b + 1]) / 2
+                        m = self._empty_bin_mean(q, b, col)
                 means.append(m)
             self.mean_dict[col] = np.asarray(means)
         self._cols = cols

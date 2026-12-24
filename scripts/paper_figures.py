@@ -43,7 +43,8 @@ from mia import runs as R  # noqa: E402
 
 OUT = ROOT / "paper" / "Fig"
 
-COHORTS = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx"}
+COHORTS = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx",
+           "MSCCR": "MSCCR", "ALS": "ALS"}
 
 TABSYN = ("tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,"
           "preprocess=clip:0.001:0.999+standard")
@@ -95,9 +96,13 @@ METRICS = ["auc", "tpr_at_fpr_0.01"]
 
 
 # Generators run on a cohort that the paper does not yet report there.  GTEx
-# TabSyn and TabPFN exist (2026-11) but have no MeLoMIA runs; the draft says they
-# are TCGA-only.  Empty this set when the paper takes them in.
-NOT_IN_PAPER = {("GTEX", TABSYN), ("GTEX", "tabpfn")}
+# TabSyn and TabPFN came in during 2026-11 without MeLoMIA runs and were held
+# back for that reason; both MeLoMIA attacks have since been scored on them, so
+# they are reported (Steven, 2026-12-24: every cohort carries both).  MSCCR and
+# ALS are building theirs now -- drop them from this set once
+# scripts/queue_sota_new_cohorts.sh has filled all five splits, and empty it.
+NOT_IN_PAPER = {("MSCCR", TABSYN), ("MSCCR", "tabpfn"),
+                ("ALS", TABSYN), ("ALS", "tabpfn")}
 
 
 def load_runs() -> pd.DataFrame:
@@ -209,7 +214,8 @@ def heat_table(c: pd.DataFrame, dataset: str, rows=None) -> pd.DataFrame:
     return t.reindex(index=[r for r in rows if r], columns=list(GENERATORS))
 
 
-def fig_attack_grid(c: pd.DataFrame, cohorts=("BRCA", "COMBINED", "GTEX"), rows=None,
+def fig_attack_grid(c: pd.DataFrame, cohorts=("BRCA", "COMBINED", "GTEX", "MSCCR", "ALS"),
+                    rows=None,
                     name="attack_grid", width=3.5, gens=None) -> None:
     """One panel per cohort, stacked; a generator that was not built for a cohort
     (TabSyn and TabPFN on GTEx) and a backend that was not run leave an empty cell."""
@@ -553,7 +559,8 @@ def fig_epsilon(name="epsilon_curve") -> None:
 
 
 # ---- Table: AUC and TPR of every attack, for the appendix ------------------------
-def latex_grid(c: pd.DataFrame, cohorts=("BRCA", "COMBINED", "GTEX")) -> str:
+def latex_grid(c: pd.DataFrame,
+               cohorts=("BRCA", "COMBINED", "GTEX", "MSCCR", "ALS")) -> str:
     """Body rows of the extended table: 'AUC / TPR at 1% FPR' per cell.
 
     The generic row is the generic attack with the highest AUC, with its own TPR.

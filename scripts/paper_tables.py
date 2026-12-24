@@ -40,7 +40,8 @@ PGM = "pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16"
 GEN = {"mvn": "MVN", "cvae": "CVAE", "nd": "NoisyDiffusion", TABSYN: "TabSyn", "tabpfn": "TabPFN",
        "pgg": "DP-PGM (challenge)", PGM: "DP-PGM (corrected)"}
 DP = {"pgg", PGM}
-COHORT = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx"}
+COHORT = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx",
+          "MSCCR": "MSCCR", "ALS": "ALS"}
 
 
 def f2(v, d=2):
@@ -56,12 +57,16 @@ def fidelity() -> pd.DataFrame:
         fid_splits=("split", "nunique"))
 
 
-def bio(lfc=0.0, cutoff=0.5) -> pd.DataFrame:
-    b = pd.read_csv(RES / "bio.csv")
-    b = b[(b.lfc == lfc) & (b.cutoff == cutoff)]
-    return b.groupby(["dataset", "generator"])[
-        ["de_tpr", "de_precision", "de_fpr", "coex_recall", "coex_precision",
-         "coex_edges_real", "coex_edges_syn", "n"]].mean()
+def bio(delta_vst=0.5, cutoff=0.5) -> pd.DataFrame:
+    """DE recovery and co-expression at the thresholds Hakime asked us to report
+    (2026-12): a shift of 0.5 in VST units, Pearson 0.5, both as in the Genome
+    Biology paper.  bio(0.0) and bio(cutoff=0.3) give the supplement's rows."""
+    b = pd.read_csv(RES / "bio.csv").rename(columns={"lfc": "delta_vst"})
+    b = b[(b.delta_vst == delta_vst) & (b.cutoff == cutoff)]
+    cols = ["de_tpr", "de_precision", "de_fpr", "coex_recall", "coex_precision",
+            "coex_edges_real", "coex_edges_syn", "n"]
+    cols += [c for c in ("coex_edges_false", "coex_false_rate") if c in b.columns]
+    return b.groupby(["dataset", "generator"])[cols].mean()
 
 
 def exposure() -> pd.DataFrame:
@@ -100,6 +105,8 @@ def quality(cohorts=("BRCA",), extra=("COMBINED",)) -> None:
                 else:
                     cells += ["--", "--"]
             print("  " + " & ".join(cells) + " \\\\")
+        if (ds, "real_heldout") not in b.index:
+            continue          # cohort not scored yet (new cohort still building)
         q = b.loc[(ds, "real_heldout")]
         print("  \\midrule")
         print("  Real held-out donors & & & & & "
@@ -116,21 +123,63 @@ def quality_all() -> None:
 
 
 def bio_table() -> None:
-    a, s = bio(0.0, 0.5), bio(1.0, 0.7)
+    """The main-text DE and co-expression table, at Hakime's thresholds (2026-12).
+
+    Differential expression at a shift of 0.5 in VST units -- the benchmark calls
+    this a log fold change, but the release is VST-transformed, so the threshold
+    is a shift in VST units, not a ratio of counts.  Co-expression at Pearson 0.5
+    as the headline, with 0.3 beside it, both as in the Genome Biology paper.
+    Spurious edges (an edge the real data does not have) are reported next to the
+    edge count, because the generator with the best recall is the one that draws
+    the most of them.  bio_supplement() has the other thresholds.
+    """
+    a, s = bio(0.5, 0.5), bio(0.5, 0.3)
     for ds in COHORT:
+        if (ds, "real_heldout") not in a.index:
+            continue
         print(f"  \\multicolumn{{9}}{{l}}{{\\emph{{{COHORT[ds]}}} "
               f"({a.loc[(ds, 'real_heldout')].coex_edges_real:,.0f} real edges at 0.5, "
-              f"{s.loc[(ds, 'real_heldout')].coex_edges_real:,.0f} at 0.7)}} \\\\")
+              f"{s.loc[(ds, 'real_heldout')].coex_edges_real:,.0f} at 0.3)}} \\\\")
         for g, name in list(GEN.items()) + [("real_heldout", "Real held-out donors")]:
             if (ds, g) not in a.index:
                 continue
             x, y = a.loc[(ds, g)], s.loc[(ds, g)]
             nb = pd.read_csv(RES / "bio.csv").query("dataset == @ds and generator == @g").split.nunique()
             star = STAR if g != "real_heldout" and 0 < nb < 5 else ""
-            print(f"  {name}{star} & {f2(x.de_tpr)} & {f2(x.de_precision)} & {f2(y.de_tpr)} & "
-                  f"{f2(y.de_precision)} & {f2(x.coex_recall)} & {f2(x.coex_precision)} & "
-                  f"{x.coex_edges_syn:,.0f} & {f2(y.coex_recall)} & {f2(y.coex_precision)} \\\\")
+            print(f"  {name}{star} & {f2(x.de_tpr)} & {f2(x.de_precision)} & "
+                  f"{f2(x.coex_recall)} & {f2(x.coex_precision)} & "
+                  f"{x.coex_edges_syn:,.0f} & {x.coex_edges_false:,.0f} & "
+                  f"{f2(y.coex_recall)} & {f2(y.coex_precision)} \\\\")
         print("  \\midrule")
+
+
+def bio_supplement() -> None:
+    """The thresholds Hakime asked us to move to the supplement (2026-12), as two
+    blocks: differential expression at every shift we scored, and co-expression at
+    every cutoff but the main text's 0.5.  A cutoff of 0.0 keeps every positively
+    correlated pair, so it is a sanity check rather than a network."""
+    rows = [(ds, g, name) for ds in COHORT
+            for g, name in list(GEN.items()) + [("real_heldout", "Real held-out donors")]]
+
+    print("%% ---- DE recovery: TPR / precision at each shift in VST units")
+    tabs = {d: bio(d, 0.5) for d in (0.0, 0.5, 1.0)}
+    for ds, g, name in rows:
+        if (ds, g) not in tabs[0.5].index:
+            continue
+        cells = [f"{f2(tabs[d].loc[(ds, g)].de_tpr)} & {f2(tabs[d].loc[(ds, g)].de_precision)}"
+                 for d in (0.0, 0.5, 1.0)]
+        print(f"  {COHORT[ds]} & {name} & " + " & ".join(cells) + " \\\\")
+
+    print("%% ---- co-expression: recall / precision / spurious edges at each cutoff")
+    tabs = {c: bio(0.5, c) for c in (0.0, 0.3, 0.7)}
+    for ds, g, name in rows:
+        if (ds, g) not in tabs[0.3].index:
+            continue
+        cells = []
+        for c in (0.0, 0.3, 0.7):
+            x = tabs[c].loc[(ds, g)]
+            cells.append(f"{f2(x.coex_recall)} & {f2(x.coex_precision)} & {x.coex_edges_false:,.0f}")
+        print(f"  {COHORT[ds]} & {name} & " + " & ".join(cells) + " \\\\")
 
 
 def _mean(csv, where: dict, value="auc"):
@@ -347,7 +396,7 @@ def preprocess() -> None:
                       f"{f2(v('mahalamia', tpr))} & {f2(v('redsigma'))} & {f2(v('generic_gan_leaks'))} \\\\")
 
 
-TABLES = {"genes_needed": genes_needed, "quality": quality, "quality_all": quality_all, "bio": bio_table, "aux": aux,
+TABLES = {"genes_needed": genes_needed, "quality": quality, "quality_all": quality_all, "bio": bio_table, "bio_supplement": bio_supplement, "aux": aux,
           "candidates": candidates, "genes": genes, "donor": donor, "tissue": tissue,
           "epsilon": epsilon, "preprocess": preprocess}
 
