@@ -12,8 +12,19 @@ generator change replaces that generator's rows and leaves the rest alone.
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
+
+# Cap the OpenMP pool before sklearn is imported.  Every metric here fits a
+# HistGradientBoostingClassifier, whose OpenMP barriers spin-wait, so putting 24
+# threads inside a 24-logical-core cpuset that already holds four other jobs is
+# pathological: one fit measured 6.9 s unpinned and over 120 s pinned to
+# queue_mscr.sh's `taskset -c 12-23,36-47` with OMP_NUM_THREADS=24 (2026-12-24).
+# The fits are small, so few threads cost almost nothing: 9.1 s at four threads
+# unpinned.  Callers that mean it can set CAMDA_FIDELITY_THREADS.
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ[_v] = os.environ.get("CAMDA_FIDELITY_THREADS", "4")
 
 import numpy as np
 import pandas as pd
