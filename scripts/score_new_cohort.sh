@@ -4,7 +4,11 @@
 # the two MeLoMIA attacks, fidelity, and the MahalaMIA ablation.
 #
 #   bash scripts/score_new_cohort.sh MSCCR mvn cvae nd
+#   ATTACKS=melomia_nd bash scripts/score_new_cohort.sh ALS mvn cvae nd
 #   bash scripts/score_new_cohort.sh ALS "tabsyn@class_freq=..." tabpfn
+#
+# ATTACKS picks which MeLoMIA attacks to score (default both), so a cohort whose
+# queue has already scored MeLoMIA-CVAE is not scored for it twice.
 #
 # Run one at a time: eval_fidelity.py and mahalamia_ablation.py each
 # read-modify-write a shared CSV, so two of these at once would lose rows.
@@ -30,7 +34,7 @@ ABL=()                       # the ablation's generators: everything but the DP 
 for g in "$@"; do case $g in pgg*|pgm*) ;; *) ABL+=("$g") ;; esac; done
 tag=$(echo "$*" | tr -cd 'a-z0-9 ' | tr ' ' '-' | cut -c1-40)
 
-for a in melomia_cvae melomia_nd; do
+for a in ${ATTACKS:-melomia_cvae melomia_nd}; do
   MIA_N_JOBS=6 run $PY -W ignore scripts/run_experiment.py \
     configs/experiments/melomia_prc_$CFG.yaml --only $a --generators "$@" \
     > $L/${a}_$tag.log 2>&1

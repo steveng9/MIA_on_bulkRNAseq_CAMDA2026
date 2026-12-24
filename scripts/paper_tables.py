@@ -37,9 +37,10 @@ RES = ROOT / "results"
 TABSYN = ("tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,"
           "preprocess=clip:0.001:0.999+standard")
 PGM = "pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16"
+PGG_ALS = "pgg@bin_mean=corrected"      # ALS only: see mia/generators/pgg.py
 GEN = {"mvn": "MVN", "cvae": "CVAE", "nd": "NoisyDiffusion", TABSYN: "TabSyn", "tabpfn": "TabPFN",
-       "pgg": "DP-PGM (challenge)", PGM: "DP-PGM (corrected)"}
-DP = {"pgg", PGM}
+       "pgg": "DP-PGM (challenge)", PGG_ALS: "DP-PGM (challenge)", PGM: "DP-PGM (corrected)"}
+DP = {"pgg", PGG_ALS, PGM}
 COHORT = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx",
           "MSCCR": "MSCCR", "ALS": "ALS"}
 

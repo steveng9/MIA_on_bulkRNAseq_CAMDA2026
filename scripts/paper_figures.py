@@ -49,6 +49,7 @@ COHORTS = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx",
 TABSYN = ("tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,"
           "preprocess=clip:0.001:0.999+standard")
 PGM = "pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16"
+PGG_ALS = "pgg@bin_mean=corrected"
 GENERATORS = {  # target name -> label, in the order of the figures
     "mvn": "MVN",
     "cvae": "CVAE",
@@ -57,8 +58,12 @@ GENERATORS = {  # target name -> label, in the order of the figures
     "tabpfn": "TabPFN",
     PGM: "DP-PGM",
     "pgg": "DP-PGM (challenge)",
+    # ALS is built with the submission's empty-bin mean corrected, because an
+    # empty top bin makes the original read past the end of its quantile array
+    # and the challenge never released an ALS target (mia/generators/pgg.py).
+    PGG_ALS: "DP-PGM (challenge)",
 }
-DP = {"pgg", PGM}
+DP = {"pgg", PGG_ALS, PGM}
 # The main text shows one DP graphical model, the one that is private end to end;
 # the challenge's implementation ("pgg") is in the supplement's figures and tables.
 MAIN_GENERATORS = [g for g in GENERATORS if g != "pgg"]
