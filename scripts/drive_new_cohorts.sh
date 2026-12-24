@@ -47,9 +47,13 @@ stamp "MeLoMIA-ND and fidelity scored for the challenge generators"
 # ---- stage 3: the SOTA generators, each cohort as its five splits land
 for ds in MSCCR ALS; do
   for g in "$TS" tabpfn; do
+    # Give up only when NO sota worker is left running.  Do not test the
+    # "worker done" stamp: the workers claim units with mkdir, so whichever one
+    # runs out of claimable units stamps it first while the other is still
+    # building, and a stamp test would skip a generator that was on its way.
     until built "$ds" "$g" 1 2 3 4 5; do
-      grep -q "worker done" logs/sota_new/progress.log 2>/dev/null && \
-        { stamp "$ds $g: workers finished without five splits, skipping"; break; }
+      pgrep -f "bash scripts/queue_sota_new_cohorts.sh" > /dev/null 2>&1 || \
+        { stamp "$ds ${g%%@*}: no sota worker running and five splits never landed, skipping"; break; }
       sleep 300
     done
     built "$ds" "$g" 1 2 3 4 5 || continue
@@ -61,3 +65,16 @@ done
 # ---- stage 4: the shared-CSV pass
 bash scripts/finish_new_cohorts.sh
 stamp "DRIVE_DONE"
+
+# ---- stage 5: regenerate the tables once MeLoMIA-TabPFN has the two new
+# cohorts.  That queue is independent and slower than this one, so stage 4
+# necessarily renders without its rows; this second render picks them up.  It
+# waits for the MSCCR + ALS stamp, not the final one, because GTEx's stack runs
+# for days behind them and nothing here should block on it.
+wait_for logs/melomia_tabpfn_new/queue.log MELOMIA_TABPFN_NEW_COHORTS_DONE
+stamp "MeLoMIA-TabPFN has MSCCR and ALS; re-rendering the tables and figures"
+PY=/home/golobs/miniconda3/envs/recon_/bin/python
+$PY -W ignore scripts/paper_tables.py       > $L/tables_with_tabpfn.log  2>&1
+$PY -W ignore scripts/paper_figures.py      > $L/figures_with_tabpfn.log 2>&1
+$PY -W ignore scripts/paper_figures.py --latex > $L/grid_with_tabpfn.tex 2>&1
+stamp "DRIVE_DONE_WITH_TABPFN"
