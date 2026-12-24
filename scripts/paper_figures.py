@@ -100,14 +100,22 @@ GENERIC_LABELS = {"mc": "MC", "gan_leaks": "GAN-leaks", "conf_lr": "Conf-LR",
 METRICS = ["auc", "tpr_at_fpr_0.01"]
 
 
-# Generators run on a cohort that the paper does not yet report there.  GTEx
-# TabSyn and TabPFN came in during 2026-11 without MeLoMIA runs and were held
-# back for that reason; both MeLoMIA attacks have since been scored on them, so
-# they are reported (Steven, 2026-12-24: every cohort carries both).  MSCCR and
-# ALS are building theirs now -- drop them from this set once
-# scripts/queue_sota_new_cohorts.sh has filled all five splits, and empty it.
+# Generators run on a cohort that the paper does not yet report there.
+#
+# A TabSyn or TabPFN column needs its FAMILY-MATCHED MeLoMIA backend, because
+# MELOMIA_BACKEND above accepts only that one and `cell` drops a row it cannot
+# fill -- so the column loses its whole MeLoMIA row rather than falling back.
+# GTEx TabSyn and TabPFN do have melomia_nd and melomia_cvae runs, which is why
+# they were briefly let into the table on 2026-12-24; that was wrong.  Neither
+# melomia_tabsyn nor melomia_tabpfn has ever run on GTEx, and MeLoMIA-ND reads
+# the TabPFN release at 0.72 AUC where MeLoMIA-TabPFN reads BRCA's at 0.96, so
+# the column would have understated TabPFN badly.  melomia_tabpfn is building
+# for GTEx, MSCCR and ALS (scripts/queue_melomia_tabpfn_new.sh); melomia_tabsyn
+# is not built for any of the three.  Drop each pair from this set when both of
+# its MeLoMIA backends have five splits, and empty the set when all of them do.
 NOT_IN_PAPER = {("MSCCR", TABSYN), ("MSCCR", "tabpfn"),
-                ("ALS", TABSYN), ("ALS", "tabpfn")}
+                ("ALS", TABSYN), ("ALS", "tabpfn"),
+                ("GTEX", TABSYN), ("GTEX", "tabpfn")}
 
 
 def load_runs() -> pd.DataFrame:

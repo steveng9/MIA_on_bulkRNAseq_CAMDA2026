@@ -116,6 +116,26 @@ one CSV covering every cohort, so they must not run while `queue_als.sh` is
 also finishing: `scripts/finish_new_cohorts.sh` is the single pass that covers
 both new cohorts.
 
+### MeLoMIA's family-matched versions
+
+A TabSyn or TabPFN column needs MeLoMIA with *that family's* shadows.
+`MELOMIA_BACKEND` in `scripts/paper_figures.py` maps `tabsyn` to
+`melomia_tabsyn` and `tabpfn` to `melomia_tabpfn` and accepts nothing else, so
+a cohort without those two attacks loses the whole MeLoMIA row of those
+columns rather than falling back to MeLoMIA-ND.  The fallback would understate
+the leak anyway: on GTEx, MeLoMIA-ND reads the TabPFN release at 0.72 AUC,
+where MeLoMIA-TabPFN reads TCGA-BRCA's at 0.96.
+
+`melomia_tabpfn` (Daniil Filienko's design) had only ever run on TCGA-BRCA and
+TCGA-COMBINED.  `configs/experiments/melomia_tabpfn_{mscr,als,gtex}.yaml` and
+`scripts/queue_melomia_tabpfn_new.sh` add it here: per cohort, the stack
+(cross-fitted pool terms plus 30 truncated TabPFN shadow releases, about 9 GPU-
+minutes for the pool and a few hours for the shadows) is built once by
+`--prepare-only`, which needs no target, and then serves all five splits and
+every generator.  `melomia_tabsyn` is **not** built for this cohort: its stack
+is roughly 60 GPU-hours and 15 GB, so the TabSyn column's MeLoMIA row stays
+empty until that is run.
+
 ## Results
 
 (To be filled in as the queue completes — see `logs/mscr/progress.log` and the
