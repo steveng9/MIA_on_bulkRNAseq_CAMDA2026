@@ -154,7 +154,8 @@ def one(job) -> list:
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--datasets", nargs="+", default=["BRCA", "COMBINED", "GTEX", "MSCCR"])
+    p.add_argument("--datasets", nargs="+",
+                   default=["BRCA", "COMBINED", "GTEX", "MSCCR", "ALS"])
     p.add_argument("--generators", nargs="+", default=GENERATORS)
     p.add_argument("--splits", nargs="+", type=int, default=[1, 2, 3, 4, 5])
     p.add_argument("--delta-vst", nargs="+", type=float, default=[0.5, 0.0, 1.0],
