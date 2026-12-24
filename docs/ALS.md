@@ -139,6 +139,23 @@ Run them once both queues have stamped done, with
 TabSyn and TabPFN are built by `scripts/queue_sota_new_cohorts.sh`, one worker
 per GPU, and scored by `scripts/score_new_cohort.sh ALS <generator>`.
 
+### A trap in the queue's `await`
+
+`await <generator> [pids...]` waits for the PIDs it is given, then builds
+whatever is still missing.  Only the first call is given the PIDs of builders
+started outside the queue (`await mvn $WAIT_TARGETS`), so a later call such as
+`await "$PGG"` checks for the targets, finds them absent because those outside
+builders have not finished yet, and starts a *second*, serial build of the same
+thing.  That happened on 2026-12-24: five parallel `pgg@bin_mean=corrected`
+builds finished at 22:06, while a duplicate serial build launched at 21:12 was
+still fitting split 1 and would have run to about 00:20 and then overwritten a
+perfectly good target.  Killing it let the queue proceed within seconds, and
+the five targets were untouched (they are written only at the end of a fit).
+
+If you see two `build_targets.py` processes for one cohort and generator, that
+is this; stop the serial one.  A proper fix is to pass the outside builders'
+PIDs to every `await`, not only the first.
+
 ### MeLoMIA's family-matched versions
 
 A TabSyn or TabPFN column needs MeLoMIA with *that family's* shadows.
