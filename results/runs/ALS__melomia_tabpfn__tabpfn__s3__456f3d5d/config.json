@@ -1,0 +1,40 @@
+{
+  "run_id": "ALS__melomia_tabpfn__tabpfn__s3__456f3d5d",
+  "timestamp": "2026-12-25T15:05:18+00:00",
+  "dataset": "ALS",
+  "attack": "melomia_tabpfn",
+  "generator": "tabpfn",
+  "split": 3,
+  "tag": "g200_e2",
+  "experiment": "melomia_tabpfn_als",
+  "variant": "melomia_tabpfn_g200_raw",
+  "notes": "MeLoMIA-TabPFN: TabPFN conditional-density probe, typicality residual, LiRA on TabPFN shadows",
+  "params": {
+    "seed": 42,
+    "name": "melomia_tabpfn",
+    "n_genes": 200,
+    "gene_stride": 1,
+    "typicality": false,
+    "n_shadows": 0,
+    "shadow_folds": 5,
+    "pool_folds": 5,
+    "n_estimators": 2,
+    "attack": "melomia_tabpfn"
+  },
+  "target": {
+    "fingerprint": "c7ea50cb528c3ee5",
+    "params": {
+      "seed": 3167,
+      "device": "cuda",
+      "verbose": true,
+      "name": "tabpfn",
+      "preprocess": "none",
+      "temperature": 1.0,
+      "n_permutations": 3,
+      "n_estimators": null,
+      "model_version": "default"
+    },
+    "seed": 3167,
+    "source": "trained"
+  }
+}

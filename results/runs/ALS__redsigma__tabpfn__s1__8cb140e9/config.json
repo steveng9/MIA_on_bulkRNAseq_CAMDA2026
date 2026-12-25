@@ -1,0 +1,36 @@
+{
+  "run_id": "ALS__redsigma__tabpfn__s1__8cb140e9",
+  "timestamp": "2026-12-25T07:06:46+00:00",
+  "dataset": "ALS",
+  "attack": "redsigma",
+  "generator": "tabpfn",
+  "split": 1,
+  "tag": "auto",
+  "experiment": "paper_grid_als",
+  "variant": "redsigma",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "redsigma",
+    "rule": "auto",
+    "use_labels": false,
+    "attack": "redsigma"
+  },
+  "target": {
+    "fingerprint": "6c59df261109c7ba",
+    "params": {
+      "seed": 1167,
+      "device": "cuda",
+      "verbose": true,
+      "name": "tabpfn",
+      "preprocess": "none",
+      "temperature": 1.0,
+      "n_permutations": 3,
+      "n_estimators": null,
+      "model_version": "default"
+    },
+    "seed": 1167,
+    "source": "trained"
+  }
+}

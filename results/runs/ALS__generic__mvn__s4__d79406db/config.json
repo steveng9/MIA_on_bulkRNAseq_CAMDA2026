@@ -1,0 +1,31 @@
+{
+  "run_id": "ALS__generic__mvn__s4__d79406db",
+  "timestamp": "2026-12-24T19:30:28+00:00",
+  "dataset": "ALS",
+  "attack": "generic",
+  "generator": "mvn",
+  "split": 4,
+  "tag": "conf_rf",
+  "experiment": "paper_grid_als",
+  "variant": "generic_conf_rf",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "conf_rf",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "1f502a9fee316a65",
+    "params": {
+      "seed": 4958,
+      "device": "cuda",
+      "verbose": true,
+      "name": "mvn",
+      "noise_level": 0.7
+    },
+    "seed": 4958,
+    "source": "trained"
+  }
+}

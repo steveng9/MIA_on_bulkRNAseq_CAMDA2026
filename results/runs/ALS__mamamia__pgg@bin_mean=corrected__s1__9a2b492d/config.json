@@ -1,0 +1,45 @@
+{
+  "run_id": "ALS__mamamia__pgg@bin_mean=corrected__s1__9a2b492d",
+  "timestamp": "2026-12-24T22:08:08+00:00",
+  "dataset": "ALS",
+  "attack": "mamamia",
+  "generator": "pgg@bin_mean=corrected",
+  "split": 1,
+  "tag": "k4_1w_2w",
+  "experiment": "paper_grid_als",
+  "variant": "mamamia",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "mamamia",
+    "n_bins": 4,
+    "use_oneway": true,
+    "use_twoway": true,
+    "use_subtype_marginal": true,
+    "calibrate": true,
+    "aggregation": "ratio",
+    "dp_epsilon": null,
+    "dp_delta": 1e-05,
+    "dp_budget_weights": [
+      0.33,
+      0.67
+    ],
+    "attack": "mamamia"
+  },
+  "target": {
+    "fingerprint": "7abb6762e2ddd18c",
+    "params": {
+      "seed": 1881,
+      "device": "cuda",
+      "verbose": true,
+      "name": "pgg",
+      "epsilon": 10.0,
+      "delta": 1e-05,
+      "iterations": 10000,
+      "bin_mean": "corrected"
+    },
+    "seed": 1881,
+    "source": "trained"
+  }
+}

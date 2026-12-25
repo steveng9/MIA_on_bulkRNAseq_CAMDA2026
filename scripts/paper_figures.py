@@ -58,14 +58,23 @@ GENERATORS = {  # target name -> label, in the order of the figures
     "tabpfn": "TabPFN",
     PGM: "DP-PGM",
     "pgg": "DP-PGM (challenge)",
-    # ALS is built with the submission's empty-bin mean corrected, because an
-    # empty top bin makes the original read past the end of its quantile array
-    # and the challenge never released an ALS target (mia/generators/pgg.py).
-    PGG_ALS: "DP-PGM (challenge)",
 }
+# ALS is built with the submission's empty-bin mean corrected, because an empty
+# top bin makes the original read past the end of its quantile array and the
+# challenge never released an ALS target (mia/generators/pgg.py).  It is the same
+# generator, so it is an ALIAS of "pgg" rather than a column of its own: the two
+# names never occur for the same cohort, and giving each a column put two
+# identically headed "DP-PGM (challenge)" columns in the appendix table, each
+# blank wherever the other was filled (2026-12-25).  The fork is documented in
+# the cohort appendix, not by a duplicate column.
+ALIASES = {PGG_ALS: "pgg"}
 DP = {"pgg", PGG_ALS, PGM}
 # The main text shows one DP graphical model, the one that is private end to end;
-# the challenge's implementation ("pgg") is in the supplement's figures and tables.
+# the challenge's implementation is in the supplement's figures and tables.  Both
+# ALS's fork folds onto "pgg" in load_runs, so excluding that one name now drops
+# the challenge generator for every cohort.  Before the fold, dropping only "pgg"
+# left the main figure showing the challenge generator for ALS alone -- one lone
+# column, against the stated intent, and a KeyError in SHORT (2026-12-25).
 MAIN_GENERATORS = [g for g in GENERATORS if g != "pgg"]
 
 # Our attacks, as (attack, tag) per cohort.  MeLoMIA uses K=30 shadows on BRCA
@@ -114,19 +123,31 @@ METRICS = ["auc", "tpr_at_fpr_0.01"]
 # is not built for any of the three and will not be (Steven, 2026-12-24: ~60
 # GPU-hours a cohort), so `cells` falls the TabSyn column back to MeLoMIA-ND.
 #
-# That leaves only TabPFN to wait for, and only until melomia_tabpfn lands:
-# GTEx's TabSyn column is reported now on the fallback, and MSCCR's and ALS's
-# five splits are still building.  Drop each pair once its column can be filled,
-# and empty the set when all of them can.
-NOT_IN_PAPER = {("MSCCR", TABSYN), ("MSCCR", "tabpfn"),
-                ("ALS", TABSYN), ("ALS", "tabpfn"),
-                ("GTEX", "tabpfn")}
+# That leaves only TabPFN to wait for, and only until melomia_tabpfn lands.
+# As of 2026-12-25 MSCCR and ALS have it at the paper setting (tag
+# g200_typ_k30_e2) for all five splits, so both TabPFN columns are reported on
+# the real family-matched attack and both TabSyn columns on the MeLoMIA-ND
+# fallback, the same footing GTEx's TabSyn column has had.  `melomia_fallbacks`
+# lists every substituted cell for the caption, so the fallback is disclosed
+# rather than hidden.
+#
+# GTEx TabPFN is the last one out.  Its melomia_tabpfn stack is still building
+# (scripts/queue_melomia_tabpfn_new.sh, with a second worker in
+# scripts/queue_gtex_tabpfn_helper.sh): measured at ~33 min a shadow with 30 to
+# build, so overnight rather than the "days" first estimated.  It is held out
+# deliberately -- MeLoMIA-ND reads GTEx's TabPFN release at 0.72 where
+# MeLoMIA-TabPFN reads MSCCR's at 0.95, so publishing the fallback here would
+# understate TabPFN by a wide margin when the real number is hours away.  Empty
+# the set once that stack lands.
+NOT_IN_PAPER = {("GTEX", "tabpfn")}
 
 
 def load_runs() -> pd.DataFrame:
     df = R.load_index()
-    df = df[(df.status == "ok") & df.generator.isin(GENERATORS) & df.dataset.isin(COHORTS)]
+    known = set(GENERATORS) | set(ALIASES)
+    df = df[(df.status == "ok") & df.generator.isin(known) & df.dataset.isin(COHORTS)]
     df = df[[(d, g) not in NOT_IN_PAPER for d, g in zip(df.dataset, df.generator)]]
+    df = df.assign(generator=df.generator.replace(ALIASES))
     for m in METRICS:
         df[m] = pd.to_numeric(df[m], errors="coerce")
     df["tag"] = df["tag"].fillna("")

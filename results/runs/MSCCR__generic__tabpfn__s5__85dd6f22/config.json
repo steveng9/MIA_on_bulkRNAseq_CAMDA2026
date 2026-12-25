@@ -1,0 +1,35 @@
+{
+  "run_id": "MSCCR__generic__tabpfn__s5__85dd6f22",
+  "timestamp": "2026-12-25T15:31:49+00:00",
+  "dataset": "MSCCR",
+  "attack": "generic",
+  "generator": "tabpfn",
+  "split": 5,
+  "tag": "mc",
+  "experiment": "paper_grid_mscr",
+  "variant": "generic_mc",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "mc",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "8a11d8fdc2cec118",
+    "params": {
+      "seed": 5167,
+      "device": "cuda",
+      "verbose": true,
+      "name": "tabpfn",
+      "preprocess": "none",
+      "temperature": 1.0,
+      "n_permutations": 3,
+      "n_estimators": null,
+      "model_version": "default"
+    },
+    "seed": 5167,
+    "source": "trained"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "run_id": "ALS__mahalamia__tabpfn__s3__ce17dca0",
+  "timestamp": "2026-12-25T11:27:18+00:00",
+  "dataset": "ALS",
+  "attack": "mahalamia",
+  "generator": "tabpfn",
+  "split": 3,
+  "tag": "aux_ridge0.0001_shrink0.5",
+  "experiment": "paper_grid_als",
+  "variant": "mahalamia",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "mahalamia",
+    "use_reference": true,
+    "covariance": "ridge",
+    "ridge_alpha": 0.0001,
+    "n_components": null,
+    "drop_leading": 0,
+    "pca_basis": "synthetic",
+    "standardize": false,
+    "class_conditional": false,
+    "class_shrink": 0.5,
+    "pca_per_class": false,
+    "calibrate": true,
+    "white_box": false,
+    "model_samples": 100000,
+    "attack": "mahalamia"
+  },
+  "target": {
+    "fingerprint": "c7ea50cb528c3ee5",
+    "params": {
+      "seed": 3167,
+      "device": "cuda",
+      "verbose": true,
+      "name": "tabpfn",
+      "preprocess": "none",
+      "temperature": 1.0,
+      "n_permutations": 3,
+      "n_estimators": null,
+      "model_version": "default"
+    },
+    "seed": 3167,
+    "source": "trained"
+  }
+}

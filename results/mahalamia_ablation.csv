@@ -1,4 +1,329 @@
 dataset,generator,split,group,variant,auc,tpr_at_fpr_1,tpr_at_fpr_10
+ALS,cvae,1,covariance,$\gamma=0.1$,0.9978180438288587,0.9819277108433736,0.993975903614458
+ALS,cvae,1,covariance,$\gamma=0.25$,0.9997944534041678,0.993975903614458,1.0
+ALS,cvae,1,covariance,$\gamma=0.75$,0.9999525661701926,0.997991967871486,1.0
+ALS,cvae,1,covariance,$\gamma=0.9$,0.99993675489359,0.997991967871486,1.0
+ALS,cvae,1,default,MahalaMIA (default),0.99993675489359,0.997991967871486,1.0
+ALS,cvae,1,reference,no reference set,0.9784176074376244,0.9518072289156626,0.963855421686747
+ALS,cvae,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.9999209436169876,0.997991967871486,1.0
+ALS,cvae,1,covariance,own class only ($\gamma=0$),0.8467729184454352,0.7610441767068273,0.7730923694779116
+ALS,cvae,1,covariance,"pooled, pseudo-inverse (challenge)",0.9308256648641812,0.7871485943775101,0.8855421686746988
+ALS,cvae,1,covariance,"pooled, ridge",0.9999209436169876,0.997991967871486,1.0
+ALS,cvae,1,ridge,ridge $10^{-2}$,0.9821648799924106,0.9136546184738956,0.9678714859437751
+ALS,cvae,1,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,cvae,1,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,cvae,2,covariance,$\gamma=0.1$,0.9994433311066576,0.9899799599198396,1.0
+ALS,cvae,2,covariance,$\gamma=0.25$,0.9998727613958076,0.995991983967936,1.0
+ALS,cvae,2,covariance,$\gamma=0.75$,0.9999045710468556,0.995991983967936,1.0
+ALS,cvae,2,covariance,$\gamma=0.9$,0.9999045710468556,0.995991983967936,1.0
+ALS,cvae,2,default,MahalaMIA (default),0.9999045710468556,0.995991983967936,1.0
+ALS,cvae,2,reference,no reference set,0.987069376848936,0.9599198396793588,0.9719438877755512
+ALS,cvae,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.9999045710468556,0.995991983967936,1.0
+ALS,cvae,2,covariance,own class only ($\gamma=0$),0.8815885739733436,0.779559118236473,0.8036072144288577
+ALS,cvae,2,covariance,"pooled, pseudo-inverse (challenge)",0.8912666603047364,0.0,0.593186372745491
+ALS,cvae,2,covariance,"pooled, ridge",0.9999045710468556,0.995991983967936,1.0
+ALS,cvae,2,ridge,ridge $10^{-2}$,0.9803416356522568,0.9138276553106212,0.9559118236472944
+ALS,cvae,2,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,cvae,2,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,cvae,3,covariance,$\gamma=0.1$,0.9973762153113128,0.9900199600798404,0.996007984031936
+ALS,cvae,3,covariance,$\gamma=0.25$,0.9983903161419097,0.998003992015968,0.998003992015968
+ALS,cvae,3,covariance,$\gamma=0.75$,0.9993078359410212,0.998003992015968,0.998003992015968
+ALS,cvae,3,covariance,$\gamma=0.9$,0.9994205138110877,0.998003992015968,0.998003992015968
+ALS,cvae,3,default,MahalaMIA (default),0.998857124460756,0.998003992015968,0.998003992015968
+ALS,cvae,3,reference,no reference set,0.9899555727255168,0.9580838323353292,0.9800399201596808
+ALS,cvae,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.9995170948425728,0.998003992015968,0.998003992015968
+ALS,cvae,3,covariance,own class only ($\gamma=0$),0.860858927306677,0.7744510978043913,0.7944111776447106
+ALS,cvae,3,covariance,"pooled, pseudo-inverse (challenge)",0.9451419741162836,0.8243512974051896,0.8922155688622755
+ALS,cvae,3,covariance,"pooled, ridge",0.9995170948425728,0.998003992015968,0.998003992015968
+ALS,cvae,3,ridge,ridge $10^{-2}$,0.9855128452771876,0.9461077844311376,0.9700598802395208
+ALS,cvae,3,ridge,ridge $10^{-6}$,0.9995975790354774,0.998003992015968,0.998003992015968
+ALS,cvae,3,ridge,ridge $10^{-8}$,0.9996297727126392,0.998003992015968,0.998003992015968
+ALS,cvae,4,covariance,$\gamma=0.1$,0.9986639623977852,0.994011976047904,0.998003992015968
+ALS,cvae,4,covariance,$\gamma=0.25$,0.9993883201339258,0.998003992015968,0.998003992015968
+ALS,cvae,4,covariance,$\gamma=0.75$,0.9999356126456764,0.998003992015968,1.0
+ALS,cvae,4,covariance,$\gamma=0.9$,0.9999517094842572,0.998003992015968,1.0
+ALS,cvae,4,default,MahalaMIA (default),0.99982293477561,0.998003992015968,1.0
+ALS,cvae,4,reference,no reference set,0.9913399008434745,0.9620758483033932,0.9800399201596808
+ALS,cvae,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.9999678063228382,0.998003992015968,1.0
+ALS,cvae,4,covariance,own class only ($\gamma=0$),0.8553699053505892,0.7724550898203593,0.7904191616766467
+ALS,cvae,4,covariance,"pooled, pseudo-inverse (challenge)",0.9371418453415749,0.8083832335329342,0.8682634730538922
+ALS,cvae,4,covariance,"pooled, ridge",0.9999678063228382,0.998003992015968,1.0
+ALS,cvae,4,ridge,ridge $10^{-2}$,0.9909696735561137,0.934131736526946,0.9760479041916168
+ALS,cvae,4,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,cvae,4,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,cvae,5,covariance,$\gamma=0.1$,0.9979235078230636,0.9920159680638724,0.996007984031936
+ALS,cvae,5,covariance,$\gamma=0.25$,0.9997585474212864,0.998003992015968,0.998003992015968
+ALS,cvae,5,covariance,$\gamma=0.75$,1.0,1.0,1.0
+ALS,cvae,5,covariance,$\gamma=0.9$,1.0,1.0,1.0
+ALS,cvae,5,default,MahalaMIA (default),0.999983903161419,1.0,1.0
+ALS,cvae,5,reference,no reference set,0.9910984482647608,0.9441117764471058,0.9720558882235528
+ALS,cvae,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+ALS,cvae,5,covariance,own class only ($\gamma=0$),0.8532773163350719,0.7764471057884231,0.8043912175648703
+ALS,cvae,5,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+ALS,cvae,5,covariance,"pooled, ridge",1.0,1.0,1.0
+ALS,cvae,5,ridge,ridge $10^{-2}$,0.9839836456120018,0.9181636726546906,0.9680638722554892
+ALS,cvae,5,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,cvae,5,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,mvn,1,covariance,$\gamma=0.1$,1.0,1.0,1.0
+ALS,mvn,1,covariance,$\gamma=0.25$,1.0,1.0,1.0
+ALS,mvn,1,covariance,$\gamma=0.75$,1.0,1.0,1.0
+ALS,mvn,1,covariance,$\gamma=0.9$,1.0,1.0,1.0
+ALS,mvn,1,default,MahalaMIA (default),1.0,1.0,1.0
+ALS,mvn,1,reference,no reference set,1.0,1.0,1.0
+ALS,mvn,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+ALS,mvn,1,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+ALS,mvn,1,covariance,"pooled, pseudo-inverse (challenge)",0.7061474243430415,0.3072289156626506,0.4116465863453815
+ALS,mvn,1,covariance,"pooled, ridge",1.0,1.0,1.0
+ALS,mvn,1,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+ALS,mvn,1,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,mvn,1,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,mvn,2,covariance,$\gamma=0.1$,1.0,1.0,1.0
+ALS,mvn,2,covariance,$\gamma=0.25$,1.0,1.0,1.0
+ALS,mvn,2,covariance,$\gamma=0.75$,1.0,1.0,1.0
+ALS,mvn,2,covariance,$\gamma=0.9$,1.0,1.0,1.0
+ALS,mvn,2,default,MahalaMIA (default),1.0,1.0,1.0
+ALS,mvn,2,reference,no reference set,1.0,1.0,1.0
+ALS,mvn,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+ALS,mvn,2,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+ALS,mvn,2,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+ALS,mvn,2,covariance,"pooled, ridge",1.0,1.0,1.0
+ALS,mvn,2,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+ALS,mvn,2,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,mvn,2,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,mvn,3,covariance,$\gamma=0.1$,1.0,1.0,1.0
+ALS,mvn,3,covariance,$\gamma=0.25$,1.0,1.0,1.0
+ALS,mvn,3,covariance,$\gamma=0.75$,1.0,1.0,1.0
+ALS,mvn,3,covariance,$\gamma=0.9$,1.0,1.0,1.0
+ALS,mvn,3,default,MahalaMIA (default),1.0,1.0,1.0
+ALS,mvn,3,reference,no reference set,1.0,1.0,1.0
+ALS,mvn,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+ALS,mvn,3,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+ALS,mvn,3,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+ALS,mvn,3,covariance,"pooled, ridge",1.0,1.0,1.0
+ALS,mvn,3,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+ALS,mvn,3,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,mvn,3,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,mvn,4,covariance,$\gamma=0.1$,1.0,1.0,1.0
+ALS,mvn,4,covariance,$\gamma=0.25$,1.0,1.0,1.0
+ALS,mvn,4,covariance,$\gamma=0.75$,1.0,1.0,1.0
+ALS,mvn,4,covariance,$\gamma=0.9$,1.0,1.0,1.0
+ALS,mvn,4,default,MahalaMIA (default),1.0,1.0,1.0
+ALS,mvn,4,reference,no reference set,1.0,1.0,1.0
+ALS,mvn,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+ALS,mvn,4,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+ALS,mvn,4,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+ALS,mvn,4,covariance,"pooled, ridge",1.0,1.0,1.0
+ALS,mvn,4,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+ALS,mvn,4,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,mvn,4,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,mvn,5,covariance,$\gamma=0.1$,1.0,1.0,1.0
+ALS,mvn,5,covariance,$\gamma=0.25$,1.0,1.0,1.0
+ALS,mvn,5,covariance,$\gamma=0.75$,1.0,1.0,1.0
+ALS,mvn,5,covariance,$\gamma=0.9$,1.0,1.0,1.0
+ALS,mvn,5,default,MahalaMIA (default),1.0,1.0,1.0
+ALS,mvn,5,reference,no reference set,1.0,1.0,1.0
+ALS,mvn,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+ALS,mvn,5,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+ALS,mvn,5,covariance,"pooled, pseudo-inverse (challenge)",0.7831433906380787,0.3393213572854291,0.5688622754491018
+ALS,mvn,5,covariance,"pooled, ridge",1.0,1.0,1.0
+ALS,mvn,5,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+ALS,mvn,5,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+ALS,mvn,5,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+ALS,nd,1,covariance,$\gamma=0.1$,0.7714954305410617,0.253012048192771,0.4879518072289157
+ALS,nd,1,covariance,$\gamma=0.25$,0.7639376403250798,0.2670682730923694,0.4899598393574297
+ALS,nd,1,covariance,$\gamma=0.75$,0.7540081586187268,0.2791164658634538,0.4718875502008032
+ALS,nd,1,covariance,$\gamma=0.9$,0.7517155235113683,0.2811244979919678,0.4417670682730923
+ALS,nd,1,default,MahalaMIA (default),0.7578028650033204,0.2771084337349397,0.5
+ALS,nd,1,reference,no reference set,0.6095721468551372,0.0682730923694779,0.2108433734939759
+ALS,nd,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7507826581918224,0.2811244979919678,0.4397590361445783
+ALS,nd,1,covariance,own class only ($\gamma=0$),0.6183157828163046,0.1305220883534136,0.2670682730923694
+ALS,nd,1,covariance,"pooled, pseudo-inverse (challenge)",0.7514783543623311,0.2831325301204819,0.4417670682730923
+ALS,nd,1,covariance,"pooled, ridge",0.7507510356386173,0.2811244979919678,0.4397590361445783
+ALS,nd,1,ridge,ridge $10^{-2}$,0.7324257660563513,0.2128514056224899,0.429718875502008
+ALS,nd,1,ridge,ridge $10^{-6}$,0.756047813300446,0.2791164658634538,0.4899598393574297
+ALS,nd,1,ridge,ridge $10^{-8}$,0.7559687569174335,0.2791164658634538,0.4899598393574297
+ALS,nd,2,covariance,$\gamma=0.1$,0.7004962305563509,0.1462925851703407,0.3086172344689378
+ALS,nd,2,covariance,$\gamma=0.25$,0.7011483284028374,0.1503006012024048,0.3266533066132264
+ALS,nd,2,covariance,$\gamma=0.75$,0.694086585870153,0.1863727454909819,0.3607214428857715
+ALS,nd,2,covariance,$\gamma=0.9$,0.6916054330883991,0.1943887775551102,0.3607214428857715
+ALS,nd,2,default,MahalaMIA (default),0.6977446957406876,0.1803607214428857,0.3466933867735471
+ALS,nd,2,reference,no reference set,0.6280338454687152,0.0701402805611222,0.314629258517034
+ALS,nd,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.690094474663613,0.1963927855711423,0.3507014028056112
+ALS,nd,2,covariance,own class only ($\gamma=0$),0.560867767280593,0.064128256513026,0.1302605210420841
+ALS,nd,2,covariance,"pooled, pseudo-inverse (challenge)",0.6910169545440087,0.1923847695390781,0.3587174348697395
+ALS,nd,2,covariance,"pooled, ridge",0.690110379489137,0.1963927855711423,0.3507014028056112
+ALS,nd,2,ridge,ridge $10^{-2}$,0.6536247097369342,0.1462925851703407,0.2224448897795591
+ALS,nd,2,ridge,ridge $10^{-6}$,0.6977287909151637,0.1783567134268537,0.3527054108216433
+ALS,nd,2,ridge,ridge $10^{-8}$,0.6977128860896396,0.1783567134268537,0.3527054108216433
+ALS,nd,3,covariance,$\gamma=0.1$,0.7964393793059044,0.3013972055888224,0.5968063872255489
+ALS,nd,3,covariance,$\gamma=0.25$,0.7927210095937157,0.2834331337325349,0.5409181636726547
+ALS,nd,3,covariance,$\gamma=0.75$,0.7900006438735433,0.2135728542914171,0.5868263473053892
+ALS,nd,3,covariance,$\gamma=0.9$,0.7893728671688881,0.2055888223552894,0.5528942115768463
+ALS,nd,3,default,MahalaMIA (default),0.7905962269010367,0.2435129740518962,0.5548902195608783
+ALS,nd,3,reference,no reference set,0.6409761122915458,0.1337325349301397,0.279441117764471
+ALS,nd,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7892279956216599,0.1976047904191616,0.5409181636726547
+ALS,nd,3,covariance,own class only ($\gamma=0$),0.6488474663576074,0.1417165668662674,0.4550898203592814
+ALS,nd,3,covariance,"pooled, pseudo-inverse (challenge)",0.789887966003477,0.2055888223552894,0.5369261477045908
+ALS,nd,3,covariance,"pooled, ridge",0.7891958019444982,0.1976047904191616,0.5409181636726547
+ALS,nd,3,ridge,ridge $10^{-2}$,0.7560846049835812,0.1956087824351297,0.5229540918163673
+ALS,nd,3,ridge,ridge $10^{-6}$,0.7892279956216599,0.2534930139720558,0.5369261477045908
+ALS,nd,3,ridge,ridge $10^{-8}$,0.7892118987830791,0.2534930139720558,0.5369261477045908
+ALS,nd,4,covariance,$\gamma=0.1$,0.7743545167729058,0.155688622754491,0.4790419161676646
+ALS,nd,4,covariance,$\gamma=0.25$,0.7702659197733566,0.1796407185628742,0.499001996007984
+ALS,nd,4,covariance,$\gamma=0.75$,0.7636179254394437,0.1956087824351297,0.4890219560878243
+ALS,nd,4,covariance,$\gamma=0.9$,0.7628291803489793,0.1956087824351297,0.4930139720558882
+ALS,nd,4,default,MahalaMIA (default),0.7656300302620564,0.1936127744510978,0.5109780439121756
+ALS,nd,4,reference,no reference set,0.6425214087953125,0.0798403193612774,0.24750499001996
+ALS,nd,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7628291803489795,0.1956087824351297,0.497005988023952
+ALS,nd,4,covariance,own class only ($\gamma=0$),0.6200180284592106,0.0538922155688622,0.3393213572854291
+ALS,nd,4,covariance,"pooled, pseudo-inverse (challenge)",0.693403515549546,0.1536926147704591,0.3532934131736527
+ALS,nd,4,covariance,"pooled, ridge",0.7627486961560749,0.1956087824351297,0.497005988023952
+ALS,nd,4,ridge,ridge $10^{-2}$,0.7331466100057948,0.0798403193612774,0.4071856287425149
+ALS,nd,4,ridge,ridge $10^{-6}$,0.7635857317622818,0.2015968063872255,0.499001996007984
+ALS,nd,4,ridge,ridge $10^{-8}$,0.7635213444079583,0.2015968063872255,0.499001996007984
+ALS,nd,5,covariance,$\gamma=0.1$,0.7826765823192325,0.3053892215568862,0.4770459081836327
+ALS,nd,5,covariance,$\gamma=0.25$,0.7758032322451871,0.2435129740518962,0.4830339321357285
+ALS,nd,5,covariance,$\gamma=0.75$,0.7669499710256905,0.2015968063872255,0.4930139720558882
+ALS,nd,5,covariance,$\gamma=0.9$,0.7652115124589531,0.1976047904191616,0.4770459081836327
+ALS,nd,5,default,MahalaMIA (default),0.7702498229347756,0.2195608782435129,0.4870259481037924
+ALS,nd,5,reference,no reference set,0.6891056596484451,0.0738522954091816,0.3053892215568862
+ALS,nd,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7643744768527463,0.1956087824351297,0.4750499001996008
+ALS,nd,5,covariance,own class only ($\gamma=0$),0.6445818041336682,0.1976047904191616,0.3572854291417165
+ALS,nd,5,covariance,"pooled, pseudo-inverse (challenge)",0.76587148284077,0.1936127744510978,0.4790419161676646
+ALS,nd,5,covariance,"pooled, ridge",0.7643100894984225,0.1956087824351297,0.4750499001996008
+ALS,nd,5,ridge,ridge $10^{-2}$,0.726514712510463,0.2395209580838323,0.405189620758483
+ALS,nd,5,ridge,ridge $10^{-6}$,0.7687850106239135,0.2035928143712574,0.4710578842315369
+ALS,nd,5,ridge,ridge $10^{-8}$,0.7687850106239135,0.2035928143712574,0.4710578842315369
+ALS,tabpfn,1,covariance,$\gamma=0.1$,0.8212693292856466,0.24096385542168675,0.5421686746987951
+ALS,tabpfn,1,covariance,$\gamma=0.25$,0.8293805141827152,0.24899598393574296,0.5622489959839357
+ALS,tabpfn,1,covariance,$\gamma=0.75$,0.843721342061158,0.27710843373493976,0.6024096385542169
+ALS,tabpfn,1,covariance,$\gamma=0.9$,0.8452392246149955,0.26907630522088355,0.570281124497992
+ALS,tabpfn,1,default,MahalaMIA (default),0.8385668658887518,0.26506024096385544,0.5843373493975904
+ALS,tabpfn,1,reference,no reference set,0.6169718243050943,0.018072289156626505,0.18473895582329317
+ALS,tabpfn,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.8458558644024919,0.26104417670682734,0.5783132530120482
+ALS,tabpfn,1,covariance,own class only ($\gamma=0$),0.680485722417228,0.2289156626506024,0.46184738955823296
+ALS,tabpfn,1,covariance,"pooled, pseudo-inverse (challenge)",0.7449008632957025,0.2289156626506024,0.45582329317269077
+ALS,tabpfn,1,covariance,"pooled, ridge",0.8458874869556968,0.26104417670682734,0.5783132530120482
+ALS,tabpfn,1,ridge,ridge $10^{-2}$,0.8165575688581096,0.3092369477911647,0.5522088353413654
+ALS,tabpfn,1,ridge,ridge $10^{-6}$,0.8389463365272112,0.26305220883534136,0.5843373493975904
+ALS,tabpfn,1,ridge,ridge $10^{-8}$,0.8389463365272112,0.26305220883534136,0.5843373493975904
+ALS,tabpfn,2,covariance,$\gamma=0.1$,0.7833921811877722,0.1963927855711423,0.47695390781563124
+ALS,tabpfn,2,covariance,$\gamma=0.25$,0.797945096542291,0.21042084168336672,0.49298597194388777
+ALS,tabpfn,2,covariance,$\gamma=0.75$,0.8244902503419539,0.24649298597194388,0.5350701402805611
+ALS,tabpfn,2,covariance,$\gamma=0.9$,0.8266533066132266,0.2124248496993988,0.533066132264529
+ALS,tabpfn,2,default,MahalaMIA (default),0.8150745936317079,0.22645290581162325,0.5130260521042084
+ALS,tabpfn,2,reference,no reference set,0.6621337913923084,0.11623246492985972,0.250501002004008
+ALS,tabpfn,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.8263988294048414,0.17234468937875752,0.5551102204408818
+ALS,tabpfn,2,covariance,own class only ($\gamma=0$),0.6688138181124154,0.17635270541082165,0.4028056112224449
+ALS,tabpfn,2,covariance,"pooled, pseudo-inverse (challenge)",0.779081973470751,0.12224448897795591,0.5110220440881763
+ALS,tabpfn,2,covariance,"pooled, ridge",0.8264147342303654,0.17234468937875752,0.5551102204408818
+ALS,tabpfn,2,ridge,ridge $10^{-2}$,0.8003467251964246,0.25250501002004005,0.49498997995991983
+ALS,tabpfn,2,ridge,ridge $10^{-6}$,0.8152336418869485,0.22645290581162325,0.5130260521042084
+ALS,tabpfn,2,ridge,ridge $10^{-8}$,0.8152495467124725,0.22645290581162325,0.5130260521042084
+ALS,tabpfn,3,covariance,$\gamma=0.1$,0.7703946944820037,0.13373253493013973,0.5349301397205589
+ALS,tabpfn,3,covariance,$\gamma=0.25$,0.781260060524113,0.12974051896207583,0.5409181636726547
+ALS,tabpfn,3,covariance,$\gamma=0.75$,0.8166087180477755,0.13373253493013973,0.5668662674650699
+ALS,tabpfn,3,covariance,$\gamma=0.9$,0.8212928980748182,0.1377245508982036,0.5888223552894212
+ALS,tabpfn,3,default,MahalaMIA (default),0.8012362372030133,0.12974051896207583,0.5508982035928144
+ALS,tabpfn,3,reference,no reference set,0.634682248406413,0.059880239520958084,0.22954091816367264
+ALS,tabpfn,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.8220172558109587,0.13972055888223553,0.5948103792415169
+ALS,tabpfn,3,covariance,own class only ($\gamma=0$),0.6767593844568927,0.1996007984031936,0.4550898203592814
+ALS,tabpfn,3,covariance,"pooled, pseudo-inverse (challenge)",0.822612838838452,0.12974051896207583,0.592814371257485
+ALS,tabpfn,3,covariance,"pooled, ridge",0.8220333526495396,0.13972055888223553,0.5948103792415169
+ALS,tabpfn,3,ridge,ridge $10^{-2}$,0.7881977979524821,0.19760479041916168,0.5229540918163673
+ALS,tabpfn,3,ridge,ridge $10^{-6}$,0.8011557530101088,0.1277445109780439,0.5508982035928144
+ALS,tabpfn,3,ridge,ridge $10^{-8}$,0.8011557530101088,0.1277445109780439,0.5508982035928144
+ALS,tabpfn,4,covariance,$\gamma=0.1$,0.8514100830596871,0.2834331337325349,0.6646706586826348
+ALS,tabpfn,4,covariance,$\gamma=0.25$,0.8594585023501383,0.29141716566866266,0.6846307385229541
+ALS,tabpfn,4,covariance,$\gamma=0.75$,0.8776157362693968,0.313373253493014,0.7045908183632734
+ALS,tabpfn,4,covariance,$\gamma=0.9$,0.8807546197926727,0.3253493013972056,0.7085828343313373
+ALS,tabpfn,4,default,MahalaMIA (default),0.8696799948490115,0.3013972055888224,0.6946107784431138
+ALS,tabpfn,4,reference,no reference set,0.6560749468804327,0.043912175648702596,0.21956087824351297
+ALS,tabpfn,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.8824769815208292,0.3273453093812375,0.716566866267465
+ALS,tabpfn,4,covariance,own class only ($\gamma=0$),0.698554503895435,0.3013972055888224,0.5069860279441117
+ALS,tabpfn,4,covariance,"pooled, pseudo-inverse (challenge)",0.8827345309381237,0.3273453093812375,0.718562874251497
+ALS,tabpfn,4,covariance,"pooled, ridge",0.8824769815208292,0.3273453093812375,0.716566866267465
+ALS,tabpfn,4,ridge,ridge $10^{-2}$,0.8520217629257613,0.313373253493014,0.626746506986028
+ALS,tabpfn,4,ridge,ridge $10^{-6}$,0.8700502221363724,0.3013972055888224,0.6966067864271457
+ALS,tabpfn,4,ridge,ridge $10^{-8}$,0.8700663189749532,0.3013972055888224,0.6966067864271457
+ALS,tabpfn,5,covariance,$\gamma=0.1$,0.8264760800978688,0.36327345309381237,0.6227544910179641
+ALS,tabpfn,5,covariance,$\gamma=0.25$,0.8410759126907474,0.3532934131736527,0.6347305389221557
+ALS,tabpfn,5,covariance,$\gamma=0.75$,0.8643841349558946,0.4091816367265469,0.6826347305389222
+ALS,tabpfn,5,covariance,$\gamma=0.9$,0.8627905479363852,0.4351297405189621,0.6586826347305389
+ALS,tabpfn,5,default,MahalaMIA (default),0.8579293026849526,0.37524950099800397,0.6766467065868264
+ALS,tabpfn,5,reference,no reference set,0.7018865494816817,0.08183632734530938,0.2874251497005988
+ALS,tabpfn,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.8604404095035734,0.44510978043912175,0.6686626746506986
+ALS,tabpfn,5,covariance,own class only ($\gamma=0$),0.6994398300173846,0.3992015968063872,0.5169660678642715
+ALS,tabpfn,5,covariance,"pooled, pseudo-inverse (challenge)",0.5485480651600025,0.031936127744510975,0.0998003992015968
+ALS,tabpfn,5,covariance,"pooled, ridge",0.8604243126649924,0.44510978043912175,0.6686626746506986
+ALS,tabpfn,5,ridge,ridge $10^{-2}$,0.8367136694353229,0.36327345309381237,0.6227544910179641
+ALS,tabpfn,5,ridge,ridge $10^{-6}$,0.8583156268108942,0.37524950099800397,0.6766467065868264
+ALS,tabpfn,5,ridge,ridge $10^{-8}$,0.8583478204880561,0.37524950099800397,0.6766467065868264
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.1$,0.7981848654460361,0.3393574297188755,0.6024096385542169
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.25$,0.7980899977864213,0.3413654618473896,0.5883534136546185
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.75$,0.7961768333175221,0.3755020080321285,0.5642570281124498
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.9$,0.7941529899124055,0.3795180722891566,0.5522088353413654
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,default,MahalaMIA (default),0.7979318850203965,0.359437751004016,0.5642570281124498
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,reference,no reference set,0.6166081649432376,0.0923694779116465,0.2228915662650602
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7930778231034373,0.3855421686746988,0.5481927710843374
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,own class only ($\gamma=0$),0.6903361477405686,0.2489959839357429,0.4417670682730923
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"pooled, pseudo-inverse (challenge)",0.7932043133162571,0.3855421686746988,0.5502008032128514
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"pooled, ridge",0.7930778231034373,0.3855421686746988,0.5481927710843374
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-2}$,0.7980267526800113,0.357429718875502,0.5823293172690763
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-6}$,0.797852828637384,0.359437751004016,0.5642570281124498
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-8}$,0.797852828637384,0.359437751004016,0.5642570281124498
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.1$,0.7896586824442535,0.25250501002004,0.5711422845691383
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.25$,0.7898495403505423,0.2545090180360721,0.5691382765531062
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.75$,0.7891974425040557,0.2665330661322645,0.5731462925851704
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.9$,0.7887998218659541,0.2685370741482966,0.5731462925851704
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,default,MahalaMIA (default),0.7894996341890129,0.2625250501002004,0.5671342685370742
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,reference,no reference set,0.6891560899576932,0.1102204408817635,0.342685370741483
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7882908674491842,0.2705410821643286,0.5731462925851704
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,own class only ($\gamma=0$),0.6762413716321531,0.2444889779559118,0.4549098196392785
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"pooled, pseudo-inverse (challenge)",0.7002417533479657,0.0881763527054108,0.3847695390781563
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"pooled, ridge",0.7882908674491842,0.2705410821643286,0.5731462925851704
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-2}$,0.7930782199319273,0.2324649298597194,0.5651302605210421
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-6}$,0.7894678245379647,0.2625250501002004,0.5671342685370742
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-8}$,0.7894678245379647,0.2625250501002004,0.5671342685370742
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.1$,0.7440763634022278,0.3293413173652694,0.4550898203592814
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.25$,0.7491146738780503,0.3393213572854291,0.469061876247505
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.75$,0.7555856029875732,0.3373253493013972,0.4630738522954092
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.9$,0.7558753460820294,0.3013972055888224,0.4610778443113772
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,default,MahalaMIA (default),0.7540725001609684,0.3572854291417165,0.4431137724550898
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,reference,no reference set,0.6476402034640397,0.0359281437125748,0.279441117764471
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7547324705427854,0.279441117764471,0.469061876247505
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,own class only ($\gamma=0$),0.6589240873092524,0.2554890219560878,0.4191616766467065
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"pooled, pseudo-inverse (challenge)",0.7549739231214989,0.2774451097804391,0.4770459081836327
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"pooled, ridge",0.7547002768656235,0.279441117764471,0.469061876247505
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-2}$,0.7545232116412337,0.3612774451097804,0.4411177644710579
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-6}$,0.7540564033223875,0.3572854291417165,0.4431137724550898
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-8}$,0.7540564033223875,0.3572854291417165,0.4431137724550898
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.1$,0.7962945077586763,0.3413173652694611,0.5329341317365269
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.25$,0.8011718498486898,0.343313373253493,0.5369261477045908
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.75$,0.8102987573240614,0.373253493013972,0.5369261477045908
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.9$,0.8111840834460112,0.3752495009980039,0.5409181636726547
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,default,MahalaMIA (default),0.8068218401905866,0.3572854291417165,0.5469061876247505
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,reference,no reference set,0.6706747794733116,0.0738522954091816,0.2834331337325349
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.8117796664735046,0.3812375249500998,0.5429141716566867
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,own class only ($\gamma=0$),0.6851136436803812,0.3313373253493014,0.4351297405189621
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"pooled, pseudo-inverse (challenge)",0.8118440538278282,0.3812375249500998,0.5449101796407185
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"pooled, ridge",0.8117796664735046,0.3812375249500998,0.5429141716566867
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-2}$,0.8051960594939154,0.3672654690618762,0.5508982035928144
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-6}$,0.8068701307063292,0.3572854291417165,0.5469061876247505
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-8}$,0.8068701307063292,0.3572854291417165,0.5469061876247505
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.1$,0.7415330629064452,0.2714570858283433,0.4790419161676646
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.25$,0.741887193355225,0.2774451097804391,0.4790419161676646
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.75$,0.740245315819973,0.3053892215568862,0.4870259481037924
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.9$,0.7399394758869358,0.311377245508982,0.4850299401197604
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,default,MahalaMIA (default),0.741758418646578,0.2954091816367265,0.4870259481037924
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,reference,no reference set,0.6869325864400232,0.1017964071856287,0.3013972055888224
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.738732212993368,0.313373253493014,0.4770459081836327
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,own class only ($\gamma=0$),0.6721878822999162,0.2734530938123752,0.4471057884231537
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"pooled, pseudo-inverse (challenge)",0.6660388899620115,0.1337325349301397,0.343313373253493
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"pooled, ridge",0.738732212993368,0.313373253493014,0.4770459081836327
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-2}$,0.7457665314532226,0.2674650698602794,0.5189620758483033
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-6}$,0.7416618376150924,0.2954091816367265,0.4870259481037924
+ALS,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-8}$,0.7416618376150924,0.2954091816367265,0.4870259481037924
 BRCA,cvae,1,covariance,$\gamma=0.1$,0.9587629951863827,0.7336394948335246,0.8828932261768083
 BRCA,cvae,1,covariance,$\gamma=0.25$,0.9701387206522084,0.764638346727899,0.9070034443168772
 BRCA,cvae,1,covariance,$\gamma=0.75$,0.9772590821474842,0.835820895522388,0.9322617680826636
@@ -507,19 +832,58 @@ COMBINED,tabpfn,1,covariance,"pooled, ridge",0.6006148095895586,0.02689415847310
 COMBINED,tabpfn,1,ridge,ridge $10^{-2}$,0.6752641942784929,0.0459803354540196,0.2753036437246963
 COMBINED,tabpfn,1,ridge,ridge $10^{-6}$,0.6392598882711448,0.0410641989589358,0.2125506072874494
 COMBINED,tabpfn,1,ridge,ridge $10^{-8}$,0.6392297997104812,0.0410641989589358,0.2128397917871602
-COMBINED,tabpfn,2,covariance,$\gamma=0.1$,0.6067802899868613,0.0335454019664546,0.14227877385772122
-COMBINED,tabpfn,2,covariance,$\gamma=0.25$,0.6210155223541289,0.030653556969346442,0.16281087333718913
-COMBINED,tabpfn,2,covariance,$\gamma=0.75$,0.6399469104062959,0.06015037593984962,0.2426257952573742
-COMBINED,tabpfn,2,covariance,$\gamma=0.9$,0.6219238625688276,0.05002891844997108,0.22325043377674958
-COMBINED,tabpfn,2,default,MahalaMIA (default),0.6423091967357255,0.044534412955465584,0.2515905147484095
-COMBINED,tabpfn,2,reference,no reference set,0.5406005008073764,0.02573742047426258,0.14517061885482938
-COMBINED,tabpfn,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.597428765332629,0.027183342972816656,0.19809138230190862
-COMBINED,tabpfn,2,covariance,own class only ($\gamma=0$),0.5903108148316545,0.03296703296703297,0.14690572585309428
-COMBINED,tabpfn,2,covariance,"pooled, pseudo-inverse (challenge)",0.601417505524594,0.030653556969346442,0.1824754193175246
-COMBINED,tabpfn,2,covariance,"pooled, ridge",0.5946552686741308,0.02891844997108155,0.18883747831116252
-COMBINED,tabpfn,2,ridge,ridge $10^{-2}$,0.6870515550771104,0.054945054945054944,0.2891844997108155
-COMBINED,tabpfn,2,ridge,ridge $10^{-6}$,0.6384999849557197,0.042799305957200696,0.24609600925390399
-COMBINED,tabpfn,2,ridge,ridge $10^{-8}$,0.6384585296054721,0.042799305957200696,0.2458068247541932
+COMBINED,tabpfn,2,covariance,$\gamma=0.1$,0.6067802899868613,0.0335454019664546,0.1422787738577212
+COMBINED,tabpfn,2,covariance,$\gamma=0.25$,0.6210155223541289,0.0306535569693464,0.1628108733371891
+COMBINED,tabpfn,2,covariance,$\gamma=0.75$,0.6399469104062959,0.0601503759398496,0.2426257952573742
+COMBINED,tabpfn,2,covariance,$\gamma=0.9$,0.6219238625688276,0.050028918449971,0.2232504337767495
+COMBINED,tabpfn,2,default,MahalaMIA (default),0.6423091967357255,0.0445344129554655,0.2515905147484095
+COMBINED,tabpfn,2,reference,no reference set,0.5406005008073764,0.0257374204742625,0.1451706188548293
+COMBINED,tabpfn,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.597428765332629,0.0271833429728166,0.1980913823019086
+COMBINED,tabpfn,2,covariance,own class only ($\gamma=0$),0.5903108148316545,0.0329670329670329,0.1469057258530942
+COMBINED,tabpfn,2,covariance,"pooled, pseudo-inverse (challenge)",0.601417505524594,0.0306535569693464,0.1824754193175246
+COMBINED,tabpfn,2,covariance,"pooled, ridge",0.5946552686741308,0.0289184499710815,0.1888374783111625
+COMBINED,tabpfn,2,ridge,ridge $10^{-2}$,0.6870515550771104,0.0549450549450549,0.2891844997108155
+COMBINED,tabpfn,2,ridge,ridge $10^{-6}$,0.6384999849557197,0.0427993059572006,0.2460960092539039
+COMBINED,tabpfn,2,ridge,ridge $10^{-8}$,0.6384585296054721,0.0427993059572006,0.2458068247541932
+COMBINED,tabpfn,3,covariance,$\gamma=0.1$,0.5971225306485423,0.0370156159629843,0.1521110468478889
+COMBINED,tabpfn,3,covariance,$\gamma=0.25$,0.6097697556474556,0.0370156159629843,0.1541353383458646
+COMBINED,tabpfn,3,covariance,$\gamma=0.75$,0.6290013606715767,0.0271833429728166,0.2229612492770387
+COMBINED,tabpfn,3,covariance,$\gamma=0.9$,0.6108743401411488,0.0222672064777327,0.2047426257952573
+COMBINED,tabpfn,3,default,MahalaMIA (default),0.6306314920248599,0.0320994794679005,0.2151532677848467
+COMBINED,tabpfn,3,reference,no reference set,0.5450017885977728,0.0167727009832273,0.1165413533834586
+COMBINED,tabpfn,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.58770949160362,0.0176402544823597,0.183342972816657
+COMBINED,tabpfn,3,covariance,own class only ($\gamma=0$),0.5727273942972148,0.0292076344707923,0.1419895893580104
+COMBINED,tabpfn,3,covariance,"pooled, pseudo-inverse (challenge)",0.5921843292089717,0.0208212839791787,0.1703296703296703
+COMBINED,tabpfn,3,covariance,"pooled, ridge",0.5848196525105561,0.0182186234817813,0.1769809138230191
+COMBINED,tabpfn,3,ridge,ridge $10^{-2}$,0.6704607227272272,0.0477154424522845,0.2498554077501446
+COMBINED,tabpfn,3,ridge,ridge $10^{-6}$,0.6273578566246653,0.0370156159629843,0.2171775592828224
+COMBINED,tabpfn,3,ridge,ridge $10^{-8}$,0.6273033628981302,0.0370156159629843,0.2171775592828224
+COMBINED,tabpfn,4,covariance,$\gamma=0.1$,0.608404136284304,0.0344030066493206,0.164209309048858
+COMBINED,tabpfn,4,covariance,$\gamma=0.25$,0.6254145787157496,0.028620988725065,0.1853136744723908
+COMBINED,tabpfn,4,covariance,$\gamma=0.75$,0.6450413173364171,0.0500144550448106,0.2367736339982654
+COMBINED,tabpfn,4,covariance,$\gamma=0.9$,0.624566014048162,0.0445215380167678,0.2292570106967331
+COMBINED,tabpfn,4,default,MahalaMIA (default),0.6494588057991498,0.0361376120265972,0.2136455623012431
+COMBINED,tabpfn,4,reference,no reference set,0.5502921792853854,0.0144550448106389,0.1318300086730268
+COMBINED,tabpfn,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6009065856113414,0.0404741254697889,0.2041052327262214
+COMBINED,tabpfn,4,covariance,own class only ($\gamma=0$),0.5881567007163278,0.0375831165076611,0.1540907776814108
+COMBINED,tabpfn,4,covariance,"pooled, pseudo-inverse (challenge)",0.6018083528744125,0.0095403295750216,0.1685458224920497
+COMBINED,tabpfn,4,covariance,"pooled, ridge",0.5978184928206611,0.0378722174038739,0.2000578201792425
+COMBINED,tabpfn,4,ridge,ridge $10^{-2}$,0.6899085049200689,0.0575310783463428,0.258167100318011
+COMBINED,tabpfn,4,ridge,ridge $10^{-6}$,0.6462656462475775,0.0341139057531078,0.2101763515466898
+COMBINED,tabpfn,4,ridge,ridge $10^{-8}$,0.6462345277483322,0.033824804856895,0.2107545533391153
+COMBINED,tabpfn,5,covariance,$\gamma=0.1$,0.5984923923634534,0.0410523272622145,0.1422376409366869
+COMBINED,tabpfn,5,covariance,$\gamma=0.25$,0.6151872999047038,0.0404741254697889,0.1575599884359641
+COMBINED,tabpfn,5,covariance,$\gamma=0.75$,0.6359148972621075,0.0540618675917895,0.2460248626770743
+COMBINED,tabpfn,5,covariance,$\gamma=0.9$,0.618547094000621,0.0503035559410234,0.2301243133853714
+COMBINED,tabpfn,5,default,MahalaMIA (default),0.6379556685190539,0.0427869326394911,0.2136455623012431
+COMBINED,tabpfn,5,reference,no reference set,0.5378170071632777,0.0141659439144261,0.115929459381324
+COMBINED,tabpfn,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.5958928265501697,0.0448106389129806,0.2012142237640936
+COMBINED,tabpfn,5,covariance,own class only ($\gamma=0$),0.579171485014937,0.0422087308470656,0.1387684301821335
+COMBINED,tabpfn,5,covariance,"pooled, pseudo-inverse (challenge)",0.58979226226805,0.0239953743856605,0.1806880601329864
+COMBINED,tabpfn,5,covariance,"pooled, ridge",0.5933257176662063,0.044232437120555,0.1986123156981786
+COMBINED,tabpfn,5,ridge,ridge $10^{-2}$,0.6762709062777724,0.082104654524429,0.265972824515756
+COMBINED,tabpfn,5,ridge,ridge $10^{-6}$,0.6350536175088068,0.0410523272622145,0.2012142237640936
+COMBINED,tabpfn,5,ridge,ridge $10^{-8}$,0.635032202627606,0.0410523272622145,0.2012142237640936
 COMBINED,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.1$,0.5502592630977177,0.0297860034702139,0.1364950838635049
 COMBINED,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.25$,0.5559052143475629,0.0320994794679005,0.1466165413533834
 COMBINED,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.75$,0.5721289662573508,0.0396182764603817,0.1908617698091382
@@ -780,3 +1144,458 @@ GTEX,nd,5,covariance,"pooled, ridge",0.7627664480426317,0.1217857142857142,0.408
 GTEX,nd,5,ridge,ridge $10^{-2}$,0.8095665095306416,0.1725,0.4896428571428571
 GTEX,nd,5,ridge,ridge $10^{-6}$,0.8266253330600534,0.2425,0.5460714285714285
 GTEX,nd,5,ridge,ridge $10^{-8}$,0.826604837056774,0.2425,0.5460714285714285
+GTEX,tabpfn,1,covariance,$\gamma=0.1$,0.6910836164876778,0.0694345025053686,0.3035075161059413
+GTEX,tabpfn,1,covariance,$\gamma=0.25$,0.7137500496389846,0.0934144595561918,0.329277022190408
+GTEX,tabpfn,1,covariance,$\gamma=0.75$,0.6985813941885223,0.0776664280601288,0.3217609162491052
+GTEX,tabpfn,1,covariance,$\gamma=0.9$,0.6707861084156153,0.0583392984967788,0.2745168217609162
+GTEX,tabpfn,1,default,MahalaMIA (default),0.7232756434994313,0.1130994989262705,0.358267716535433
+GTEX,tabpfn,1,reference,no reference set,0.5535403542034292,0.0257695060844667,0.1517537580529706
+GTEX,tabpfn,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6487682913294185,0.0501073729420186,0.2473156764495347
+GTEX,tabpfn,1,covariance,own class only ($\gamma=0$),0.6214093195029788,0.0436649964209019,0.1753758052970651
+GTEX,tabpfn,1,covariance,"pooled, pseudo-inverse (challenge)",0.6333837699357799,0.0243378668575518,0.2015032211882605
+GTEX,tabpfn,1,covariance,"pooled, ridge",0.6490233593424641,0.0490336435218324,0.2444523979957051
+GTEX,tabpfn,1,ridge,ridge $10^{-2}$,0.7387085310831685,0.1105941302791696,0.3460987831066571
+GTEX,tabpfn,1,ridge,ridge $10^{-6}$,0.7217233433561655,0.10773085182534,0.3568360773085182
+GTEX,tabpfn,1,ridge,ridge $10^{-8}$,0.7217045059979166,0.10773085182534,0.3568360773085182
+GTEX,tabpfn,2,covariance,$\gamma=0.1$,0.6909607232238623,0.0697175545227029,0.301394351090454
+GTEX,tabpfn,2,covariance,$\gamma=0.25$,0.7175279636345064,0.0904540579191991,0.3485877726135145
+GTEX,tabpfn,2,covariance,$\gamma=0.75$,0.7005531436743448,0.077225598855917,0.3103324991061852
+GTEX,tabpfn,2,covariance,$\gamma=0.9$,0.6696245977833393,0.0607794065069717,0.2595638183768323
+GTEX,tabpfn,2,default,MahalaMIA (default),0.729211399969355,0.0804433321415802,0.3324991061851984
+GTEX,tabpfn,2,reference,no reference set,0.5714617702640584,0.016088666428316,0.1923489452985341
+GTEX,tabpfn,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6480279891720722,0.0575616732213085,0.2277440114408294
+GTEX,tabpfn,2,covariance,own class only ($\gamma=0$),0.5984743858215436,0.0475509474436896,0.1741151233464426
+GTEX,tabpfn,2,covariance,"pooled, pseudo-inverse (challenge)",0.649974973185556,0.055416517697533,0.2477654629960672
+GTEX,tabpfn,2,covariance,"pooled, ridge",0.647706726594821,0.0536288880943868,0.2277440114408294
+GTEX,tabpfn,2,ridge,ridge $10^{-2}$,0.747905919607743,0.0825884876653557,0.3925634608509117
+GTEX,tabpfn,2,ridge,ridge $10^{-6}$,0.7271745237243987,0.0775831247765463,0.3299964247407937
+GTEX,tabpfn,2,ridge,ridge $10^{-8}$,0.727156647428367,0.077225598855917,0.3299964247407937
+GTEX,tabpfn,3,covariance,$\gamma=0.1$,0.6905775738034832,0.0493209435310936,0.2880629020729092
+GTEX,tabpfn,3,covariance,$\gamma=0.25$,0.7221917147032266,0.0764832022873481,0.3384560400285918
+GTEX,tabpfn,3,covariance,$\gamma=0.75$,0.7188467953299976,0.0625446747676912,0.2977126518942101
+GTEX,tabpfn,3,covariance,$\gamma=0.9$,0.688826885339109,0.0439599714081486,0.2419585418155825
+GTEX,tabpfn,3,default,MahalaMIA (default),0.7417182311910919,0.0989992852037169,0.3391708363116512
+GTEX,tabpfn,3,reference,no reference set,0.6049237090462123,0.0385989992852037,0.2087205146533238
+GTEX,tabpfn,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6658669947162341,0.0353824160114367,0.2248034310221587
+GTEX,tabpfn,3,covariance,own class only ($\gamma=0$),0.6253997081504161,0.0353824160114367,0.2126518942101501
+GTEX,tabpfn,3,covariance,"pooled, pseudo-inverse (challenge)",0.683163224089146,0.0486061472480343,0.2716225875625446
+GTEX,tabpfn,3,covariance,"pooled, ridge",0.6645575574623608,0.0343102215868477,0.227662616154396
+GTEX,tabpfn,3,ridge,ridge $10^{-2}$,0.7590732599721239,0.0514653323802716,0.3255897069335239
+GTEX,tabpfn,3,ridge,ridge $10^{-6}$,0.7394562435256739,0.0964974982130092,0.3398856325947105
+GTEX,tabpfn,3,ridge,ridge $10^{-8}$,0.7394296559672195,0.0961401000714796,0.3398856325947105
+GTEX,tabpfn,4,covariance,$\gamma=0.1$,0.6975219352797919,0.0564487316898892,0.330832440157199
+GTEX,tabpfn,4,covariance,$\gamma=0.25$,0.7241104323996187,0.0539478385137549,0.3429796355841372
+GTEX,tabpfn,4,covariance,$\gamma=0.75$,0.7066031564691032,0.0489460521614862,0.2872454448017149
+GTEX,tabpfn,4,covariance,$\gamma=0.9$,0.6764440022070919,0.0471596998928188,0.2336548767416934
+GTEX,tabpfn,4,default,MahalaMIA (default),0.735262593783494,0.0896748838871025,0.3519113969274741
+GTEX,tabpfn,4,reference,no reference set,0.5680927797586326,0.0260807431225437,0.1689889246159342
+GTEX,tabpfn,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6548132724438015,0.0350125044658806,0.2129331904251518
+GTEX,tabpfn,4,covariance,own class only ($\gamma=0$),0.6195944929165246,0.0439442658092175,0.2032868881743479
+GTEX,tabpfn,4,covariance,"pooled, pseudo-inverse (challenge)",0.6303586729194115,0.0321543408360128,0.1618435155412647
+GTEX,tabpfn,4,covariance,"pooled, ridge",0.6547416136135399,0.0403715612718828,0.209360485887817
+GTEX,tabpfn,4,ridge,ridge $10^{-2}$,0.7409451390232491,0.0564487316898892,0.3190425151839943
+GTEX,tabpfn,4,ridge,ridge $10^{-6}$,0.7338043365876679,0.0928903179707038,0.3515541264737406
+GTEX,tabpfn,4,ridge,ridge $10^{-8}$,0.733785910031315,0.0928903179707038,0.3515541264737406
+GTEX,tabpfn,5,covariance,$\gamma=0.1$,0.6950932568149211,0.0867857142857142,0.3175
+GTEX,tabpfn,5,covariance,$\gamma=0.25$,0.7206312769010044,0.0960714285714285,0.3528571428571428
+GTEX,tabpfn,5,covariance,$\gamma=0.75$,0.7087466693994673,0.0467857142857142,0.3085714285714285
+GTEX,tabpfn,5,covariance,$\gamma=0.9$,0.6804647468743594,0.0353571428571428,0.2507142857142857
+GTEX,tabpfn,5,default,MahalaMIA (default),0.7319947735191638,0.0771428571428571,0.3489285714285714
+GTEX,tabpfn,5,reference,no reference set,0.5884494773519164,0.0196428571428571,0.1514285714285714
+GTEX,tabpfn,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6582880713260915,0.0239285714285714,0.2271428571428571
+GTEX,tabpfn,5,covariance,own class only ($\gamma=0$),0.596855400696864,0.0278571428571428,0.1139285714285714
+GTEX,tabpfn,5,covariance,"pooled, pseudo-inverse (challenge)",0.6772878663660586,0.0260714285714285,0.2642857142857143
+GTEX,tabpfn,5,covariance,"pooled, ridge",0.6579529616724739,0.0221428571428571,0.2346428571428571
+GTEX,tabpfn,5,ridge,ridge $10^{-2}$,0.748299856527977,0.0607142857142857,0.2882142857142857
+GTEX,tabpfn,5,ridge,ridge $10^{-6}$,0.7294957983193276,0.0767857142857142,0.3367857142857143
+GTEX,tabpfn,5,ridge,ridge $10^{-8}$,0.7294604427136708,0.0767857142857142,0.3367857142857143
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.1$,0.6226250927867174,0.0579813886900501,0.2186828919112383
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.25$,0.6266954895218468,0.0676449534717251,0.2301360057265569
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.75$,0.604498972091181,0.0515390121689334,0.180386542591267
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.9$,0.5903286966279092,0.0418754473872584,0.1639226914817466
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,default,MahalaMIA (default),0.6215416901285115,0.0658554044380816,0.2340730136005726
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,reference,no reference set,0.5244702374830845,0.0128847530422333,0.1299212598425196
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.5794401944422666,0.0382963493199713,0.1560486757337151
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,own class only ($\gamma=0$),0.5936842919851623,0.0533285612025769,0.193629205440229
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"pooled, pseudo-inverse (challenge)",0.5688948376474278,0.0236220472440944,0.1403006442376521
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"pooled, ridge",0.5806396759567087,0.0361488904795991,0.1510379384395132
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-2}$,0.6302684781756477,0.0619183965640658,0.2147458840372226
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-6}$,0.6210366452803253,0.066571224051539,0.2372942018611309
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-8}$,0.6210290085134678,0.066571224051539,0.2372942018611309
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.1$,0.6511486797078503,0.0915266356810868,0.2556310332499106
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.25$,0.6561724296440063,0.0933142652842331,0.2702895959957097
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.75$,0.6242065478318606,0.0572041473006793,0.2441902037897747
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.9$,0.6048480514837326,0.0500536288880943,0.2123703968537719
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,default,MahalaMIA (default),0.6483191174217273,0.0808008580622095,0.2695745441544512
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,reference,no reference set,0.560459165432351,0.0210940293171254,0.1641043975688237
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.5908570407068798,0.0386127994279585,0.198069360028602
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,own class only ($\gamma=0$),0.6112804535471679,0.0439756882373972,0.2177332856632106
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"pooled, pseudo-inverse (challenge)",0.5995009959650646,0.0264569181265641,0.2002145155523775
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"pooled, ridge",0.5914209101588437,0.0332499106185198,0.199499463711119
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-2}$,0.6644195311302926,0.0908115838398283,0.2813728995352163
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-6}$,0.6470488789008633,0.0808008580622095,0.2606363961387201
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-8}$,0.6470412176311355,0.0808008580622095,0.2602788702180908
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.1$,0.6822265239528337,0.0932809149392423,0.2916368834882059
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.25$,0.6886417950283311,0.1115082201572551,0.2991422444603288
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.75$,0.6499471827925323,0.0557541100786275,0.2508934953538241
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.9$,0.6249886235927768,0.0453895639742673,0.2151536812008577
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,default,MahalaMIA (default),0.6792799066572178,0.0761258041458184,0.279842744817727
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,reference,no reference set,0.6020133939938705,0.04253037884203,0.1972837741243745
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.606425394799678,0.032880629020729,0.1851322373123659
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,own class only ($\gamma=0$),0.6129076460705123,0.0568263045032165,0.2062187276626161
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"pooled, pseudo-inverse (challenge)",0.624920620799038,0.0507505360972122,0.2319513938527519
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"pooled, ridge",0.6044175228371788,0.0303788420300214,0.18084345961401
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-2}$,0.7041909150312762,0.08506075768406,0.3223731236597569
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-6}$,0.6773487295748752,0.0771979985704074,0.2766261615439599
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-8}$,0.6773282776068335,0.0771979985704074,0.2766261615439599
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.1$,0.6690651900852842,0.0939621293319042,0.2897463379778492
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.25$,0.6759418785464724,0.0950339406931046,0.2829581993569132
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.75$,0.6501687565452664,0.0528760271525544,0.239371204001429
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.9$,0.6302368529079665,0.0514469453376205,0.2140050017863522
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,default,MahalaMIA (default),0.6718614200118543,0.0571632725973562,0.2872454448017149
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,reference,no reference set,0.5614909540963771,0.0203644158628081,0.1539835655591282
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6156425084275903,0.0403715612718828,0.2000714540907467
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,own class only ($\gamma=0$),0.6185257526480497,0.0732404430153626,0.247588424437299
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"pooled, pseudo-inverse (challenge)",0.5900255003065975,0.0335834226509467,0.1561271882815291
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"pooled, ridge",0.6150108870237119,0.0400142908181493,0.1997141836370132
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-2}$,0.6793077961736231,0.0721686316541622,0.2990353697749196
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-6}$,0.6712395237349401,0.0564487316898892,0.2868881743479814
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-8}$,0.6712374763397898,0.0564487316898892,0.2868881743479814
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.1$,0.628621643779463,0.0878571428571428,0.2517857142857143
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.25$,0.6312015781922525,0.0878571428571428,0.2371428571428571
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.75$,0.6093846075015372,0.0432142857142857,0.1925
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.9$,0.5941576142652183,0.0317857142857142,0.1878571428571428
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,default,MahalaMIA (default),0.6257219717155155,0.0603571428571428,0.2096428571428571
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,reference,no reference set,0.5700691740110679,0.0182142857142857,0.1385714285714285
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.5817698298831728,0.0164285714285714,0.1621428571428571
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,own class only ($\gamma=0$),0.5851291248206599,0.0546428571428571,0.2025
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"pooled, pseudo-inverse (challenge)",0.5976234884197582,0.0207142857142857,0.1735714285714285
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"pooled, ridge",0.5805052264808362,0.0182142857142857,0.1492857142857143
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-2}$,0.6511021725763476,0.0628571428571428,0.235
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-6}$,0.624264193482271,0.0603571428571428,0.2096428571428571
+GTEX,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-8}$,0.6242549702807954,0.0603571428571428,0.2096428571428571
+MSCCR,cvae,1,covariance,$\gamma=0.1$,0.99991165806293,0.9970501474926252,1.0
+MSCCR,cvae,1,covariance,$\gamma=0.25$,0.9998770894788592,0.9960668633235004,1.0
+MSCCR,cvae,1,covariance,$\gamma=0.75$,0.9998578847099312,0.9970501474926252,1.0
+MSCCR,cvae,1,covariance,$\gamma=0.9$,0.9998540437561456,0.9980334316617504,0.9990167158308751
+MSCCR,cvae,1,default,MahalaMIA (default),0.9998732485250738,0.9970501474926252,1.0
+MSCCR,cvae,1,reference,no reference set,0.9968580998033432,0.9941002949852508,0.9941002949852508
+MSCCR,cvae,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.999838679941003,0.9980334316617504,0.9990167158308751
+MSCCR,cvae,1,covariance,own class only ($\gamma=0$),0.8884625430186825,0.6902654867256637,0.7748279252704031
+MSCCR,cvae,1,covariance,"pooled, pseudo-inverse (challenge)",0.9987977814650936,0.9872173058013766,0.9970501474926252
+MSCCR,cvae,1,covariance,"pooled, ridge",0.999838679941003,0.9980334316617504,0.9990167158308751
+MSCCR,cvae,1,ridge,ridge $10^{-2}$,0.9970309427236972,0.9813176007866272,0.992133726647001
+MSCCR,cvae,1,ridge,ridge $10^{-6}$,0.9998617256637168,0.9970501474926252,1.0
+MSCCR,cvae,1,ridge,ridge $10^{-8}$,0.99985020280236,0.9970501474926252,1.0
+MSCCR,cvae,2,covariance,$\gamma=0.1$,0.9996918217188644,0.9950884086444008,0.9990176817288802
+MSCCR,cvae,2,covariance,$\gamma=0.25$,0.9996995261758927,0.9950884086444008,0.9990176817288802
+MSCCR,cvae,2,covariance,$\gamma=0.75$,0.99976116183212,0.9950884086444008,0.9990176817288802
+MSCCR,cvae,2,covariance,$\gamma=0.9$,0.9997919796602336,0.9950884086444008,1.0
+MSCCR,cvae,2,default,MahalaMIA (default),0.9997380484610346,0.9950884086444008,0.9990176817288802
+MSCCR,cvae,2,reference,no reference set,0.9949535806464038,0.988212180746562,0.9941060903732808
+MSCCR,cvae,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.9997919796602336,0.9950884086444008,1.0
+MSCCR,cvae,2,covariance,own class only ($\gamma=0$),0.8465464771370237,0.618860510805501,0.6836935166994106
+MSCCR,cvae,2,covariance,"pooled, pseudo-inverse (challenge)",0.9981393736276436,0.9685658153241652,0.9960707269155208
+MSCCR,cvae,2,covariance,"pooled, ridge",0.9997919796602336,0.9950884086444008,1.0
+MSCCR,cvae,2,ridge,ridge $10^{-2}$,0.9960245001733504,0.974459724950884,0.9901768172888016
+MSCCR,cvae,2,ridge,ridge $10^{-6}$,0.9996224816056088,0.9950884086444008,0.9980353634577604
+MSCCR,cvae,2,ridge,ridge $10^{-8}$,0.9996340382911514,0.9941060903732808,0.9990176817288802
+MSCCR,cvae,3,covariance,$\gamma=0.1$,0.9999922955429716,1.0,1.0
+MSCCR,cvae,3,covariance,$\gamma=0.25$,0.9999922955429716,1.0,1.0
+MSCCR,cvae,3,covariance,$\gamma=0.75$,0.9999961477714858,1.0,1.0
+MSCCR,cvae,3,covariance,$\gamma=0.9$,0.9999961477714858,1.0,1.0
+MSCCR,cvae,3,default,MahalaMIA (default),0.9999961477714858,1.0,1.0
+MSCCR,cvae,3,reference,no reference set,0.9997534573750916,0.9970530451866404,0.9990176817288802
+MSCCR,cvae,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.9999961477714858,1.0,1.0
+MSCCR,cvae,3,covariance,own class only ($\gamma=0$),0.8404676605416234,0.6031434184675835,0.6886051080550099
+MSCCR,cvae,3,covariance,"pooled, pseudo-inverse (challenge)",0.9989406371585964,0.975442043222004,0.9980353634577604
+MSCCR,cvae,3,covariance,"pooled, ridge",0.9999961477714858,1.0,1.0
+MSCCR,cvae,3,ridge,ridge $10^{-2}$,0.9989907161292808,0.9852652259332024,0.9980353634577604
+MSCCR,cvae,3,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+MSCCR,cvae,3,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+MSCCR,cvae,4,covariance,$\gamma=0.1$,0.9986863761755,0.998037291462218,0.998037291462218
+MSCCR,cvae,4,covariance,$\gamma=0.25$,0.9988022841600148,0.998037291462218,0.998037291462218
+MSCCR,cvae,4,covariance,$\gamma=0.75$,0.9990881905218176,0.998037291462218,0.998037291462218
+MSCCR,cvae,4,covariance,$\gamma=0.9$,0.9991113721187208,0.998037291462218,0.998037291462218
+MSCCR,cvae,4,default,MahalaMIA (default),0.9989491009404,0.998037291462218,0.998037291462218
+MSCCR,cvae,4,reference,no reference set,0.9963488984877872,0.9931305201177624,0.9950932286555446
+MSCCR,cvae,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.9991152357182044,0.998037291462218,0.998037291462218
+MSCCR,cvae,4,covariance,own class only ($\gamma=0$),0.8740543840263344,0.6300294406280668,0.7016683022571149
+MSCCR,cvae,4,covariance,"pooled, pseudo-inverse (challenge)",0.9992620524985898,0.9862610402355252,1.0
+MSCCR,cvae,4,covariance,"pooled, ridge",0.9991152357182044,0.998037291462218,0.998037291462218
+MSCCR,cvae,4,ridge,ridge $10^{-2}$,0.9972220719711312,0.9931305201177624,0.9960745829244356
+MSCCR,cvae,4,ridge,ridge $10^{-6}$,0.9999845456020648,1.0,1.0
+MSCCR,cvae,4,ridge,ridge $10^{-8}$,0.9999884092015484,1.0,1.0
+MSCCR,cvae,5,covariance,$\gamma=0.1$,0.9986747268077192,0.9950980392156864,0.9970588235294118
+MSCCR,cvae,5,covariance,$\gamma=0.25$,0.9989731070293728,0.996078431372549,0.9990196078431371
+MSCCR,cvae,5,covariance,$\gamma=0.75$,0.998961481825932,0.9970588235294118,0.9980392156862744
+MSCCR,cvae,5,covariance,$\gamma=0.9$,0.99893823141905,0.9970588235294118,0.9980392156862744
+MSCCR,cvae,5,default,MahalaMIA (default),0.9989808571650004,0.9970588235294118,0.9980392156862744
+MSCCR,cvae,5,reference,no reference set,0.9951561652328916,0.9901960784313726,0.9931372549019608
+MSCCR,cvae,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.9989304812834224,0.9970588235294118,0.9980392156862744
+MSCCR,cvae,5,covariance,own class only ($\gamma=0$),0.8842943501511276,0.7029411764705882,0.7764705882352941
+MSCCR,cvae,5,covariance,"pooled, pseudo-inverse (challenge)",0.9979617143300008,0.984313725490196,0.996078431372549
+MSCCR,cvae,5,covariance,"pooled, ridge",0.9989304812834224,0.9970588235294118,0.9980392156862744
+MSCCR,cvae,5,ridge,ridge $10^{-2}$,0.9962489343563512,0.9892156862745098,0.9950980392156864
+MSCCR,cvae,5,ridge,ridge $10^{-6}$,0.9989963574362551,0.996078431372549,0.9980392156862744
+MSCCR,cvae,5,ridge,ridge $10^{-8}$,0.9990428582500194,0.9970588235294118,0.9980392156862744
+MSCCR,mvn,1,covariance,$\gamma=0.1$,1.0,1.0,1.0
+MSCCR,mvn,1,covariance,$\gamma=0.25$,1.0,1.0,1.0
+MSCCR,mvn,1,covariance,$\gamma=0.75$,1.0,1.0,1.0
+MSCCR,mvn,1,covariance,$\gamma=0.9$,1.0,1.0,1.0
+MSCCR,mvn,1,default,MahalaMIA (default),1.0,1.0,1.0
+MSCCR,mvn,1,reference,no reference set,1.0,1.0,1.0
+MSCCR,mvn,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+MSCCR,mvn,1,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+MSCCR,mvn,1,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+MSCCR,mvn,1,covariance,"pooled, ridge",1.0,1.0,1.0
+MSCCR,mvn,1,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+MSCCR,mvn,1,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+MSCCR,mvn,1,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+MSCCR,mvn,2,covariance,$\gamma=0.1$,1.0,1.0,1.0
+MSCCR,mvn,2,covariance,$\gamma=0.25$,1.0,1.0,1.0
+MSCCR,mvn,2,covariance,$\gamma=0.75$,1.0,1.0,1.0
+MSCCR,mvn,2,covariance,$\gamma=0.9$,1.0,1.0,1.0
+MSCCR,mvn,2,default,MahalaMIA (default),1.0,1.0,1.0
+MSCCR,mvn,2,reference,no reference set,1.0,1.0,1.0
+MSCCR,mvn,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+MSCCR,mvn,2,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+MSCCR,mvn,2,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+MSCCR,mvn,2,covariance,"pooled, ridge",1.0,1.0,1.0
+MSCCR,mvn,2,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+MSCCR,mvn,2,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+MSCCR,mvn,2,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+MSCCR,mvn,3,covariance,$\gamma=0.1$,1.0,1.0,1.0
+MSCCR,mvn,3,covariance,$\gamma=0.25$,1.0,1.0,1.0
+MSCCR,mvn,3,covariance,$\gamma=0.75$,1.0,1.0,1.0
+MSCCR,mvn,3,covariance,$\gamma=0.9$,1.0,1.0,1.0
+MSCCR,mvn,3,default,MahalaMIA (default),1.0,1.0,1.0
+MSCCR,mvn,3,reference,no reference set,1.0,1.0,1.0
+MSCCR,mvn,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+MSCCR,mvn,3,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+MSCCR,mvn,3,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+MSCCR,mvn,3,covariance,"pooled, ridge",1.0,1.0,1.0
+MSCCR,mvn,3,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+MSCCR,mvn,3,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+MSCCR,mvn,3,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+MSCCR,mvn,4,covariance,$\gamma=0.1$,1.0,1.0,1.0
+MSCCR,mvn,4,covariance,$\gamma=0.25$,1.0,1.0,1.0
+MSCCR,mvn,4,covariance,$\gamma=0.75$,1.0,1.0,1.0
+MSCCR,mvn,4,covariance,$\gamma=0.9$,1.0,1.0,1.0
+MSCCR,mvn,4,default,MahalaMIA (default),1.0,1.0,1.0
+MSCCR,mvn,4,reference,no reference set,1.0,1.0,1.0
+MSCCR,mvn,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+MSCCR,mvn,4,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+MSCCR,mvn,4,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+MSCCR,mvn,4,covariance,"pooled, ridge",1.0,1.0,1.0
+MSCCR,mvn,4,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+MSCCR,mvn,4,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+MSCCR,mvn,4,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+MSCCR,mvn,5,covariance,$\gamma=0.1$,1.0,1.0,1.0
+MSCCR,mvn,5,covariance,$\gamma=0.25$,1.0,1.0,1.0
+MSCCR,mvn,5,covariance,$\gamma=0.75$,1.0,1.0,1.0
+MSCCR,mvn,5,covariance,$\gamma=0.9$,1.0,1.0,1.0
+MSCCR,mvn,5,default,MahalaMIA (default),1.0,1.0,1.0
+MSCCR,mvn,5,reference,no reference set,1.0,1.0,1.0
+MSCCR,mvn,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",1.0,1.0,1.0
+MSCCR,mvn,5,covariance,own class only ($\gamma=0$),1.0,1.0,1.0
+MSCCR,mvn,5,covariance,"pooled, pseudo-inverse (challenge)",1.0,1.0,1.0
+MSCCR,mvn,5,covariance,"pooled, ridge",1.0,1.0,1.0
+MSCCR,mvn,5,ridge,ridge $10^{-2}$,1.0,1.0,1.0
+MSCCR,mvn,5,ridge,ridge $10^{-6}$,1.0,1.0,1.0
+MSCCR,mvn,5,ridge,ridge $10^{-8}$,1.0,1.0,1.0
+MSCCR,nd,1,covariance,$\gamma=0.1$,0.9087427790068828,0.5821042281219272,0.7846607669616519
+MSCCR,nd,1,covariance,$\gamma=0.25$,0.9122534107669616,0.6066863323500492,0.7856440511307768
+MSCCR,nd,1,covariance,$\gamma=0.75$,0.9019135631760078,0.5899705014749262,0.7728613569321534
+MSCCR,nd,1,covariance,$\gamma=0.9$,0.897822947394297,0.5742379547689282,0.7610619469026548
+MSCCR,nd,1,default,MahalaMIA (default),0.9086544370698132,0.615535889872173,0.7817109144542773
+MSCCR,nd,1,reference,no reference set,0.7196334193706981,0.2212389380530973,0.4070796460176991
+MSCCR,nd,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.8966591383972469,0.5663716814159292,0.76007866273353
+MSCCR,nd,1,covariance,own class only ($\gamma=0$),0.6372756882989185,0.1101278269419862,0.2704031465093412
+MSCCR,nd,1,covariance,"pooled, pseudo-inverse (challenge)",0.7793602507374632,0.2359882005899705,0.4739429695181907
+MSCCR,nd,1,covariance,"pooled, ridge",0.8964709316617502,0.5683382497541789,0.7581120943952803
+MSCCR,nd,1,ridge,ridge $10^{-2}$,0.8452979043756146,0.3008849557522124,0.632251720747296
+MSCCR,nd,1,ridge,ridge $10^{-6}$,0.805743762291052,0.2310717797443461,0.5349065880039331
+MSCCR,nd,1,ridge,ridge $10^{-8}$,0.7821603060471976,0.2025565388397247,0.4562438544739429
+MSCCR,nd,2,covariance,$\gamma=0.1$,0.8698062329057359,0.2888015717092338,0.6385068762278978
+MSCCR,nd,2,covariance,$\gamma=0.25$,0.8769559690280828,0.3202357563850687,0.6296660117878192
+MSCCR,nd,2,covariance,$\gamma=0.75$,0.8707962556338841,0.325147347740668,0.6473477406679764
+MSCCR,nd,2,covariance,$\gamma=0.9$,0.8678415963634962,0.3153241650294695,0.6709233791748527
+MSCCR,nd,2,default,MahalaMIA (default),0.8753919642513194,0.3025540275049116,0.6247544204322201
+MSCCR,nd,2,reference,no reference set,0.7206017180939173,0.093320235756385,0.4292730844793713
+MSCCR,nd,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.86700951500443,0.3398821218074656,0.6532416502946955
+MSCCR,nd,2,covariance,own class only ($\gamma=0$),0.5999768866289148,0.0383104125736738,0.2111984282907662
+MSCCR,nd,2,covariance,"pooled, pseudo-inverse (challenge)",0.7609615162371431,0.1502946954813359,0.4047151277013752
+MSCCR,nd,2,covariance,"pooled, ridge",0.8669748449478023,0.3349705304518664,0.6512770137524558
+MSCCR,nd,2,ridge,ridge $10^{-2}$,0.7921260449169845,0.1296660117878192,0.5206286836935167
+MSCCR,nd,2,ridge,ridge $10^{-6}$,0.7779845140413729,0.1424361493123772,0.4390962671905697
+MSCCR,nd,2,ridge,ridge $10^{-8}$,0.7618013020532378,0.130648330058939,0.4106090373280943
+MSCCR,nd,3,covariance,$\gamma=0.1$,0.8999730344004006,0.5481335952848723,0.7367387033398821
+MSCCR,nd,3,covariance,$\gamma=0.25$,0.9063138025347665,0.5540275049115914,0.743614931237721
+MSCCR,nd,3,covariance,$\gamma=0.75$,0.9028082745868484,0.4263261296660118,0.7465618860510805
+MSCCR,nd,3,covariance,$\gamma=0.9$,0.9001733502831387,0.4597249508840864,0.7465618860510805
+MSCCR,nd,3,default,MahalaMIA (default),0.9061789745367694,0.412573673870334,0.7455795677799607
+MSCCR,nd,3,reference,no reference set,0.7574829538888248,0.1345776031434184,0.4783889980353634
+MSCCR,nd,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.899545437035325,0.4705304518664047,0.7416502946954814
+MSCCR,nd,3,covariance,own class only ($\gamma=0$),0.6184020956123117,0.0972495088408644,0.2475442043222004
+MSCCR,nd,3,covariance,"pooled, pseudo-inverse (challenge)",0.8121383720482298,0.1699410609037328,0.5451866404715128
+MSCCR,nd,3,covariance,"pooled, ridge",0.89932971223853,0.4675834970530452,0.743614931237721
+MSCCR,nd,3,ridge,ridge $10^{-2}$,0.8368311568242228,0.2976424361493123,0.5884086444007859
+MSCCR,nd,3,ridge,ridge $10^{-6}$,0.829465695905081,0.2141453831041257,0.6218074656188605
+MSCCR,nd,3,ridge,ridge $10^{-8}$,0.8126699795831888,0.2229862475442043,0.5648330058939096
+MSCCR,nd,4,covariance,$\gamma=0.1$,0.9287436347198504,0.4494602551521099,0.7919528949950932
+MSCCR,nd,4,covariance,$\gamma=0.25$,0.9367181040544612,0.5485770363101079,0.8155053974484789
+MSCCR,nd,4,covariance,$\gamma=0.75$,0.93460471513681,0.6104023552502453,0.8213935230618253
+MSCCR,nd,4,covariance,$\gamma=0.9$,0.9328506409711544,0.6025515210991168,0.8194308145240432
+MSCCR,nd,4,default,MahalaMIA (default),0.9371817359925202,0.5907752698724239,0.8292443572129539
+MSCCR,nd,4,reference,no reference set,0.7617820466259185,0.1609421000981354,0.450441609421001
+MSCCR,nd,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.933097911338119,0.6143277723258096,0.8243375858684985
+MSCCR,nd,4,covariance,own class only ($\gamma=0$),0.6339548577036311,0.0775269872423945,0.2453385672227674
+MSCCR,nd,4,covariance,"pooled, pseudo-inverse (challenge)",0.8239280443232133,0.2247301275760549,0.5515210991167812
+MSCCR,nd,4,covariance,"pooled, ridge",0.9329935941520558,0.6113837095191365,0.8243375858684985
+MSCCR,nd,4,ridge,ridge $10^{-2}$,0.8640669793606517,0.1923454367026496,0.6447497546614328
+MSCCR,nd,4,ridge,ridge $10^{-6}$,0.853179356015238,0.2561334641805692,0.6113837095191365
+MSCCR,nd,4,ridge,ridge $10^{-8}$,0.8236189563645073,0.2080471050049067,0.5525024533856723
+MSCCR,nd,5,covariance,$\gamma=0.1$,0.8770479733395335,0.3039215686274509,0.6666666666666666
+MSCCR,nd,5,covariance,$\gamma=0.25$,0.8792993877392855,0.3068627450980392,0.6941176470588235
+MSCCR,nd,5,covariance,$\gamma=0.75$,0.8719367588932806,0.307843137254902,0.6450980392156863
+MSCCR,nd,5,covariance,$\gamma=0.9$,0.8690808339145935,0.3215686274509804,0.6450980392156863
+MSCCR,nd,5,default,MahalaMIA (default),0.8761218321320623,0.2941176470588235,0.6784313725490196
+MSCCR,nd,5,reference,no reference set,0.7249786871270247,0.1676470588235294,0.3901960784313725
+MSCCR,nd,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.8689878322870652,0.3254901960784314,0.6450980392156863
+MSCCR,nd,5,covariance,own class only ($\gamma=0$),0.6044679531891808,0.1009803921568627,0.2098039215686274
+MSCCR,nd,5,covariance,"pooled, pseudo-inverse (challenge)",0.7811594202898551,0.2205882352941176,0.492156862745098
+MSCCR,nd,5,covariance,"pooled, ridge",0.8689839572192514,0.3294117647058823,0.6450980392156863
+MSCCR,nd,5,ridge,ridge $10^{-2}$,0.8063396109431915,0.2186274509803921,0.5088235294117647
+MSCCR,nd,5,ridge,ridge $10^{-6}$,0.799069983724715,0.246078431372549,0.5058823529411764
+MSCCR,nd,5,ridge,ridge $10^{-8}$,0.7801519026582965,0.2049019607843137,0.4892156862745098
+MSCCR,tabpfn,1,covariance,$\gamma=0.1$,0.7340600417895773,0.1219272369714847,0.3480825958702065
+MSCCR,tabpfn,1,covariance,$\gamma=0.25$,0.7209700712881022,0.0865290068829891,0.319567354965585
+MSCCR,tabpfn,1,covariance,$\gamma=0.75$,0.7020303281710915,0.0855457227138643,0.2723697148475909
+MSCCR,tabpfn,1,covariance,$\gamma=0.9$,0.7003134218289085,0.095378564405113,0.2723697148475909
+MSCCR,tabpfn,1,default,MahalaMIA (default),0.7080721484759095,0.0737463126843657,0.2841691248770894
+MSCCR,tabpfn,1,reference,no reference set,0.5912649029006882,0.0629301868239921,0.2035398230088495
+MSCCR,tabpfn,1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6997065511307767,0.0845624385447394,0.2743362831858407
+MSCCR,tabpfn,1,covariance,own class only ($\gamma=0$),0.6107116519174041,0.0383480825958702,0.2851524090462143
+MSCCR,tabpfn,1,covariance,"pooled, pseudo-inverse (challenge)",0.6462097468043264,0.0688298918387414,0.2202556538839724
+MSCCR,tabpfn,1,covariance,"pooled, ridge",0.6996873463618485,0.0845624385447394,0.2713864306784661
+MSCCR,tabpfn,1,ridge,ridge $10^{-2}$,0.7630630838249753,0.1317600786627335,0.3667649950835792
+MSCCR,tabpfn,1,ridge,ridge $10^{-6}$,0.6447847529498525,0.0648967551622418,0.2222222222222222
+MSCCR,tabpfn,1,ridge,ridge $10^{-8}$,0.6425032264011798,0.0698131760078662,0.2232055063913471
+MSCCR,tabpfn,2,covariance,$\gamma=0.1$,0.6707885511768558,0.0667976424361493,0.230844793713163
+MSCCR,tabpfn,2,covariance,$\gamma=0.25$,0.6881929196039909,0.0628683693516699,0.2789783889980353
+MSCCR,tabpfn,2,covariance,$\gamma=0.75$,0.7294579914480528,0.0520628683693516,0.2701375245579567
+MSCCR,tabpfn,2,covariance,$\gamma=0.9$,0.7343849917177088,0.037328094302554,0.2652259332023575
+MSCCR,tabpfn,2,default,MahalaMIA (default),0.7133595284872298,0.0677799607072691,0.2986247544204322
+MSCCR,tabpfn,2,reference,no reference set,0.6233753226241381,0.043222003929273,0.2318271119842829
+MSCCR,tabpfn,2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7350706883932355,0.0510805500982318,0.2858546168958742
+MSCCR,tabpfn,2,covariance,own class only ($\gamma=0$),0.5697908239916791,0.0609037328094302,0.1316306483300589
+MSCCR,tabpfn,2,covariance,"pooled, pseudo-inverse (challenge)",0.6773065218228745,0.0481335952848723,0.2387033398821218
+MSCCR,tabpfn,2,covariance,"pooled, ridge",0.7348511113679264,0.0510805500982318,0.2848722986247544
+MSCCR,tabpfn,2,ridge,ridge $10^{-2}$,0.6877768789244577,0.0795677799607072,0.2170923379174852
+MSCCR,tabpfn,2,ridge,ridge $10^{-6}$,0.6733541353673099,0.0324165029469548,0.2367387033398821
+MSCCR,tabpfn,2,ridge,ridge $10^{-8}$,0.6713124542547864,0.0343811394891945,0.2347740667976424
+MSCCR,tabpfn,3,covariance,$\gamma=0.1$,0.6956007550367888,0.0962671905697446,0.2524557956777996
+MSCCR,tabpfn,3,covariance,$\gamma=0.25$,0.701086328441003,0.0972495088408644,0.2318271119842829
+MSCCR,tabpfn,3,covariance,$\gamma=0.75$,0.6985669709927192,0.0451866404715127,0.2347740667976424
+MSCCR,tabpfn,3,covariance,$\gamma=0.9$,0.6963480873685428,0.0471512770137524,0.2524557956777996
+MSCCR,tabpfn,3,default,MahalaMIA (default),0.7021919180245771,0.0628683693516699,0.2445972495088408
+MSCCR,tabpfn,3,reference,no reference set,0.6346084209715321,0.0176817288801571,0.2013752455795678
+MSCCR,tabpfn,3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6949651373319465,0.0461689587426326,0.2455795677799607
+MSCCR,tabpfn,3,covariance,own class only ($\gamma=0$),0.5670364806040293,0.0903732809430255,0.212180746561886
+MSCCR,tabpfn,3,covariance,"pooled, pseudo-inverse (challenge)",0.6297353519010748,0.0314341846758349,0.2298624754420432
+MSCCR,tabpfn,3,covariance,"pooled, ridge",0.69499595516006,0.0451866404715127,0.2455795677799607
+MSCCR,tabpfn,3,ridge,ridge $10^{-2}$,0.7168958742632614,0.0923379174852652,0.3349705304518664
+MSCCR,tabpfn,3,ridge,ridge $10^{-6}$,0.6251242343695829,0.0304518664047151,0.2239685658153241
+MSCCR,tabpfn,3,ridge,ridge $10^{-8}$,0.6222966986401635,0.0314341846758349,0.2239685658153241
+MSCCR,tabpfn,4,covariance,$\gamma=0.1$,0.7397556659686431,0.0814524043179587,0.3738959764474975
+MSCCR,tabpfn,4,covariance,$\gamma=0.25$,0.7374761422731875,0.0736015701668302,0.3689892051030422
+MSCCR,tabpfn,4,covariance,$\gamma=0.75$,0.7325848253266674,0.0775269872423945,0.4062806673209028
+MSCCR,tabpfn,4,covariance,$\gamma=0.9$,0.7319357406133851,0.0765456329735034,0.4278704612365064
+MSCCR,tabpfn,4,default,MahalaMIA (default),0.73397185754136,0.0745829244357213,0.3856722276741904
+MSCCR,tabpfn,4,reference,no reference set,0.6316135164164343,0.0166830225711481,0.2433758586849853
+MSCCR,tabpfn,4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7313871094866822,0.0755642787046123,0.4298331697742885
+MSCCR,tabpfn,4,covariance,own class only ($\gamma=0$),0.5830326165068425,0.0314033366045142,0.2001962708537782
+MSCCR,tabpfn,4,covariance,"pooled, pseudo-inverse (challenge)",0.6888488791697898,0.0814524043179587,0.3493621197252208
+MSCCR,tabpfn,4,covariance,"pooled, ridge",0.7310664307295248,0.0736015701668302,0.4317958783120706
+MSCCR,tabpfn,4,ridge,ridge $10^{-2}$,0.7582391258992527,0.1177625122669283,0.4200196270853778
+MSCCR,tabpfn,4,ridge,ridge $10^{-6}$,0.6865345830789796,0.0804710500490677,0.3267909715407262
+MSCCR,tabpfn,4,ridge,ridge $10^{-8}$,0.6848809624999034,0.0794896957801766,0.3199214916584887
+MSCCR,tabpfn,5,covariance,$\gamma=0.1$,0.6973107029373015,0.0539215686274509,0.2676470588235294
+MSCCR,tabpfn,5,covariance,$\gamma=0.25$,0.6945555297217703,0.0784313725490196,0.2686274509803921
+MSCCR,tabpfn,5,covariance,$\gamma=0.75$,0.6851158645276292,0.0862745098039215,0.2519607843137255
+MSCCR,tabpfn,5,covariance,$\gamma=0.9$,0.6827016972797024,0.0794117647058823,0.2411764705882353
+MSCCR,tabpfn,5,default,MahalaMIA (default),0.6896806944121522,0.1029411764705882,0.2490196078431372
+MSCCR,tabpfn,5,reference,no reference set,0.6136092381616678,0.0323529411764705,0.1852941176470588
+MSCCR,tabpfn,5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6815779276137333,0.0764705882352941,0.2352941176470588
+MSCCR,tabpfn,5,covariance,own class only ($\gamma=0$),0.5869565217391304,0.0372549019607843,0.153921568627451
+MSCCR,tabpfn,5,covariance,"pooled, pseudo-inverse (challenge)",0.631147795086414,0.0401960784313725,0.1990196078431372
+MSCCR,tabpfn,5,covariance,"pooled, ridge",0.6811632953576687,0.0745098039215686,0.2323529411764706
+MSCCR,tabpfn,5,ridge,ridge $10^{-2}$,0.731171045493296,0.0568627450980392,0.3333333333333333
+MSCCR,tabpfn,5,ridge,ridge $10^{-6}$,0.6302836549639619,0.0480392156862745,0.2068627450980392
+MSCCR,tabpfn,5,ridge,ridge $10^{-8}$,0.6282763698364722,0.0490196078431372,0.2029411764705882
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.1$,0.7674648168633235,0.295968534906588,0.471976401179941
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.25$,0.7555924287118978,0.2851524090462143,0.4690265486725664
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.75$,0.7401325897246804,0.2536873156342183,0.4267453294001966
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,$\gamma=0.9$,0.7377396755162242,0.2536873156342183,0.408062930186824
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,default,MahalaMIA (default),0.7457711098820059,0.2487708947885939,0.4483775811209439
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,reference,no reference set,0.6534960361356932,0.1101278269419862,0.3235004916420845
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.736003564405113,0.2340216322517207,0.3962635201573254
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,own class only ($\gamma=0$),0.7125046091445428,0.303834808259587,0.4188790560471976
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"pooled, pseudo-inverse (challenge)",0.7074537549164208,0.1907571288102261,0.3746312684365782
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,covariance,"pooled, ridge",0.7360304510816125,0.232055063913471,0.3962635201573254
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-2}$,0.7884594702556539,0.3539823008849557,0.5575221238938053
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-6}$,0.7083794247787611,0.1563421828908554,0.3893805309734513
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",1,ridge,ridge $10^{-8}$,0.707549778761062,0.1563421828908554,0.3913470993117011
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.1$,0.7713702376824993,0.2190569744597249,0.4479371316306483
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.25$,0.7606648946415501,0.1915520628683693,0.4410609037328094
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.75$,0.7468007242189606,0.1689587426326129,0.4223968565815324
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,$\gamma=0.9$,0.7441542432297084,0.1738703339882122,0.4223968565815324
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,default,MahalaMIA (default),0.7515312608343927,0.162082514734774,0.4390962671905697
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,reference,no reference set,0.6828267652837167,0.0943025540275049,0.393909626719057
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7420855965175854,0.174852652259332,0.4076620825147348
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,own class only ($\gamma=0$),0.6953811780114796,0.2239685658153241,0.412573673870334
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"pooled, pseudo-inverse (challenge)",0.7148272275511384,0.1198428290766208,0.3516699410609037
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,covariance,"pooled, ridge",0.7419546207481027,0.1738703339882122,0.4066797642436149
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-2}$,0.7803459301205747,0.3565815324165029,0.4823182711198428
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-6}$,0.7164336068415578,0.0992141453831041,0.3801571709233792
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",2,ridge,ridge $10^{-8}$,0.7156207866250627,0.0982318271119842,0.3821218074656188
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.1$,0.7623868407873955,0.2701375245579567,0.4783889980353634
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.25$,0.752737008359336,0.2111984282907662,0.4783889980353634
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.75$,0.7405601140259641,0.1846758349705304,0.4459724950884086
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,$\gamma=0.9$,0.7377672483531723,0.1925343811394892,0.4292730844793713
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,default,MahalaMIA (default),0.7449940290458029,0.2043222003929273,0.4656188605108055
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,reference,no reference set,0.6990176817288802,0.1031434184675835,0.3713163064833006
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7352825609615161,0.1925343811394892,0.4400785854616896
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,own class only ($\gamma=0$),0.7179822027042644,0.2966601178781925,0.4518664047151277
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"pooled, pseudo-inverse (challenge)",0.7153434261720405,0.1326129666011787,0.3880157170923379
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,covariance,"pooled, ridge",0.7353056743326014,0.1915520628683693,0.43713163064833
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-2}$,0.7769135945144267,0.3595284872298624,0.5009823182711198
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-6}$,0.7166840016949805,0.1512770137524558,0.393909626719057
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",3,ridge,ridge $10^{-8}$,0.7160984629608229,0.1522593320235756,0.3929273084479371
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.1$,0.7595759313206556,0.2620215897939156,0.492639842983317
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.25$,0.7475369553290627,0.2031403336604514,0.4631992149165849
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.75$,0.7363093352290728,0.1609421000981354,0.4474975466143278
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,$\gamma=0.9$,0.734732986639673,0.1560353287536801,0.4671246319921491
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,default,MahalaMIA (default),0.7394233964130342,0.1658488714425907,0.451422963689892
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,reference,no reference set,0.661888681971672,0.0520117762512266,0.310107948969578
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.7333305000270451,0.1442590775269872,0.4602551521099117
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,own class only ($\gamma=0$),0.7019039818256281,0.2649656526005888,0.4033366045142296
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"pooled, pseudo-inverse (challenge)",0.7043187315030175,0.1216879293424926,0.3729146221786065
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,covariance,"pooled, ridge",0.7334348172131084,0.1452404317958783,0.4612365063788027
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-2}$,0.7881472495035275,0.3925417075564278,0.5240431795878312
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-6}$,0.7041100971308909,0.1000981354268891,0.3581943081452404
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",4,ridge,ridge $10^{-8}$,0.7032330600480631,0.1000981354268891,0.3562315996074583
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.1$,0.6911570952491668,0.25,0.4009803921568627
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.25$,0.6782453692939627,0.2029411764705882,0.3696078431372549
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.75$,0.6667635433620088,0.1950980392156862,0.353921568627451
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,$\gamma=0.9$,0.6661745330543284,0.1794117647058823,0.3382352941176471
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,default,MahalaMIA (default),0.6694450902890801,0.1980392156862745,0.3617647058823529
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,reference,no reference set,0.6440440207703635,0.0990196078431372,0.3215686274509804
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"own class mean, pooled covariance ($\gamma=1$)",0.6647795086414012,0.1696078431372549,0.3264705882352941
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,own class only ($\gamma=0$),0.6881655428970007,0.2480392156862745,0.4245098039215686
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"pooled, pseudo-inverse (challenge)",0.6418894830659536,0.1196078431372549,0.292156862745098
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,covariance,"pooled, ridge",0.6649926373711541,0.1715686274509804,0.3245098039215686
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-2}$,0.7316980547159575,0.3352941176470588,0.5049019607843137
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-6}$,0.640091451600403,0.138235294117647,0.2970588235294117
+MSCCR,"tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard",5,ridge,ridge $10^{-8}$,0.6394559404789585,0.1352941176470588,0.2941176470588235

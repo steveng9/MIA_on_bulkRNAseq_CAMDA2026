@@ -1,0 +1,36 @@
+{
+  "run_id": "GTEX__redsigma__tabpfn__s3__8cb140e9",
+  "timestamp": "2026-11-15T12:03:03+00:00",
+  "dataset": "GTEX",
+  "attack": "redsigma",
+  "generator": "tabpfn",
+  "split": 3,
+  "tag": "auto",
+  "experiment": "paper_grid_gtex",
+  "variant": "redsigma",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "redsigma",
+    "rule": "auto",
+    "use_labels": false,
+    "attack": "redsigma"
+  },
+  "target": {
+    "fingerprint": "39f48cfb01d0d7c7",
+    "params": {
+      "seed": 3167,
+      "device": "cuda",
+      "verbose": true,
+      "name": "tabpfn",
+      "preprocess": "none",
+      "temperature": 1.0,
+      "n_permutations": 3,
+      "n_estimators": null,
+      "model_version": "default"
+    },
+    "seed": 3167,
+    "source": "trained"
+  }
+}

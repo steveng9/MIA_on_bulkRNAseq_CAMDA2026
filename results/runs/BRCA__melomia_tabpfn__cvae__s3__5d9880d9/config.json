@@ -1,0 +1,41 @@
+{
+  "run_id": "BRCA__melomia_tabpfn__cvae__s3__5d9880d9",
+  "timestamp": "2026-11-20T21:28:55+00:00",
+  "dataset": "BRCA",
+  "attack": "melomia_tabpfn",
+  "generator": "cvae",
+  "split": 3,
+  "tag": "g200_typ_k30_e2",
+  "experiment": "melomia_tabpfn_brca",
+  "variant": "melomia_tabpfn",
+  "notes": "MeLoMIA-TabPFN: TabPFN conditional-density probe, typicality residual, LiRA on TabPFN shadows",
+  "params": {
+    "seed": 42,
+    "name": "melomia_tabpfn",
+    "n_genes": 200,
+    "gene_stride": 1,
+    "typicality": true,
+    "n_shadows": 30,
+    "shadow_folds": 5,
+    "pool_folds": 5,
+    "n_estimators": 2,
+    "attack": "melomia_tabpfn"
+  },
+  "target": {
+    "fingerprint": "f33db8b7c293715b",
+    "params": {
+      "preprocess": "standard",
+      "optimizer": "adam",
+      "scheduler": "none",
+      "lr": 0.001,
+      "batch_size": 64,
+      "num_iters": 10000,
+      "z_dim": 128,
+      "beta": 0.001,
+      "condition_type": "embedding",
+      "early_stopping": false
+    },
+    "seed": 3908,
+    "source": "trained"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "run_id": "MSCCR__mamamia_v2__pgg__s4__da5e31f5",
+  "timestamp": "2026-12-24T21:22:49+00:00",
+  "dataset": "MSCCR",
+  "attack": "mamamia_v2",
+  "generator": "pgg",
+  "split": 4,
+  "tag": "cl-public_ed-auto_cc",
+  "experiment": "paper_grid_mscr",
+  "variant": "mamamia_v2",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "mamamia_v2",
+    "cliques": "public",
+    "edges": "auto",
+    "families": [
+      "1way",
+      "gl",
+      "tree"
+    ],
+    "class_centre": true,
+    "alpha": 0.5,
+    "calibrate": true,
+    "n_shadows": 20,
+    "shadow_frac": 0.8,
+    "n_bins": 16,
+    "synth": "release",
+    "attack": "mamamia_v2"
+  },
+  "target": {
+    "fingerprint": "7125a711d9c17a3f",
+    "params": {
+      "seed": 4881,
+      "device": "cuda",
+      "verbose": true,
+      "name": "pgg",
+      "epsilon": 10.0,
+      "delta": 1e-05,
+      "iterations": 10000
+    },
+    "seed": 4881,
+    "source": "trained"
+  }
+}

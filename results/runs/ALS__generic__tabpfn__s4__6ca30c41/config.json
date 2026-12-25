@@ -1,0 +1,35 @@
+{
+  "run_id": "ALS__generic__tabpfn__s4__6ca30c41",
+  "timestamp": "2026-12-25T13:27:56+00:00",
+  "dataset": "ALS",
+  "attack": "generic",
+  "generator": "tabpfn",
+  "split": 4,
+  "tag": "conf_lr",
+  "experiment": "paper_grid_als",
+  "variant": "generic_conf_lr",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "conf_lr",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "e4a047ca5cf37562",
+    "params": {
+      "seed": 4167,
+      "device": "cuda",
+      "verbose": true,
+      "name": "tabpfn",
+      "preprocess": "none",
+      "temperature": 1.0,
+      "n_permutations": 3,
+      "n_estimators": null,
+      "model_version": "default"
+    },
+    "seed": 4167,
+    "source": "trained"
+  }
+}

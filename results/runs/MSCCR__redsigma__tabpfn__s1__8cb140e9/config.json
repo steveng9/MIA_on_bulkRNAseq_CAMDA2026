@@ -1,0 +1,36 @@
+{
+  "run_id": "MSCCR__redsigma__tabpfn__s1__8cb140e9",
+  "timestamp": "2026-12-25T06:23:05+00:00",
+  "dataset": "MSCCR",
+  "attack": "redsigma",
+  "generator": "tabpfn",
+  "split": 1,
+  "tag": "auto",
+  "experiment": "paper_grid_mscr",
+  "variant": "redsigma",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "redsigma",
+    "rule": "auto",
+    "use_labels": false,
+    "attack": "redsigma"
+  },
+  "target": {
+    "fingerprint": "01242aeb2d21a6e6",
+    "params": {
+      "seed": 1167,
+      "device": "cuda",
+      "verbose": true,
+      "name": "tabpfn",
+      "preprocess": "none",
+      "temperature": 1.0,
+      "n_permutations": 3,
+      "n_estimators": null,
+      "model_version": "default"
+    },
+    "seed": 1167,
+    "source": "trained"
+  }
+}

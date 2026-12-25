@@ -1,0 +1,33 @@
+{
+  "run_id": "MSCCR__generic__pgg__s5__d79406db",
+  "timestamp": "2026-12-24T21:23:24+00:00",
+  "dataset": "MSCCR",
+  "attack": "generic",
+  "generator": "pgg",
+  "split": 5,
+  "tag": "conf_rf",
+  "experiment": "paper_grid_mscr",
+  "variant": "generic_conf_rf",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "conf_rf",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "4cdab292d5bebc46",
+    "params": {
+      "seed": 5881,
+      "device": "cuda",
+      "verbose": true,
+      "name": "pgg",
+      "epsilon": 10.0,
+      "delta": 1e-05,
+      "iterations": 10000
+    },
+    "seed": 5881,
+    "source": "trained"
+  }
+}

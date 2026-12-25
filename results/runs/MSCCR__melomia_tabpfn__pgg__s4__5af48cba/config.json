@@ -1,0 +1,38 @@
+{
+  "run_id": "MSCCR__melomia_tabpfn__pgg__s4__5af48cba",
+  "timestamp": "2026-12-25T13:24:59+00:00",
+  "dataset": "MSCCR",
+  "attack": "melomia_tabpfn",
+  "generator": "pgg",
+  "split": 4,
+  "tag": "g200_typ_e2",
+  "experiment": "melomia_tabpfn_mscr",
+  "variant": "melomia_tabpfn_noshadow",
+  "notes": "MeLoMIA-TabPFN: TabPFN conditional-density probe, typicality residual, LiRA on TabPFN shadows",
+  "params": {
+    "seed": 42,
+    "name": "melomia_tabpfn",
+    "n_genes": 200,
+    "gene_stride": 1,
+    "typicality": true,
+    "n_shadows": 0,
+    "shadow_folds": 5,
+    "pool_folds": 5,
+    "n_estimators": 2,
+    "attack": "melomia_tabpfn"
+  },
+  "target": {
+    "fingerprint": "7125a711d9c17a3f",
+    "params": {
+      "seed": 4881,
+      "device": "cuda",
+      "verbose": true,
+      "name": "pgg",
+      "epsilon": 10.0,
+      "delta": 1e-05,
+      "iterations": 10000
+    },
+    "seed": 4881,
+    "source": "trained"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "run_id": "ALS__mamamia_v2__mvn__s2__da5e31f5",
+  "timestamp": "2026-12-24T19:29:33+00:00",
+  "dataset": "ALS",
+  "attack": "mamamia_v2",
+  "generator": "mvn",
+  "split": 2,
+  "tag": "cl-public_ed-auto_cc",
+  "experiment": "paper_grid_als",
+  "variant": "mamamia_v2",
+  "notes": "paper grid: default attack settings, all main-text generators, 5 splits",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "mamamia_v2",
+    "cliques": "public",
+    "edges": "auto",
+    "families": [
+      "1way",
+      "gl",
+      "tree"
+    ],
+    "class_centre": true,
+    "alpha": 0.5,
+    "calibrate": true,
+    "n_shadows": 20,
+    "shadow_frac": 0.8,
+    "n_bins": 16,
+    "synth": "release",
+    "attack": "mamamia_v2"
+  },
+  "target": {
+    "fingerprint": "2f29662c6b7ca985",
+    "params": {
+      "seed": 2958,
+      "device": "cuda",
+      "verbose": true,
+      "name": "mvn",
+      "noise_level": 0.7
+    },
+    "seed": 2958,
+    "source": "trained"
+  }
+}
