@@ -71,7 +71,12 @@ prepare() {       # cohort name, config basename
 # top of the stack.
 offdiag() {       # cohort name, config basename
   local DS=$1 CFG=configs/experiments/melomia_tabpfn_$2.yaml P=$2
-  for g in mvn cvae nd pgg "$PGM"; do
+  # ALS forks the challenge generator, so it has no plain `pgg` target and
+  # naming one here logged `skip als_offdiag_pgg: no targets` and silently left
+  # the column out (2026-12-25; the stage was then run by hand).
+  local chal=pgg
+  [ "$DS" = ALS ] && chal=pgg@bin_mean=corrected
+  for g in mvn cvae nd "$chal" "$PGM"; do
     if have "$DS" "$g"; then
       run "${P}_offdiag_${g%%@*}" "$CFG" --only $MAIN --generators "$g"
     else
