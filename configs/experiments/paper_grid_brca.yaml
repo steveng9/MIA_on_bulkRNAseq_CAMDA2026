@@ -56,15 +56,10 @@ attacks:
   generic_conf_rf:
     class: generic
     params: {method: conf_rf}
-  # These three were added to every other cohort's grid but never to BRCA's, so
-  # results/index.csv had seven generic attacks for COMBINED, GTEx, MSCCR and
-  # ALS and only four for BRCA (2026-12-25).
-  generic_logan_d1:
-    class: generic
-    params: {method: logan_d1}
-  generic_gan_leaks_cal:
-    class: generic
-    params: {method: gan_leaks_cal}
-  generic_domias_kde:
-    class: generic
-    params: {method: domias_kde}
+  # logan_d1, gan_leaks_cal and domias_kde are deliberately absent, and adding
+  # them here does not work: all three calibrate against a set of known
+  # non-members, and of the two challenge cohorts only TCGA-COMBINED ships one
+  # (`has_reference` in mia/datasets.py).  They raise
+  # "needs a reference set; BRCA has none" (mia/attacks/generic.py).  The
+  # cohorts we built ourselves -- GTEx, MSCCR, ALS -- hold donors out for this,
+  # so BRCA carries four generic baselines where the other four carry seven.
