@@ -69,6 +69,7 @@ from scipy.stats import mannwhitneyu  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from mia import csvlock  # noqa: E402
 from mia import datasets as D  # noqa: E402
 from mia import targets as T  # noqa: E402
 
@@ -174,12 +175,17 @@ def main():
     with ProcessPoolExecutor(args.workers) as pool:
         for r in pool.map(one, jobs):
             rows += r
-    new = pd.DataFrame(rows)
     key = ["dataset", "generator", "split", "delta_vst", "cutoff"]
-    if OUT.exists():
-        old = pd.read_csv(OUT).rename(columns={"lfc": "delta_vst"})   # pre-2026-12 column name
-        new = pd.concat([old, new]).drop_duplicates(key, keep="last")
-    new.sort_values(key).to_csv(OUT, index=False)
+    # Hold the lock across both the read and the write.  This file covers every
+    # cohort at once, so before the lock two of these running together left only
+    # the later one's new rows -- the loser's vanished.  That is what forced the
+    # whole scoring chain to be serial (mia/csvlock.py).
+    with csvlock.atomic_update(OUT) as tmp:
+        new = pd.DataFrame(rows)
+        if OUT.exists():
+            old = pd.read_csv(OUT).rename(columns={"lfc": "delta_vst"})  # pre-2026-12 name
+            new = pd.concat([old, new]).drop_duplicates(key, keep="last")
+        new.sort_values(key).to_csv(tmp, index=False)
     print(f"wrote {OUT} ({len(new)} rows)")
 
 

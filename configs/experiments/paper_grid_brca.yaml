@@ -56,3 +56,15 @@ attacks:
   generic_conf_rf:
     class: generic
     params: {method: conf_rf}
+  # These three were added to every other cohort's grid but never to BRCA's, so
+  # results/index.csv had seven generic attacks for COMBINED, GTEx, MSCCR and
+  # ALS and only four for BRCA (2026-12-25).
+  generic_logan_d1:
+    class: generic
+    params: {method: logan_d1}
+  generic_gan_leaks_cal:
+    class: generic
+    params: {method: gan_leaks_cal}
+  generic_domias_kde:
+    class: generic
+    params: {method: domias_kde}

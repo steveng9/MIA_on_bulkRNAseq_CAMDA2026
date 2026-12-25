@@ -21,7 +21,11 @@ generators:
   - cvae
   - nd
   - "tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard"
-  - pgg
+  # ALS forks the challenge implementation: an empty top bin makes the released
+  # code read past the end of its quantile array, which no released cohort
+  # triggers and ALS does (mia/generators/pgg.py).  There is no plain `pgg`
+  # target for this cohort, so naming one here silently drops the column.
+  - pgg@bin_mean=corrected
   - "pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16"
 splits: [1, 2, 3, 4, 5]
 

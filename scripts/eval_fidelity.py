@@ -31,6 +31,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from mia import csvlock  # noqa: E402
 from mia import datasets as D  # noqa: E402
 from mia import fidelity as F  # noqa: E402
 from mia import targets as T  # noqa: E402
@@ -81,13 +82,17 @@ def main():
     if not rows:
         print("nothing to score")
         return
-    df = pd.DataFrame(rows)
-    if OUT.exists():
-        df = pd.concat([pd.read_csv(OUT), df], ignore_index=True)
     key = ["dataset", "generator", "split", "config"]
-    df = df.drop_duplicates(subset=key, keep="last").sort_values(key)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(OUT, index=False)
+    # Hold the lock across both the read and the write.  This file covers every
+    # cohort at once, so before the lock two of these running together left only
+    # the later one's new rows -- the loser's vanished.  That is what forced the
+    # whole scoring chain to be serial (mia/csvlock.py).
+    with csvlock.atomic_update(OUT) as tmp:
+        df = pd.DataFrame(rows)
+        if OUT.exists():
+            df = pd.concat([pd.read_csv(OUT), df], ignore_index=True)
+        df = df.drop_duplicates(subset=key, keep="last").sort_values(key)
+        df.to_csv(tmp, index=False)
     print(f"\n{len(rows)} rows -> {OUT}")
 
 
