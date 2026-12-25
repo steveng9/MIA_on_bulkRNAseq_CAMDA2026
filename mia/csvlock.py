@@ -17,6 +17,18 @@ only the old version or the new one.
 
 The lock lives beside the target as `<name>.lock` and is never deleted; an empty
 lock file is cheaper than the race that removing it would reintroduce.
+
+Who holds it, as of 2026-12-25: `mia/runs.py` for `results/index.csv`, and
+`scripts/eval_fidelity.py`, `scripts/eval_bio.py` and
+`scripts/mahalamia_ablation.py` for `results/fidelity.csv`, `results/bio.csv`
+and `results/mahalamia_ablation.csv`.  Those last three went unlocked for months
+after this module was written, and the cost was not a corrupt file but a silent
+one: each covers every cohort, so two scoring passes at once left only the later
+one's new rows, and the loser's simply never appeared.  That is why the scoring
+chain was built to run one cohort at a time
+(`scripts/score_new_cohort.sh`, `scripts/finish_new_cohorts.sh`) -- a
+serialisation that is no longer necessary.  If you add a result CSV, lock it
+here before anything writes it twice.
 """
 
 from __future__ import annotations

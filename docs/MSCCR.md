@@ -140,6 +140,49 @@ version on the cohort, as the paper already does for MVN and DP-PGM, and records
 which backend filled it; `paper_figures.melomia_fallbacks()` lists them, and the
 main-text figure's caption should be written from that list rather than by hand.
 
+### Two cards, one of them greedy: how MeLoMIA-ND was lost
+
+Every `melomia_nd` run for this cohort died of CUDA out-of-memory on 2026-12-25,
+and nothing noticed until the paper grid was inspected: `results/index.csv` held
+no MeLoMIA-ND row for MSCCR or ALS at all, while `logs/new_cohorts_drive/progress.log`
+read `MeLoMIA-ND and fidelity scored for the challenge generators`.  The stage
+had run, the fidelity half of it had succeeded, and the attack half had thrown.
+
+The cause is TabPFN's `memory_saving_mode`, which defaults to `auto` and sizes
+its batches to the memory free on the card.  `scripts/queue_sota_new_cohorts.sh`
+was fitting the TabSyn and TabPFN targets on GPU 1, where it grew to about
+44 GB of 49, and `scripts/queue_melomia_nd_new.sh` had been moved to that same
+card to keep off GPU 0.  A NoisyDiffusion fit needs only a few GB, so it is the
+one that loses: both cohorts stopped at synth-shadow 11 of 20, mid-`fit`, in
+`optimizer.step`.  The tracebacks are in `logs/melomia_nd_new/*_prepare.log` and
+`logs/{mscr,als}_score/melomia_nd_*.log`.
+
+Three things made this worse than one failed stage.
+
+  * `MELOMIA_DEFAULT` in `scripts/paper_figures.py` is MeLoMIA-ND, so a cohort
+    without it loses the MeLoMIA row of its MVN, NoisyDiffusion and both DP-PGM
+    columns -- four cells a cohort -- and the TabSyn column loses the fallback
+    it was given on 2026-12-24.  `cells` returns no row rather than an empty
+    one, so the table simply came out short instead of visibly blank.
+  * The queue stamped `ND stack ready (exit 1)` and the driver went on.  A
+    non-zero exit in a stamp is not a stop.
+  * Nothing cross-checks `results/index.csv` against the grid the paper draws,
+    so a missing attack is invisible until someone renders the table.
+
+The repair is `scripts/queue_fill_gpu1.sh`: both cohorts at once on a card that
+is now idle, resuming from the cached shadows (ALS had 18 of 20).  The lesson for
+scheduling is narrow and worth keeping: **a TabPFN fit and a small torch fit must
+not share a card.**  TabPFN shrinks when the card is busy and grows when it is
+free, so it will take whatever it is given and the small job cannot reserve
+against it.  `scripts/queue_gtex_tabpfn_helper.sh` waits for this repair to
+finish for exactly that reason.
+
+One result worth recording from the repair: MeLoMIA-ND reads the TabPFN release
+at 0.629 AUC on MSCCR where MeLoMIA-TabPFN reads it at 0.952, and on GTEx the
+same pair is 0.721 against BRCA's 0.957.  That is the clearest evidence yet that
+a TabSyn or TabPFN column needs its family-matched backend and that the
+diffusion fallback understates those generators badly -- see the section above.
+
 ## Results
 
 (To be filled in as the queue completes — see `logs/mscr/progress.log` and the
