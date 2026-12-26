@@ -39,8 +39,12 @@ TABSYN = ("tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,"
 PGM = "pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16"
 PGG_ALS = "pgg@bin_mean=corrected"      # ALS only: see mia/generators/pgg.py
 GEN = {"mvn": "MVN", "cvae": "CVAE", "nd": "NoisyDiffusion", TABSYN: "TabSyn", "tabpfn": "TabPFN",
-       "pgg": "DP-PGM (challenge)", PGG_ALS: "DP-PGM (challenge)", PGM: "DP-PGM (corrected)"}
+       "pgg": "DP-PGM (challenge)", PGG_ALS: "DP-PGM (challenge)", PGM: "DP-PGM"}
 DP = {"pgg", PGG_ALS, PGM}
+# The attack figures fold ALS's release of the challenge generator into the `pgg`
+# column, because it is the same generator with one bug fixed, so a lookup of the
+# attacks has to ask for the name that column carries (scripts/paper_figures.py).
+EX_ALIAS = {PGG_ALS: "pgg"}
 COHORT = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx",
           "MSCCR": "MSCCR", "ALS": "ALS"}
 
@@ -87,12 +91,15 @@ def quality(cohorts=("BRCA",), extra=("COMBINED",)) -> None:
         print(f"% ---- {COHORT[ds]}: utility, W1, corr. error, discriminator, DE recall / precision, "
               "co-expression recall / precision, attack AUC, TPR at 1% FPR"
               + "".join(f"; {COHORT[x]} utility, attack AUC" for x in extra))
+        rule = False
         for g, name in GEN.items():
-            if (ds, g) not in fid.index or (ds, g) not in ex.index:
+            gx = EX_ALIAS.get(g, g)
+            if (ds, g) not in fid.index or (ds, gx) not in ex.index:
                 continue        # not built, or not yet in the paper (PF.NOT_IN_PAPER)
-            if g == "pgg":
+            if g in DP and not rule:      # the private generators go below a rule
                 print("  \\midrule")
-            r, q, x = fid.loc[(ds, g)], b.loc[(ds, g)], ex.loc[(ds, g)]
+                rule = True
+            r, q, x = fid.loc[(ds, g)], b.loc[(ds, g)], ex.loc[(ds, gx)]
             cells = [name + (STAR if r.fid_splits < 5 else ""), f2(r.utility), f2(r.w1), f2(r["corr"], 3), f2(r.disc),
                      f"{f2(q.de_tpr)} / {f2(q.de_precision)}",
                      f"{f2(q.coex_recall)} / {f2(q.coex_precision)}",
@@ -102,7 +109,8 @@ def quality(cohorts=("BRCA",), extra=("COMBINED",)) -> None:
                 if (o, g) in fid.index:
                     if fid.loc[(o, g)].fid_splits < 5:
                         mark = STAR
-                    cells += [f2(fid.loc[(o, g)].utility) + mark, f2(ex.loc[(o, g)]["auc"]) + mark]
+                    cells += [f2(fid.loc[(o, g)].utility) + mark,
+                              f2(ex.loc[(o, EX_ALIAS.get(g, g))]["auc"]) + mark]
                 else:
                     cells += ["--", "--"]
             print("  " + " & ".join(cells) + " \\\\")
@@ -118,7 +126,9 @@ def quality(cohorts=("BRCA",), extra=("COMBINED",)) -> None:
 
 
 def quality_all() -> None:
-    for ds in COHORT:
+    for i, ds in enumerate(COHORT):
+        if i:                     # a rule between the cohorts' blocks
+            print("  \\midrule")
         print(f"  \\multicolumn{{9}}{{l}}{{\\emph{{{COHORT[ds]}}}}} \\\\")
         quality(cohorts=(ds,), extra=())
 
@@ -155,32 +165,55 @@ def bio_table() -> None:
 
 
 def bio_supplement() -> None:
-    """The thresholds Hakime asked us to move to the supplement (2026-12), as two
-    blocks: differential expression at every shift we scored, and co-expression at
-    every cutoff but the main text's 0.5.  A cutoff of 0.0 keeps every positively
-    correlated pair, so it is a sanity check rather than a network."""
-    rows = [(ds, g, name) for ds in COHORT
-            for g, name in list(GEN.items()) + [("real_heldout", "Real held-out donors")]]
+    """The two biological measures at every threshold we scored (supplement).
 
-    print("%% ---- DE recovery: TPR / precision at each shift in VST units")
+    Laid out as the tables in current_draft/supplement.tex are: one block per
+    cohort, headed by a \\multicolumn row, with the generator in the first column,
+    so the thresholds can be column groups.  Differential expression is given at
+    every shift in VST units; co-expression at 0.3, 0.5 and 0.7, with the number
+    of spurious edges beside each recall and precision, and the real edge count
+    of each cutoff in the block's heading.  bio_table() is the main-text version.
+    """
+    rows = list(GEN.items()) + [("real_heldout", "Real held-out donors")]
+
+    def block(ds, span, heading):
+        print(f"  \\multicolumn{{{span}}}{{l}}{{\\emph{{{COHORT[ds]}}}{heading}}} \\\\")
+
+    print("%% ---- DE recovery: recall / precision at each shift in VST units")
     tabs = {d: bio(d, 0.5) for d in (0.0, 0.5, 1.0)}
-    for ds, g, name in rows:
-        if (ds, g) not in tabs[0.5].index:
+    for i, ds in enumerate(COHORT):
+        if (ds, "real_heldout") not in tabs[0.5].index:
             continue
-        cells = [f"{f2(tabs[d].loc[(ds, g)].de_tpr)} & {f2(tabs[d].loc[(ds, g)].de_precision)}"
-                 for d in (0.0, 0.5, 1.0)]
-        print(f"  {COHORT[ds]} & {name} & " + " & ".join(cells) + " \\\\")
+        if i:
+            print("  \\midrule")
+        block(ds, 7, "")
+        for g, name in rows:
+            if (ds, g) not in tabs[0.5].index:
+                continue
+            cells = [f"{f2(tabs[d].loc[(ds, g)].de_tpr)} & {f2(tabs[d].loc[(ds, g)].de_precision)}"
+                     for d in (0.0, 0.5, 1.0)]
+            print(f"  {name} & " + " & ".join(cells) + " \\\\")
 
     print("%% ---- co-expression: recall / precision / spurious edges at each cutoff")
-    tabs = {c: bio(0.5, c) for c in (0.0, 0.3, 0.7)}
-    for ds, g, name in rows:
-        if (ds, g) not in tabs[0.3].index:
+    tabs = {c: bio(0.5, c) for c in (0.3, 0.5, 0.7)}
+    for i, ds in enumerate(COHORT):
+        if (ds, "real_heldout") not in tabs[0.3].index:
             continue
-        cells = []
-        for c in (0.0, 0.3, 0.7):
-            x = tabs[c].loc[(ds, g)]
-            cells.append(f"{f2(x.coex_recall)} & {f2(x.coex_precision)} & {x.coex_edges_false:,.0f}")
-        print(f"  {COHORT[ds]} & {name} & " + " & ".join(cells) + " \\\\")
+        if i:
+            print("  \\midrule")
+        real = ", ".join(f"{tabs[c].loc[(ds, 'real_heldout')].coex_edges_real:,.0f} real edges at {c}"
+                         if c == 0.3 else
+                         f"{tabs[c].loc[(ds, 'real_heldout')].coex_edges_real:,.0f} at {c}"
+                         for c in (0.3, 0.5, 0.7))
+        block(ds, 10, f" ({real})")
+        for g, name in rows:
+            if (ds, g) not in tabs[0.3].index:
+                continue
+            cells = []
+            for c in (0.3, 0.5, 0.7):
+                x = tabs[c].loc[(ds, g)]
+                cells.append(f"{f2(x.coex_recall)} & {f2(x.coex_precision)} & {x.coex_edges_false:,.0f}")
+            print(f"  {name} & " + " & ".join(cells) + " \\\\")
 
 
 def _mean(csv, where: dict, value="auc"):
@@ -242,9 +275,17 @@ def candidates() -> None:
 
 
 def genes() -> None:
+    """AUC against the number of genes the adversary holds, for every cohort.
+
+    MahalaMIA against the five non-private generators comes from the paper's
+    default sweep; the two rows that come from the earlier sweep of every attack
+    (GAN-leaks on TCGA-BRCA, MAMA-MIA v2 against the challenge DP-PGM on
+    TCGA-COMBINED) are printed where that sweep has them.
+    """
     ks = [10, 100, 400, 800, 978]
     new = pd.read_csv(RES / "perturb" / "gene_subsets_default.csv")
     old = pd.read_csv(RES / "perturb" / "gene_subsets.csv")
+    short = {"mvn": "MVN", "cvae": "CVAE", "nd": "ND", TABSYN: "TabSyn", "tabpfn": "TabPFN"}
 
     def row(d, ds, g, attack):
         d = d[(d.dataset == ds) & (d.generator == g) & (d.attack == attack)
@@ -252,20 +293,20 @@ def genes() -> None:
         m = d.groupby("k").auc.mean()
         return " & ".join(f2(m.get(k, np.nan)) for k in ks)
 
-    print("% ---- TCGA-BRCA")
-    for g in ("mvn", "cvae", "nd"):
-        print(f"  \\mahala{{}} / {GEN[g] if g != 'nd' else 'ND'} & {row(new, 'BRCA', g, 'MahalaMIA')} \\\\")
-    print(f"  \\mahala{{}} / TabSyn & {row(new, 'BRCA', TABSYN, 'MahalaMIA')} \\\\")
-    print(f"  \\mahala{{}} / TabPFN & {row(new, 'BRCA', 'tabpfn', 'MahalaMIA')} \\\\")
-    print(f"  GAN-leaks / TabSyn & {row(old, 'BRCA', TABSYN, 'GAN-leaks')} \\\\")
-    print("% ---- TCGA-COMBINED")
-    print(f"  \\mahala{{}} / MVN & {row(new, 'COMBINED', 'mvn', 'MahalaMIA')} \\\\")
-    print(f"  \\mahala{{}} / CVAE & {row(new, 'COMBINED', 'cvae', 'MahalaMIA')} \\\\")
-    print(f"  \\mahala{{}} / ND & {row(new, 'COMBINED', 'nd', 'MahalaMIA')} \\\\")
-    print(f"  \\mahala{{}} / TabSyn & {row(new, 'COMBINED', TABSYN, 'MahalaMIA')} \\\\")
-    print(f"  \\mahala{{}} / TabPFN{_star('gene_subsets_default.csv', 'COMBINED', 'tabpfn')} & {row(new, 'COMBINED', 'tabpfn', 'MahalaMIA')}"
-          " \\\\")
-    print(f"  \\mama{{}} / DP-PGM & {row(old, 'COMBINED', 'pgg', 'MAMA-MIA v2')} \\\\")
+    extra = {"BRCA": [("GAN-leaks / TabSyn", old, TABSYN, "GAN-leaks")],
+             "COMBINED": [("\\mama{} / DP-PGM", old, "pgg", "MAMA-MIA v2")]}
+    for i, ds in enumerate(COHORT):
+        if i:
+            print("  \\midrule")
+        print(f"  \\multicolumn{{6}}{{l}}{{\\emph{{{COHORT[ds]}}}}} \\\\")
+        for g, name in short.items():
+            cells = row(new, ds, g, "MahalaMIA")
+            if cells.count("--") == len(ks):
+                continue
+            star = _star("gene_subsets_default.csv", ds, g)
+            print(f"  \\mahala{{}} / {name}{star} & {cells} \\\\")
+        for name, src, g, attack in extra.get(ds, []):
+            print(f"  {name} & {row(src, ds, g, attack)} \\\\")
 
 
 def genes_needed() -> None:

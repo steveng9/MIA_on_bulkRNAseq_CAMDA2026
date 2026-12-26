@@ -87,10 +87,15 @@ def one(job) -> list:
     return rows
 
 
-def latex() -> None:
-    """Rows of the appendix table: mean AUC over splits, variants by cohort and generator."""
+def latex(cohorts=("BRCA", "COMBINED", "GTEX")) -> None:
+    """Rows of the appendix table: mean AUC over splits, variants by cohort and generator.
+
+    Five cohorts are too many columns for one table, so the appendix carries the
+    three TCGA/GTEx cohorts and MSCCR with ALS as a companion: `--latex-cohorts
+    MSCCR ALS` prints the second one's rows.
+    """
     df = pd.read_csv(OUT)
-    cols = [(ds, g) for ds in ("BRCA", "COMBINED", "GTEX") for g in GENERATORS
+    cols = [(ds, g) for ds in cohorts for g in GENERATORS
             if ((df.dataset == ds) & (df.generator == g)).any()]
     mean = df.groupby(["dataset", "generator", "variant"]).auc.mean()
     last = None
@@ -115,9 +120,10 @@ def main() -> None:
     p.add_argument("--splits", nargs="+", type=int, default=[1, 2, 3, 4, 5])
     p.add_argument("--workers", type=int, default=3)
     p.add_argument("--latex", action="store_true")
+    p.add_argument("--latex-cohorts", nargs="+", default=["BRCA", "COMBINED", "GTEX"])
     args = p.parse_args()
     if args.latex:
-        return latex()
+        return latex(tuple(args.latex_cohorts))
     jobs = [(ds, g, s) for ds in args.datasets for g in args.generators for s in args.splits]
     rows = []
     with ProcessPoolExecutor(args.workers) as pool:
