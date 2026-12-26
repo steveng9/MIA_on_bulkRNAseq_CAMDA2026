@@ -49,16 +49,30 @@ from mia import targets as T  # noqa: E402
 
 CACHE = paths.ARTIFACTS / "paper" / "embeddings.npz"
 OUT = ROOT / "paper" / "Fig"
-COHORTS = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx"}
+COHORTS = {"BRCA": "TCGA-BRCA", "COMBINED": "TCGA-COMBINED", "GTEX": "GTEx",
+           "MSCCR": "MSCCR", "ALS": "ALS"}
 TABSYN = ("tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,"
           "preprocess=clip:0.001:0.999+standard")
 PGM = "pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16"
+PGG_ALS = "pgg@bin_mean=corrected"
 GENERATORS = {"mvn": "MVN", "cvae": "CVAE", "nd": "NoisyDiffusion", TABSYN: "TabSyn",
               "tabpfn": "TabPFN", PGM: "DP-PGM", "pgg": "DP-PGM (challenge)"}
 STRIP = [g for g in GENERATORS if g != "pgg"]   # main text: one DP graphical model
 SPLIT = 1
 N_MAX = 1200
 REAL, SYN = "#2a78d6", "#eb6834"
+
+
+def variant(ds: str, g: str) -> str:
+    """The name this cohort's release of `g` is stored under.
+
+    ALS is built with the submission's empty-bin mean corrected, because an
+    empty top bin makes the original read past the end of its quantile array
+    and the challenge never released an ALS target (mia/generators/pgg.py).  It
+    is the same generator, so it shares the column rather than adding one, as
+    in scripts/paper_figures.py.
+    """
+    return PGG_ALS if (g == "pgg" and ds == "ALS") else g
 
 
 def sub(n: int, rng) -> np.ndarray:
@@ -69,6 +83,11 @@ def compute() -> dict:
     from openTSNE import TSNE as OpenTSNE
     from sklearn.decomposition import PCA
     from sklearn.manifold import TSNE
+    try:                            # the comparison page's third row; optional
+        from umap import UMAP
+    except ImportError:
+        UMAP = None
+        print("umap-learn not installed: the page's UMAP row will be missing")
 
     out = {}
     for ds in COHORTS:
@@ -80,14 +99,21 @@ def compute() -> dict:
         keep = sub(int(m.sum()), rng)
         Zr, yr = pca.transform(X[m])[keep], lab[m][keep]
         shared = OpenTSNE(perplexity=30, random_state=0, n_jobs=4).fit(Zr)
+        # The class-coloured section needs one map per cohort, fitted on the real
+        # rows alone, into which each release is placed: every panel then shares
+        # its coordinates, so a point in the same place means the same thing.
+        ushared = UMAP(n_neighbors=30, min_dist=0.3, random_state=0).fit(Zr) if UMAP else None
         out[f"{ds}|real|pca"] = Zr[:, :2]
         out[f"{ds}|real|tsne_shared"] = np.asarray(shared)
+        if ushared is not None:
+            out[f"{ds}|real|umap_shared"] = np.asarray(ushared.embedding_)
         out[f"{ds}|real|label"] = yr
         out[f"{ds}|variance"] = pca.explained_variance_ratio_[:2]
         for g in GENERATORS:
-            if not T.exists(ds, g, SPLIT):
+            gv = variant(ds, g)
+            if not T.exists(ds, gv, SPLIT):
                 continue
-            t = T.load_target(ds, g, SPLIT)
+            t = T.load_target(ds, gv, SPLIT)
             keep = sub(len(t["X"]), rng)
             Zs = pca.transform(t["X"].astype(np.float64)[keep])
             joint = TSNE(n_components=2, perplexity=30, init="pca", random_state=0,
@@ -97,8 +123,58 @@ def compute() -> dict:
             out[f"{ds}|{g}|tsne_joint"] = joint[len(Zr):]
             out[f"{ds}|{g}|tsne_shared"] = np.asarray(shared.transform(Zs, perplexity=30))
             out[f"{ds}|{g}|label"] = np.asarray(t["y_str"]).astype(str)[keep]
+            if UMAP is not None:   # page only; no paper figure uses it
+                u = UMAP(n_neighbors=30, min_dist=0.3, random_state=0).fit_transform(
+                    np.vstack([Zr, Zs]))
+                out[f"{ds}|{g}|umap_joint_real"] = u[:len(Zr)]
+                out[f"{ds}|{g}|umap_joint"] = u[len(Zr):]
+                out[f"{ds}|{g}|umap_shared"] = np.asarray(ushared.transform(Zs))
             print(f"  {ds} {GENERATORS[g]}", flush=True)
     CACHE.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(CACHE, **out)
+    return out
+
+
+def fill(E: dict) -> dict:
+    """Add only the keys a cached run is missing, and leave the rest alone.
+
+    Written for one case (Steven, 2026-12-26): the class-coloured section was
+    asked for a UMAP row after the joint views for five cohorts were already in
+    the cache, and those cost half an hour of t-SNE and UMAP fits that have not
+    changed.  So this recomputes the cheap part -- the PCA, and one UMAP fitted
+    on the real rows of each cohort -- and places each release into that map.
+
+    The sampling must stay in step with `compute`: `keep` comes from one
+    generator of random numbers drawn per cohort, so this walks the generators
+    in the same order and draws for each one that exists, including those whose
+    keys are already present.  Drawing fewer would take a different subsample
+    and the new coordinates would not line up with the cached ones.
+    """
+    from umap import UMAP
+    from sklearn.decomposition import PCA
+
+    out = dict(E)
+    for ds in COHORTS:
+        gens = [g for g in GENERATORS if T.exists(ds, variant(ds, g), SPLIT)]
+        want = [g for g in gens if f"{ds}|{g}|umap_shared" not in out]
+        if not want and f"{ds}|real|umap_shared" in out:
+            continue
+        rng = np.random.default_rng(0)
+        X = D.load_expression(ds).values.astype(np.float64)
+        m = D.membership_labels(ds, SPLIT).astype(bool)
+        pca = PCA(n_components=50, random_state=0).fit(X[m])
+        keep = sub(int(m.sum()), rng)
+        Zr = pca.transform(X[m])[keep]
+        ushared = UMAP(n_neighbors=30, min_dist=0.3, random_state=0).fit(Zr)
+        out[f"{ds}|real|umap_shared"] = np.asarray(ushared.embedding_)
+        for g in gens:
+            t = T.load_target(ds, variant(ds, g), SPLIT)
+            k = sub(len(t["X"]), rng)          # drawn for every generator, in order
+            if g not in want:
+                continue
+            Zs = pca.transform(t["X"].astype(np.float64)[k])
+            out[f"{ds}|{g}|umap_shared"] = np.asarray(ushared.transform(Zs))
+            print(f"  {ds} {GENERATORS[g]} (shared UMAP)", flush=True)
     np.savez_compressed(CACHE, **out)
     return out
 
@@ -144,7 +220,11 @@ def draw(E) -> None:
     plt.close(fig)
 
     for view, name in (("tsne_joint", "tsne_grid"), ("pca", "pca_grid")):
-        fig, axes = plt.subplots(len(COHORTS), len(GENERATORS), figsize=(7.0, 3.25))
+        # One square panel per cell: the width is the journal's column, so the
+        # height has to follow the number of cohorts (3.25 for the three it was
+        # written for, 5.25 for five).
+        fig, axes = plt.subplots(len(COHORTS), len(GENERATORS),
+                                 figsize=(7.0, 0.25 + 1.0 * len(COHORTS)))
         for i, ds in enumerate(COHORTS):
             for j, g in enumerate(GENERATORS):
                 ax = axes[i, j]
@@ -192,9 +272,14 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--draw", action="store_true", help="redraw from the cache")
+    p.add_argument("--fill", action="store_true",
+                   help="add only the keys the cache is missing, then redraw")
     p.add_argument("--json", help="also export the embeddings as JSON to this path")
     args = p.parse_args()
-    E = dict(np.load(CACHE, allow_pickle=False)) if (args.draw and CACHE.exists()) else compute()
+    cached = (args.draw or args.fill) and CACHE.exists()
+    E = dict(np.load(CACHE, allow_pickle=False)) if cached else compute()
+    if args.fill:
+        E = fill(E)
     draw(E)
     if args.json:
         export(E, args.json)
