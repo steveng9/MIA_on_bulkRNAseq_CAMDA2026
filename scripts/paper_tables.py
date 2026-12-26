@@ -311,8 +311,11 @@ def genes() -> None:
 
 def genes_needed() -> None:
     """Genes MahalaMIA needs for a given AUC: random panels, interpolated in log k."""
-    for ds in ("BRCA", "COMBINED"):
-        d = pd.read_csv(RES / "perturb" / f"gene_subset_attack_{ds}.csv")
+    for ds in COHORT:
+        f = RES / "perturb" / f"gene_subset_attack_{ds}.csv"
+        if not f.exists():         # the ten-panel-size sweep is per cohort
+            continue
+        d = pd.read_csv(f)
         d = d[(d.attack == "MahalaMIA") & (d.rule == "random")]
         print(f"  \\multicolumn{{5}}{{l}}{{\\emph{{{COHORT[ds]}}}}} \\\\")
         for g in ("mvn", "cvae", "nd", "tabsyn", "tabpfn"):
