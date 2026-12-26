@@ -1,0 +1,52 @@
+{
+  "run_id": "GTEX__melomia_tabpfn__cvae__s1__456f3d5d",
+  "timestamp": "2026-12-25T23:50:16+00:00",
+  "dataset": "GTEX",
+  "attack": "melomia_tabpfn",
+  "generator": "cvae",
+  "split": 1,
+  "tag": "g200_e2",
+  "experiment": "melomia_tabpfn_gtex",
+  "variant": "melomia_tabpfn_g200_raw",
+  "notes": "MeLoMIA-TabPFN: TabPFN conditional-density probe, typicality residual, LiRA on TabPFN shadows",
+  "params": {
+    "seed": 42,
+    "name": "melomia_tabpfn",
+    "n_genes": 200,
+    "gene_stride": 1,
+    "typicality": false,
+    "n_shadows": 0,
+    "shadow_folds": 5,
+    "pool_folds": 5,
+    "n_estimators": 2,
+    "attack": "melomia_tabpfn"
+  },
+  "target": {
+    "fingerprint": "c8698fa9269edc50",
+    "params": {
+      "seed": 1850,
+      "device": "cuda",
+      "verbose": true,
+      "name": "cvae",
+      "z_dim": 128,
+      "beta": 0.001,
+      "transform": "none",
+      "condition_type": "embedding",
+      "disease_embed_dim": 20,
+      "preprocess": "standard",
+      "batch_size": 64,
+      "num_iters": 10000,
+      "epochs": null,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "optimizer": "adam",
+      "scheduler": "none",
+      "early_stopping": false,
+      "patience": 50,
+      "min_delta": 0.0001,
+      "condition_mode": null
+    },
+    "seed": 1850,
+    "source": "trained"
+  }
+}

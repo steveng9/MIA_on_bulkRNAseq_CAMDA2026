@@ -1,0 +1,36 @@
+{
+  "run_id": "GTEX__melomia_tabpfn__mvn__s3__5d9880d9",
+  "timestamp": "2026-12-25T23:32:20+00:00",
+  "dataset": "GTEX",
+  "attack": "melomia_tabpfn",
+  "generator": "mvn",
+  "split": 3,
+  "tag": "g200_typ_k30_e2",
+  "experiment": "melomia_tabpfn_gtex",
+  "variant": "melomia_tabpfn",
+  "notes": "MeLoMIA-TabPFN: TabPFN conditional-density probe, typicality residual, LiRA on TabPFN shadows",
+  "params": {
+    "seed": 42,
+    "name": "melomia_tabpfn",
+    "n_genes": 200,
+    "gene_stride": 1,
+    "typicality": true,
+    "n_shadows": 30,
+    "shadow_folds": 5,
+    "pool_folds": 5,
+    "n_estimators": 2,
+    "attack": "melomia_tabpfn"
+  },
+  "target": {
+    "fingerprint": "ddc276b151783bc8",
+    "params": {
+      "seed": 3958,
+      "device": "cuda",
+      "verbose": true,
+      "name": "mvn",
+      "noise_level": 0.7
+    },
+    "seed": 3958,
+    "source": "trained"
+  }
+}

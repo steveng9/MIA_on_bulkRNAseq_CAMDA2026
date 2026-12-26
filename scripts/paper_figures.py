@@ -109,37 +109,24 @@ GENERIC_LABELS = {"mc": "MC", "gan_leaks": "GAN-leaks", "conf_lr": "Conf-LR",
 METRICS = ["auc", "tpr_at_fpr_0.01"]
 
 
-# Generators run on a cohort that the paper does not yet report there.
+# Generators run on a cohort that the paper does not report there.
 #
-# A TabSyn or TabPFN column needs its FAMILY-MATCHED MeLoMIA backend, because
-# MELOMIA_BACKEND above accepts only that one and `cell` drops a row it cannot
-# fill -- so the column loses its whole MeLoMIA row rather than falling back.
-# GTEx TabSyn and TabPFN do have melomia_nd and melomia_cvae runs, which is why
-# they were briefly let into the table on 2026-12-24; that was wrong.  Neither
-# melomia_tabsyn nor melomia_tabpfn has ever run on GTEx, and MeLoMIA-ND reads
-# the TabPFN release at 0.72 AUC where MeLoMIA-TabPFN reads BRCA's at 0.96, so
-# the column would have understated TabPFN badly.  melomia_tabpfn is building
-# for GTEx, MSCCR and ALS (scripts/queue_melomia_tabpfn_new.sh); melomia_tabsyn
-# is not built for any of the three and will not be (Steven, 2026-12-24: ~60
-# GPU-hours a cohort), so `cells` falls the TabSyn column back to MeLoMIA-ND.
+# Empty since 2026-12-26: every cohort-generator pair the repository has built
+# is now in the figures and tables.  The set existed because a TabSyn or TabPFN
+# column needs its FAMILY-MATCHED MeLoMIA backend -- MELOMIA_BACKEND accepts
+# only that one, and `cell` drops a row it cannot fill, so the column would lose
+# its whole MeLoMIA row rather than fall back.  GTEx/TabPFN was the last pair
+# held out: melomia_tabpfn landed for it on 2026-12-26 and reads the release at
+# 0.953 AUC, where the MeLoMIA-ND stand-in read 0.721, so publishing the
+# stand-in would have understated TabPFN there by 0.23.
 #
-# That leaves only TabPFN to wait for, and only until melomia_tabpfn lands.
-# As of 2026-12-25 MSCCR and ALS have it at the paper setting (tag
-# g200_typ_k30_e2) for all five splits, so both TabPFN columns are reported on
-# the real family-matched attack and both TabSyn columns on the MeLoMIA-ND
-# fallback, the same footing GTEx's TabSyn column has had.  `melomia_fallbacks`
-# lists every substituted cell for the caption, so the fallback is disclosed
-# rather than hidden.
-#
-# GTEx TabPFN is the last one out.  Its melomia_tabpfn stack is still building
-# (scripts/queue_melomia_tabpfn_new.sh, with a second worker in
-# scripts/queue_gtex_tabpfn_helper.sh): measured at ~33 min a shadow with 30 to
-# build, so overnight rather than the "days" first estimated.  It is held out
-# deliberately -- MeLoMIA-ND reads GTEx's TabPFN release at 0.72 where
-# MeLoMIA-TabPFN reads MSCCR's at 0.95, so publishing the fallback here would
-# understate TabPFN by a wide margin when the real number is hours away.  Empty
-# the set once that stack lands.
-NOT_IN_PAPER = {("GTEX", "tabpfn")}
+# melomia_tabsyn is still built on TCGA-BRCA and COMBINED only (Steven,
+# 2026-12-24: ~60 GPU-hours a cohort), so the TabSyn columns of GTEx, MSCCR and
+# ALS are filled by MELOMIA_DEFAULT.  That is a disclosed fallback, not an
+# omission: `melomia_fallbacks` lists each substituted cell for the caption.
+# If a pair ever has to come out again, put it back here rather than filtering
+# it somewhere downstream, so one place says what the paper does not report.
+NOT_IN_PAPER: set[tuple[str, str]] = set()
 
 
 def load_runs() -> pd.DataFrame:
