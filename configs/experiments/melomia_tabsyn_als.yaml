@@ -1,0 +1,48 @@
+# MeLoMIA-TabSyn on ALS (Steven, 2026-12-27), the last hole in the attack x
+# generator grid: every other attack family covers all five cohorts at five
+# splits, and melomia_tabsyn had only ever run on TCGA-BRCA and TCGA-COMBINED.
+# Until now the $DS TabSyn column borrowed the diffusion backend, disclosed by
+# melomia_fallbacks() in scripts/paper_figures.py.
+#
+# Model roles (mia/attacks/melomia/backends.py, TabSynBackend):
+#   target, base shadow     the tuned recipe below (tabsyn.TUNED), tuned for
+#                           fidelity; a base shadow releases as many rows as
+#                           it was trained on
+#   synth-shadow, proxy     one overfitting-probe recipe: 4x denoiser capacity,
+#                           2x steps, label-free
+#
+# K=20, matching TCGA-COMBINED.  The `_k10` labels read the first 10 shadows of
+# the same stack (the cache is keyed by cohort and n_noise, not by K), so the
+# stack is scored at K=10 on the way to K=20 and nothing is rebuilt.  On the two
+# cohorts that have both, K=10 costs about 0.01 AUC: BRCA 0.696 -> 0.706,
+# COMBINED 0.805 -> 0.817.
+#
+# DIAGONAL ONLY: the generator list is the TabSyn release alone.  The main text
+# needs exactly that cell (MELOMIA_BACKEND maps a TabSyn column to this attack),
+# and BRCA's off-diagonal already showed this backend is near chance off its own
+# family -- MVN 0.553, CVAE 0.673, NoisyDiffusion 0.556, DP-PGM (challenge)
+# 0.501, TabPFN 0.551 -- which is Steven's reason for skipping it on COMBINED
+# (2026-10-13).  Runner: scripts/run_melomia_tabsyn.sh ALS 4 0
+name: melomia_tabsyn_als
+dataset: ALS
+notes: "MeLoMIA-TabSyn black box on the tuned TabSyn release (ALS)"
+device: cuda
+
+generators:
+  - "tabsyn@class_freq=train,diff_schedule=steps,latent_scale=std,preprocess=clip:0.001:0.999+standard"
+splits: [1, 2, 3, 4, 5]
+
+attacks:
+  melomia_tabsyn:
+    class: melomia_tabsyn
+    params: &bbp
+      n_shadows: 20
+      n_noise: 200
+      optuna_trials: 60
+      classifiers: [xgb, rf, lgbm, cat, mlp]
+      per_record_calibration: true
+  melomia_tabsyn_k10:
+    class: melomia_tabsyn
+    params:
+      <<: *bbp
+      n_shadows: 10
