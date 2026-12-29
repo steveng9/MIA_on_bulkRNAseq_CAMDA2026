@@ -45,21 +45,19 @@ epsilons and seven attacks, the strongest attack of the suite reads
 (ALS, epsilon=30, Conf-LR).  Raising epsilon by four orders of magnitude does
 not move it.
 
-The fidelity run says why, and it is the interesting half.  **No epsilon buys
-the utility back.**  Even at epsilon=1000, where the zCDP bound is vacuous and
-the release is effectively unprotected, the utility ratio tops out at GTEx
-0.751, COMBINED 0.640, BRCA 0.561, ALS 0.532, MSCCR 0.489 -- against 0.96-0.99
-for the same CVAE trained without DP.  Correlation MAE at that epsilon is 0.193
-to 0.468, against 0.045 to 0.072 non-private, so the gene-gene structure is
-three to ten times further off than the non-private generator's even when the
-guarantee has been given away entirely.
+The fidelity run says why, and it is the interesting half.  At epsilon=1000,
+where the zCDP bound is already vacuous, the utility ratio is only GTEx 0.751,
+COMBINED 0.640, BRCA 0.561, ALS 0.532, MSCCR 0.489 -- against 0.96-0.99 for the
+same CVAE trained without DP -- and correlation MAE is 0.193 to 0.468 against
+0.045 to 0.072 non-private.  **How far the ladder has to go before that changes
+is experiment 11, and the answer is five more orders of magnitude.**
 
 The clean comparison is against the other mechanism at the same epsilon.  At
 epsilon=1000, DP-PGM reaches utility 0.84-0.99 and leaks at 0.673-0.971; DP-CVAE
-reaches 0.49-0.75 and leaks at 0.504-0.511.  **DP-SGD is dominated on utility at
-every epsilon on every cohort, and gives chance-level leakage in exchange.**
-Whether that is a good trade is the policy question; that it is the trade on
-offer is now measured.
+reaches 0.49-0.75 and leaks at 0.504-0.511.  **Over the range any reader would
+call private, DP-SGD is dominated on utility on every cohort, and gives
+chance-level leakage in exchange.**  Whether that is a good trade is the policy
+question; that it is the trade on offer is now measured.
 
 One caveat on how the ALS result was read earlier.  On ALS the correlation MAE
 is flat at 0.468-0.482 across the whole ladder -- the covariance genuinely never
@@ -394,3 +392,90 @@ so this is worth a decision rather than a drift.  The question for Steven is
 whether to (a) extend the ablation to the missing generators on TCGA only,
 (b) extend the normalisation arm to all five cohorts, or (c) narrow what
 `sec:preprocessing` claims to what has actually been measured.  (c) is free.
+
+---
+
+## 11. How far up the ladder DP-SGD has to go -- partial
+
+**Question.** Steven, 2026-12-29: at which epsilon do utility and the attacks
+start working -- 10^4, 10^5?  And, as a follow-up, does raising the per-sample
+gradient clip change the answer?
+
+**The accounting point first, because it reframes the second question.**  The
+clip is *free in epsilon*, and that is not an omission on our side.  In DP-SGD
+the L2 sensitivity of the gradient sum **is** the clip C -- one sample can move
+that sum by at most C -- and the mechanism adds noise of scale sigma*C.  The
+ratio the accountant sees is sigma alone, so Opacus calibrates sigma from
+(epsilon, delta, sample rate, epochs) and its calibration function takes no clip
+argument at all.  Every clip arm spends exactly the epsilon in its name, and
+`report()` records what was spent; on the shipped ladder those readings are 95%
+of target at every rung (the other 5% buys the private label histogram), with
+`dp_end_to_end: true` throughout.  So the clip is not a privacy axis.  It is the
+bias-versus-noise trade *inside* one fixed budget: a small C biases every
+per-sample gradient toward the clipping direction, a large C leaves the
+gradients alone but multiplies the absolute noise by the same factor.  At
+epsilon=10, sigma=6.88, so the noise on the gradient sum is 0.69 at C=0.1 and
+68.8 at C=10.
+
+**What was run.** The ladder extended to epsilon in {3000, 10^4, 10^5, 10^6} on
+ALS and GTEx, five splits, the same seven attacks and the same fidelity metrics,
+plus two arms at epsilon=10^6 that relax the clip from 0.1 to 1 and to 10.  The
+accountant calibrates cleanly the whole way: sigma 0.53 at epsilon=1000, 0.26 at
+10^4, 0.14 at 10^5, 0.068 at 10^6.  The non-private `cvae` target is the
+epsilon=infinity endpoint and was already measured.  A clip sweep at the
+epsilons that matter -- C in {0.3, 1, 3, 10} crossed with epsilon in
+{10, 100, 1000}, ALS -- is still running.
+
+**Headline.** Two answers, and they point opposite ways.
+
+*The attacks never start working.*  Across the extended ladder the strongest
+attack reads 0.501 to 0.520.  The highest cell anywhere, at any epsilon up to a
+million, is **0.520** (ALS, epsilon=10^6, MahalaMIA); GTEx peaks at 0.507.  So
+the chance-everywhere result is not an artifact of stopping the ladder at 1000.
+
+*The utility does come back, but only absurdly late.*  It climbs monotonically
+on GTEx -- 0.751 at epsilon=1000, 0.824 at 3000, 0.831 at 10^4, 0.887 at 10^5,
+**0.916 at 10^6** against 0.993 non-private -- and correlation MAE falls 0.193 to
+0.139 against 0.048.  ALS is noisier and caps lower: 0.532, 0.612, 0.558, 0.705,
+0.658 against 0.964, with correlation MAE 0.468 to 0.283 against 0.051.  So DP-SGD
+can reproduce most of this data, at an epsilon five orders of magnitude past
+anything anyone would accept as a guarantee -- and even there it leaks nothing.
+
+*Raising the clip makes it worse, not better.*  I predicted C=0.1 was too small
+for 978 features and that the optimum would be nearer 1.  That was wrong, and
+clearly so.  At epsilon=10^6 the utility ratio falls monotonically as the clip
+rises: GTEx 0.916 (C=0.1) -> 0.566 (C=1) -> **0.096** (C=10), and ALS 0.658 ->
+0.537 -> 0.366, with Wasserstein distance rising 0.25 -> 0.43 -> 1.09 on GTEx.
+The reading that fits: the typical per-sample gradient norm is already at or
+below 0.1, so clipping there barely bites, and raising C only multiplies the
+noise.  The challenge baseline's untuned C=0.1 is near-optimal, and the utility
+cap is therefore not a clipping artifact.  That closes an obvious reviewer
+objection -- "you ran DP-SGD with one untuned hyperparameter and called the
+mechanism inadequate" -- in the direction that strengthens the claim.
+
+**Artifacts.** `configs/experiments/dpcvae_eps_high_{als,gtex}.yaml`,
+`configs/experiments/dpcvae_clip_als.yaml`; `results/dpcvae_clip.csv` and the
+clip section of `results/DP_LADDERS.md` (`clip_table` / `clip_markdown` in
+`scripts/dp_ladders.py`, which also keeps the clip arms out of the main ladder
+so they cannot collapse into one epsilon cell); logs under
+`logs/dp_study/dpcvae_{high,clip}_*.log`.
+
+**Candidate home.** The attack half is one sentence in `sec:noise` closing off
+the "but you did not try a high enough epsilon" objection, and it is worth the
+sentence precisely because it is a null.  The utility half belongs in
+`sec:gov-dp`, since "DP-SGD can reproduce this data, at epsilon=10^6" is the
+sharpest possible statement of the appropriateness question.  The clip result is
+a Methods or appendix footnote; its job is to say the knob was tuned.
+
+**Decisions for Steven.** (a) Does the extended ladder go on the epsilon figure
+as published, making the x-axis span 0.1 to 10^6?  It would make the two
+mechanisms' curves much harder to read against each other, so my inclination is
+to keep the figure at 0.1-1000 and put 3000-10^6 in the supplement with a
+sentence in the main text.  (b) Is the clip result worth a figure, or does the
+footnote carry it?
+
+**Still missing.** The clip sweep at epsilon 10, 100 and 1000, which tests
+whether the ordering holds at realistic budgets -- at low epsilon the noise term
+dominates and a small clip should win even more clearly, but that is a
+prediction and the last one was wrong.  Only ALS and GTEx have the high rungs;
+the other three cohorts stop at 1000.

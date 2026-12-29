@@ -1,0 +1,60 @@
+# DP-CVAE above the usual ladder (Steven's question, 2026-12-29: at which
+# epsilon do utility and the attacks start working -- 1e4, 1e5?).  Extends
+# dpcvae_eps_<cohort>.yaml, which stops at 1000, to 1e6, and adds two arms
+# at 1e6 that relax the per-sample gradient clip from 0.1 to 1 and to 10.
+# The clip is NOT a function of epsilon, so the plain ladder converges on
+# clipped SGD rather than on the non-private CVAE; those two arms say which
+# of the two is capping utility.  The non-private `cvae` target is the
+# epsilon = infinity endpoint and already exists.
+name: dpcvae_eps_high_als
+dataset: ALS
+notes: How far up the epsilon ladder DP-SGD has to go before the release is either useful or attackable,
+  and whether the per-sample gradient clip rather than the noise is what caps it
+device: cuda
+generators:
+- dpcvae@epsilon=3000,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=10000,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=100000,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1000000,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1000000,max_grad_norm=1,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1000000,max_grad_norm=10,preprocess=fixed:0:24,private_labels=True
+splits:
+- 1
+- 2
+- 3
+- 4
+- 5
+attacks:
+  mahalamia:
+    class: mahalamia
+    params:
+      use_reference: true
+      covariance: ridge
+      ridge_alpha: 0.0001
+      class_shrink: 0.5
+  mamamia_v2:
+    class: mamamia_v2
+    params:
+      cliques: public
+      edges: auto
+      class_centre: true
+  redsigma:
+    class: redsigma
+    params:
+      rule: auto
+  generic_mc:
+    class: generic
+    params:
+      method: mc
+  generic_gan_leaks:
+    class: generic
+    params:
+      method: gan_leaks
+  generic_conf_lr:
+    class: generic
+    params:
+      method: conf_lr
+  generic_conf_rf:
+    class: generic
+    params:
+      method: conf_rf

@@ -48,6 +48,10 @@ F1 of the release divided by the same classifier's score on real data.
 | 100 | generic conf_lr | 0.507 | 0.616 | 0.401 | 0.261 | 1.000 |
 | 300 | generic conf_lr | 0.504 | 0.700 | 0.361 | 0.222 | 1.000 |
 | 1000 | mamamia_v2 | 0.505 | 0.751 | 0.320 | 0.193 | 1.000 |
+| 3000 | mamamia_v2 | 0.505 | 0.824 | 0.296 | 0.173 | -- |
+| 10000 | mamamia_v2 | 0.506 | 0.831 | 0.275 | 0.160 | -- |
+| 100000 | mamamia_v2 | 0.507 | 0.887 | 0.255 | 0.147 | -- |
+| 1e+06 | mamamia_v2 | 0.506 | 0.916 | 0.246 | 0.139 | -- |
 
 ### MSCCR
 
@@ -76,6 +80,10 @@ F1 of the release divided by the same classifier's score on real data.
 | 100 | generic conf_lr | 0.508 | 0.366 | 1.472 | 0.478 | 1.000 |
 | 300 | generic conf_rf | 0.510 | 0.452 | 0.741 | 0.475 | 1.000 |
 | 1000 | mamamia_v2 | 0.511 | 0.532 | 0.507 | 0.468 | 1.000 |
+| 3000 | generic conf_lr | 0.507 | 0.612 | 0.480 | 0.454 | -- |
+| 10000 | mamamia_v2 | 0.506 | 0.558 | 0.495 | 0.429 | -- |
+| 100000 | mahalamia | 0.515 | 0.705 | 0.484 | 0.346 | -- |
+| 1e+06 | mahalamia | 0.520 | 0.658 | 0.363 | 0.283 | -- |
 
 ## DP-PGM (noisy marginals)
 
@@ -273,4 +281,27 @@ perturbed after the fact rather than fitted privately.
 | 0.5 | mahalamia | 0.634 | 0.787 | 0.267 | 0.364 |
 | 0.75 | mahalamia | 0.541 | 0.765 | 0.267 | 0.451 |
 | 1 | mahalamia | 0.505 | 0.363 | 0.267 | 0.480 |
+
+## The per-sample gradient clip, at a fixed and fully accounted epsilon
+
+The clip is free in epsilon -- sensitivity and noise scale together, so
+Opacus calibrates sigma from (epsilon, delta, sample rate, epochs) and
+never sees the clip.  Each arm below spends the epsilon in its name.
+This is the bias-versus-noise trade inside one budget, not a privacy axis.
+
+### ALS, epsilon = 1e+06
+
+| clip | strongest attack | AUC | utility | W1 | corr MAE |
+|---|---|---|---|---|---|
+| 0.1 | mahalamia | 0.520 | 0.658 | 0.363 | 0.283 |
+| 1 | mamamia_v2 | 0.508 | 0.537 | 0.514 | 0.469 |
+| 10 | generic conf_lr | 0.507 | 0.366 | 3.308 | 0.476 |
+
+### GTEx, epsilon = 1e+06
+
+| clip | strongest attack | AUC | utility | W1 | corr MAE |
+|---|---|---|---|---|---|
+| 0.1 | mamamia_v2 | 0.506 | 0.916 | 0.246 | 0.139 |
+| 1 | generic conf_rf | 0.505 | 0.566 | 0.430 | 0.294 |
+| 10 | redsigma | 0.501 | 0.096 | 1.090 | 0.283 |
 

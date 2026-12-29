@@ -1,0 +1,80 @@
+# DP-CVAE clipping sweep at a fixed, correctly accounted epsilon (Steven,
+# 2026-12-29: raise the clip and account for it in epsilon).
+#
+# The clip does not enter the accounting, and that is not an oversight on
+# our side: in DP-SGD the L2 sensitivity of the gradient sum IS the clip C,
+# because one sample can move the sum by at most C, and the mechanism adds
+# noise of scale sigma*C.  The ratio the accountant sees is sigma alone, so
+# Opacus's get_noise_multiplier takes (epsilon, delta, sample_rate, epochs)
+# and no clip at all.  Raising C is therefore free in epsilon: every arm
+# below spends exactly the epsilon in its name, and report() records the
+# epsilon actually spent for each one.
+#
+# What C does change is the trade inside that fixed budget.  Small C biases
+# every per-sample gradient toward the clipping direction; large C leaves
+# the gradients alone but multiplies the absolute noise by the same factor
+# (at epsilon=10, sigma=6.88, so the noise on the gradient sum is 0.69 at
+# C=0.1 and 68.8 at C=10).  There is an interior optimum, and the challenge
+# baseline's C=0.1 was never tuned.  This sweep says whether the ladder's
+# chance-everywhere, utility-capped result is a fact about DP-SGD on bulk
+# RNA-seq or an artifact of one untuned hyperparameter.
+# C=0.1 at every epsilon is already in dpcvae_eps_als.yaml.
+name: dpcvae_clip_als
+dataset: ALS
+notes: Clipping norm against attack AUC and utility at a fixed, correctly accounted epsilon; the clip
+  is free in epsilon because sensitivity and noise scale together, so this is a pure bias-versus-noise
+  trade inside one budget
+device: cuda
+generators:
+- dpcvae@epsilon=10,max_grad_norm=0.3,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=10,max_grad_norm=1,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=10,max_grad_norm=3,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=10,max_grad_norm=10,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=100,max_grad_norm=0.3,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=100,max_grad_norm=1,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=100,max_grad_norm=3,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=100,max_grad_norm=10,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1000,max_grad_norm=0.3,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1000,max_grad_norm=1,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1000,max_grad_norm=3,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1000,max_grad_norm=10,preprocess=fixed:0:24,private_labels=True
+splits:
+- 1
+- 2
+- 3
+- 4
+- 5
+attacks:
+  mahalamia:
+    class: mahalamia
+    params:
+      use_reference: true
+      covariance: ridge
+      ridge_alpha: 0.0001
+      class_shrink: 0.5
+  mamamia_v2:
+    class: mamamia_v2
+    params:
+      cliques: public
+      edges: auto
+      class_centre: true
+  redsigma:
+    class: redsigma
+    params:
+      rule: auto
+  generic_mc:
+    class: generic
+    params:
+      method: mc
+  generic_gan_leaks:
+    class: generic
+    params:
+      method: gan_leaks
+  generic_conf_lr:
+    class: generic
+    params:
+      method: conf_lr
+  generic_conf_rf:
+    class: generic
+    params:
+      method: conf_rf

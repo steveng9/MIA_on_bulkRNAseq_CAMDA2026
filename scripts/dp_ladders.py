@@ -116,8 +116,12 @@ def dpcvae_ladder() -> pd.DataFrame:
     # The 2026-10 BRCA probe used the plain dpcvae@epsilon=1000, whose scaler
     # and label counts are released in the clear.  The ladder is the end-to-end
     # private variant only, so the two are not mixed.
+    # The clipping arms carry max_grad_norm in the name and share an epsilon
+    # with the canonical rung, so they would collapse into one cell here; they
+    # get their own table (`clip_table`).  The ladder is the shipped clip, 0.1.
     d = d[d.generator.astype(str).str.startswith("dpcvae@epsilon=")
-          & d.generator.astype(str).str.contains("private_labels=True")]
+          & d.generator.astype(str).str.contains("private_labels=True")
+          & ~d.generator.astype(str).str.contains("max_grad_norm")]
     if d.empty:
         return pd.DataFrame()
     d = d.assign(epsilon=d.generator.str.extract(r"epsilon=([0-9.]+)")[0].astype(float),
@@ -134,7 +138,8 @@ def dpcvae_ladder() -> pd.DataFrame:
              .rename(columns={"mahalamia": "MahalaMIA", "mamamia_v2": "MAMA-MIA"}))
     f = pd.read_csv(FIDELITY, low_memory=False)
     f = f[f.generator.astype(str).str.startswith("dpcvae@epsilon=")
-          & f.generator.astype(str).str.contains("private_labels=True")]
+          & f.generator.astype(str).str.contains("private_labels=True")
+          & ~f.generator.astype(str).str.contains("max_grad_norm")]
     if len(f):
         f = f.assign(epsilon=f.generator.str.extract(r"epsilon=([0-9.]+)")[0].astype(float))
         f = f.groupby(["dataset", "epsilon"])[UTILITY].mean()
@@ -223,6 +228,85 @@ def markdown(d: pd.DataFrame) -> str:
             for _, r in s_.sort_values("level").iterrows():
                 f = lambda v: "--" if pd.isna(v) else f"{v:.3f}"
                 L.append(f"| {r.level:g} | {r.attack_best} | {f(r.auc_best)} "
+                         f"| {f(r.utility_ratio)} | {f(r.wasserstein_mean)} "
+                         f"| {f(r.corr_mae)} |")
+            L.append("")
+    return "\n".join(L)
+
+
+CLIP_CSV = ROOT / "results" / "dpcvae_clip.csv"
+
+
+def clip_table() -> pd.DataFrame:
+    """The DP-CVAE arms that vary the per-sample gradient clip at a fixed epsilon.
+
+    The clip does not enter the accounting: in DP-SGD the L2 sensitivity of the
+    gradient sum IS the clip C, because one sample can move that sum by at most
+    C, and the mechanism adds noise of scale sigma*C.  What the accountant sees
+    is the ratio, sigma, so Opacus calibrates sigma from (epsilon, delta,
+    sample rate, epochs) and takes no clip argument at all.  Every arm here
+    spends exactly the epsilon in its name; `report()` records what was spent.
+
+    So this is not a privacy axis.  It is the bias-versus-noise trade inside one
+    fixed budget: a small C biases every per-sample gradient toward the clipping
+    direction, a large C leaves the gradients alone but multiplies the absolute
+    noise by the same factor.
+    """
+    pat = r"^dpcvae@epsilon=(\d+),max_grad_norm=([0-9.]+)"
+    d = pd.read_csv(INDEX, low_memory=False)
+    d = d[d.generator.astype(str).str.match(pat)
+          & d.generator.astype(str).str.contains("private_labels=True")]
+    if d.empty:
+        return pd.DataFrame()
+    ex = d.generator.astype(str).str.extract(pat)
+    d = d.assign(epsilon=ex[0].astype(float), clip=ex[1].astype(float),
+                 auc=pd.to_numeric(d.auc, errors="coerce"))
+    lab = d.attack.where(d.attack != "generic", "generic " + d.tag.astype(str))
+    per = (d.assign(label=lab).groupby(["dataset", "epsilon", "clip", "label"])
+           .agg(auc=("auc", "mean"), n_splits=("auc", "size")).reset_index())
+    i = per.groupby(["dataset", "epsilon", "clip"]).auc.idxmax()
+    best = (per.loc[i].rename(columns={"auc": "auc_best", "label": "attack_best"})
+            .set_index(["dataset", "epsilon", "clip"]))
+    f = pd.read_csv(FIDELITY, low_memory=False)
+    f = f[f.generator.astype(str).str.match(pat)
+          & f.generator.astype(str).str.contains("private_labels=True")]
+    if len(f):
+        exf = f.generator.astype(str).str.extract(pat)
+        f = f.assign(epsilon=exf[0].astype(float), clip=exf[1].astype(float))
+        fu = f.groupby(["dataset", "epsilon", "clip"])[UTILITY].mean()
+        best = best.join(fu)
+    # the shipped clip, 0.1, is the ladder's own row -- carried in for contrast
+    base = dpcvae_ladder()
+    if len(base):
+        b = base.set_index(["dataset", "epsilon"])
+        rows = []
+        for (ds, eps), r in b.iterrows():
+            if (ds, eps) in {(a, e) for a, e, _ in best.index}:
+                rows.append(dict(dataset=ds, epsilon=eps, clip=0.1,
+                                 attack_best=r.attack_best, auc_best=r.auc_best,
+                                 n_splits=r.get("n_splits"),
+                                 **{k: r.get(k) for k in UTILITY}))
+        if rows:
+            best = pd.concat([best.reset_index(), pd.DataFrame(rows)],
+                             ignore_index=True).set_index(["dataset", "epsilon", "clip"])
+    return best.reset_index().sort_values(["dataset", "epsilon", "clip"])
+
+
+def clip_markdown(c: pd.DataFrame) -> str:
+    L = ["", "## The per-sample gradient clip, at a fixed and fully accounted epsilon", "",
+         "The clip is free in epsilon -- sensitivity and noise scale together, so",
+         "Opacus calibrates sigma from (epsilon, delta, sample rate, epochs) and",
+         "never sees the clip.  Each arm below spends the epsilon in its name.",
+         "This is the bias-versus-noise trade inside one budget, not a privacy axis.",
+         ""]
+    for ds, s in c.groupby("dataset", sort=False):
+        for eps, t in s.groupby("epsilon", sort=False):
+            L += [f"### {PF.COHORTS.get(ds, ds)}, epsilon = {eps:g}", "",
+                  "| clip | strongest attack | AUC | utility | W1 | corr MAE |",
+                  "|---|---|---|---|---|---|"]
+            for _, r in t.sort_values("clip").iterrows():
+                f = lambda v: "--" if pd.isna(v) else f"{v:.3f}"
+                L.append(f"| {r['clip']:g} | {r.attack_best} | {f(r.auc_best)} "
                          f"| {f(r.utility_ratio)} | {f(r.wasserstein_mean)} "
                          f"| {f(r.corr_mae)} |")
             L.append("")
@@ -350,7 +434,13 @@ def main() -> None:
     d = ladders()
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     d.to_csv(OUT_CSV, index=False)
-    OUT_MD.write_text(markdown(d) + "\n")
+    c = clip_table()
+    md = markdown(d)
+    if len(c):
+        c.to_csv(CLIP_CSV, index=False)
+        md += clip_markdown(c)
+        print(f"{len(c)} clip rows -> {CLIP_CSV.relative_to(ROOT)}")
+    OUT_MD.write_text(md + "\n")
     print(f"{len(d)} rows -> {OUT_CSV.relative_to(ROOT)}, {OUT_MD.relative_to(ROOT)}")
     print(d[["mechanism", "dataset", "epsilon", "auc_best", "attack_best",
              "utility_ratio"]].to_string(index=False))
