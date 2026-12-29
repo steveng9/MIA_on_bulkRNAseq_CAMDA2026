@@ -68,13 +68,39 @@ from mamamia_aggregation import arms_for_split, family_sigma  # noqa: E402
 EXPERIMENT = "pgm_eps_sweep"
 OUT = ROOT / "results" / "pgm_eps_sweep.csv"
 KEY = ["dataset", "epsilon", "split", "fingerprint"]
-GRID_CONFIG = {"BRCA": "grid_brca.yaml", "COMBINED": "grid_combined.yaml"}
+GRID_CONFIG = {"BRCA": "grid_brca.yaml", "COMBINED": "grid_combined.yaml",
+               "GTEX": "paper_grid_gtex.yaml", "MSCCR": "paper_grid_mscr.yaml",
+               "ALS": "paper_grid_als.yaml"}
+
+# The three newer cohorts carry their generator settings inline in the
+# generator name (`pgm@binning=...`), so their configs have no target_params
+# block.  The base the variant overrides on top of is cohort-independent --
+# checked against the built epsilon=10 targets of all five cohorts, which are
+# identical but for `device` -- so BRCA's block is the base everywhere.
+PGM_BASE_CONFIG = "grid_brca.yaml"
+
+# Run all three on every swept target.  BRCA's and COMBINED's grids predate
+# MAMA-MIA v2 and define only v1, so v2 is borrowed from the paper grids below;
+# on DP-PGM it is much the stronger of the two (MSCCR at epsilon 100: v1 0.683,
+# v2 0.946), and without it the TCGA cohorts' ladders understate the leak.
+SWEEP_ATTACKS = ("mahalamia", "mamamia", "mamamia_v2")
+
+# Every config in the repo that defines mamamia_v2 gives it these same
+# parameters, so borrowing it where a grid has none is unambiguous.
+MAMAMIA_V2 = {"class": "mamamia_v2",
+              "params": {"cliques": "public", "edges": "auto", "class_centre": True}}
 DEFAULT_EPS = [0.1, 0.3, 1, 3, 10, 30, 100, 300, 1000]
 
 
 def grid_config(dataset: str) -> dict:
-    return yaml.safe_load((ROOT / "configs" / "experiments"
-                           / GRID_CONFIG[dataset]).read_text())
+    cfg = yaml.safe_load((ROOT / "configs" / "experiments"
+                          / GRID_CONFIG[dataset]).read_text())
+    if "pgm" not in cfg.get("target_params", {}):
+        base = yaml.safe_load((ROOT / "configs" / "experiments"
+                               / PGM_BASE_CONFIG).read_text())
+        cfg.setdefault("target_params", {})["pgm"] = base["target_params"]["pgm"]
+    cfg.setdefault("attacks", {}).setdefault("mamamia_v2", dict(MAMAMIA_V2))
+    return cfg
 
 
 def ceiling(dataset: str, eps: float, delta: float, n_bins: int, n_syn: int) -> dict:
@@ -137,7 +163,7 @@ def run_one(job: dict):
         # ── attacks ───────────────────────────────────────────────────────
         aucs = {}
         if name != "pgm":
-            for label_ in ("mahalamia", "mamamia"):
+            for label_ in (a for a in SWEEP_ATTACKS if a in cfg["attacks"]):
                 spec = cfg["attacks"][label_]
                 atk = A.build(spec["class"], **{**spec.get("params", {}),
                                                 "device": "cpu", "verbose": False})

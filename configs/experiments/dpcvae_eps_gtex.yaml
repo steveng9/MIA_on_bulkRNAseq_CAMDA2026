@@ -1,0 +1,64 @@
+# DP-CVAE epsilon ladder (Steven's note, 2026-12-28: make the DP section
+# about DP noise in bulk RNA-seq, not about private-PGM).  DP-SGD through
+# Opacus, end-to-end private -- public scaling bounds and private label
+# counts, so every step that reads the training data is inside the
+# accounting.  Pairs with scripts/pgm_eps_sweep.py on the same epsilons.
+# MeLoMIA is deliberately left out: a shadow stack per target would cost
+# more than every other experiment in the paper put together.
+#   python scripts/run_experiment.py configs/experiments/dpcvae_eps_gtex.yaml --build-targets
+name: dpcvae_eps_gtex
+dataset: GTEX
+notes: 'DP-SGD privacy curve: the same epsilon ladder as pgm_eps_sweep.py, on a gradient-based DP generator
+  instead of a marginal-based one, so the paper''s DP conclusions rest on two mechanism families rather
+  than on private-PGM alone'
+device: cuda
+generators:
+- dpcvae@epsilon=0.1,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=0.3,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=3,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=10,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=30,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=100,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=300,preprocess=fixed:0:24,private_labels=True
+- dpcvae@epsilon=1000,preprocess=fixed:0:24,private_labels=True
+splits:
+- 1
+- 2
+- 3
+- 4
+- 5
+attacks:
+  mahalamia:
+    class: mahalamia
+    params:
+      use_reference: true
+      covariance: ridge
+      ridge_alpha: 0.0001
+      class_shrink: 0.5
+  mamamia_v2:
+    class: mamamia_v2
+    params:
+      cliques: public
+      edges: auto
+      class_centre: true
+  redsigma:
+    class: redsigma
+    params:
+      rule: auto
+  generic_mc:
+    class: generic
+    params:
+      method: mc
+  generic_gan_leaks:
+    class: generic
+    params:
+      method: gan_leaks
+  generic_conf_lr:
+    class: generic
+    params:
+      method: conf_lr
+  generic_conf_rf:
+    class: generic
+    params:
+      method: conf_rf
