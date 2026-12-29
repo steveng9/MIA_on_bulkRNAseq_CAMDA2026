@@ -85,7 +85,9 @@ OURS = {
     "MahalaMIA": [("mahalamia", "aux_ridge0.0001_shrink0.5")],
     "MeLoMIA-CVAE": [("melomia_cvae", "k30_n50_prc"), ("melomia_cvae", "k20_n50_prc")],
     "MeLoMIA-ND": [("melomia_nd", "k30_n600_prc"), ("melomia_nd", "k20_n600_prc")],
-    "MeLoMIA-TabSyn": [("melomia_tabsyn", "k30_n200_prc"), ("melomia_tabsyn", "k20_n200_prc")],
+    # ALS has only K=10 so far (2026-12-28); GTEx and MSCCR are building.
+    "MeLoMIA-TabSyn": [("melomia_tabsyn", "k30_n200_prc"), ("melomia_tabsyn", "k20_n200_prc"),
+                       ("melomia_tabsyn", "k10_n200_prc")],
     # TabPFN shadows (Daniil Filienko's design): TabPFN's conditional densities on
     # the first 200 genes, typicality residual, LiRA on 30 TabPFN shadow releases.
     "MeLoMIA-TabPFN": [("melomia_tabpfn", "g200_typ_k30_e2")],
@@ -336,96 +338,283 @@ def fig_attack_grid(c: pd.DataFrame, cohorts=("BRCA", "COMBINED", "GTEX", "MSCCR
 
 
 # ---- Figure: exposure of each generator in each cohort --------------------------
-def exposure_table(c: pd.DataFrame) -> pd.DataFrame:
+# Steven's 2026-12-28 layout (folded in from ~/claude_scratch/fig/exposure2.py, as
+# already applied to the paper at Overleaf a7062ae): one row of cohort panels
+# instead of two rows of metric panels.  Each generator gets two sub-rows, AUC on
+# the top axis and TPR at 1% FPR on the bottom one, both linear and aligned so
+# that TPR 0..1 shares gridlines with AUC 0.5..1.0 and the two chance lines
+# coincide.  Every marker carries +-1 s.d. over the splits, which is why the
+# table now needs the per-run frame and not just the aggregated cells.
+ABBR = {"MC": "MC", "GAN-leaks": "GL", "Conf-LR": "LR", "Conf-RF": "RF",
+        "LOGAN": "LO", "GAN-leaks cal.": "GLc", "DOMIAS": "DO"}
+# The attack built for each generator's family; neural generators and TabPFN: MeLoMIA.
+DESIGNED = {"mvn": "MahalaMIA", PGM: "MAMA-MIA", "pgg": "MAMA-MIA"}
+
+
+def exposure_table(c: pd.DataFrame, runs: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for m in METRICS:
         for group in ("main", "generic", "redsigma"):
-            b = best(c, group, m).rename(columns={m: "value"})
-            rows.append(b.assign(metric=m, group="ours" if group == "main" else group))
-    t = pd.concat(rows)
+            d = c[c.group == group]
+            i = d.groupby(["dataset", "generator"])[m].idxmax()
+            for _, r in d.loc[i].iterrows():
+                v = runs[runs.run_id.isin(r.run_ids.split(";"))][m]
+                rows.append(dict(dataset=r.dataset, generator=r.generator, row=r.row,
+                                 group="ours" if group == "main" else group, metric=m,
+                                 value=v.mean(), sd=v.std(ddof=1) if len(v) > 1 else np.nan,
+                                 n_splits=r.n_splits))
+        # the attack designed for this generator, kept wherever it is not already
+        # the strongest, so the reader can see the designed-for probe losing
+        d = c[c.group == "main"]
+        for _, r in d.iterrows():
+            if r.row != DESIGNED.get(r.generator, "MeLoMIA"):
+                continue
+            v = runs[runs.run_id.isin(r.run_ids.split(";"))][m]
+            rows.append(dict(dataset=r.dataset, generator=r.generator, row=r.row,
+                             group="designed", metric=m, value=v.mean(),
+                             sd=v.std(ddof=1) if len(v) > 1 else np.nan,
+                             n_splits=r.n_splits))
+    t = pd.DataFrame(rows)
     t["family"] = t.row.map(FAMILY)
     return t
 
 
-def fig_exposure(c: pd.DataFrame, name="exposure", gens=None) -> None:
+def fig_exposure(c: pd.DataFrame, runs: pd.DataFrame, name="exposure", gens=None,
+                 hfac=1.4) -> None:
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    t = exposure_table(c)
+    t = exposure_table(c, runs)
     gens = list(gens or GENERATORS)
     t = t[t.generator.isin(gens)]
     n_dp = sum(g in DP for g in gens)
-    ypos = {g: len(gens) - 1 - i + (0.0 if g in DP else 0.5) for i, g in enumerate(gens)}
+    ypos = {g: len(gens) - 1 - i + (0.0 if g in DP else 0.3) for i, g in enumerate(gens)}
+    OFF = 0.15                                     # AUC sub-row above, TPR below
     cohorts = list(COHORTS)
-    fig, axes = plt.subplots(2, len(cohorts), figsize=(7.1, 0.9 + 0.485 * len(gens)), sharey=True,
-                             gridspec_kw=dict(hspace=0.42, wspace=0.08))
-    for r, m in enumerate(METRICS):
-        for k, ds in enumerate(cohorts):
-            ax = axes[r, k]
-            d = t[(t.dataset == ds) & (t.metric == m)]
-            log = m != "auc"
+    old_h = 0.9 + 0.485 * len(gens)                # the two-row figure's height
+    H = 0.9 + (old_h - 0.9) / 2 * hfac
+    fig, axes = plt.subplots(1, len(cohorts), figsize=(7.1, H), sharey=True,
+                             gridspec_kw=dict(wspace=0.08))
+    # TPR spans -0.10..1.04 so that 0..1 lines up with AUC 0.5..1.0
+    LIM = {"auc": (0.45, 1.02), "tpr_at_fpr_0.01": (-0.10, 1.04)}
+    for k, ds in enumerate(cohorts):
+        axt = axes[k]                      # bottom axis: TPR at 1% FPR
+        axa = axt.twiny()                  # top axis: AUC
+        for m, ax, dy in (("auc", axa, OFF), ("tpr_at_fpr_0.01", axt, -OFF)):
+            lo, hi = LIM[m]
+            ax.set_xlim(lo, hi)
             chance = 0.5 if m == "auc" else 0.01
-            lo, hi = (0.45, 1.02) if m == "auc" else (0.004, 1.15)
-            ax.axvline(chance, color=MUTED, lw=0.8, ls=(0, (2, 2)), zorder=1)
+            ticks = ([0.5, 0.6, 0.7, 0.8, 0.9, 1.0] if m == "auc"
+                     else [0, 0.2, 0.4, 0.6, 0.8, 1.0])
+            d = t[(t.dataset == ds) & (t.metric == m)]
             for g in gens:
-                y = ypos[g]
+                y = ypos[g] + dy
+                for tk in ticks:           # gridlines only inside this metric's band
+                    ax.plot([tk, tk], [y - 0.14, y + 0.14], color=GRID, lw=0.5, zorder=0)
+                ax.plot([chance, chance], [y - 0.15, y + 0.15], color=MUTED, lw=0.8,
+                        ls=(0, (1.5, 1.5)), zorder=1)
                 o = d[(d.generator == g) & (d.group == "ours")]
                 if o.empty:
-                    ax.text((lo * hi) ** 0.5 if log else (lo + hi) / 2, y, "not built",
-                            ha="center", va="center", fontsize=6, color=MUTED)
                     continue
-                ov = max(o.value.iloc[0], lo * 1.05 if log else lo)
-                gv = d[(d.generator == g) & (d.group == "generic")].value
-                rv = d[(d.generator == g) & (d.group == "redsigma")].value
-                if len(gv):
-                    gv = max(gv.iloc[0], lo * 1.05 if log else lo)
-                    ax.plot([gv, ov], [y, y], color=AXIS, lw=2.2, solid_capstyle="round", zorder=2)
-                    ax.plot(gv, y, "o", ms=5, mfc="white", mec=MUTED, mew=1.0, zorder=3)
-                if len(rv):
-                    rv = max(rv.iloc[0], lo * 1.05 if log else lo)
-                    ax.plot(rv, y, "D", ms=5.5, mfc="none", mec=INK2, mew=0.9, zorder=4)
+                clip = lambda v: max(v, lo)
+                ov = clip(o.value.iloc[0])
+                gq = d[(d.generator == g) & (d.group == "generic")]
+                rq = d[(d.generator == g) & (d.group == "redsigma")]
+
+                def sdbar(q, col):
+                    sd = q.sd.iloc[0]
+                    if np.isfinite(sd) and sd > 0:
+                        v = q.value.iloc[0]
+                        a, b = clip(v - sd), min(v + sd, hi)
+                        ax.plot([a, b], [y, y], color=col, lw=0.7, zorder=3.5)
+                        for e in (a, b):
+                            ax.plot([e, e], [y - 0.05, y + 0.05], color=col, lw=0.7,
+                                    zorder=3.5)
+
+                if len(gq):
+                    sdbar(gq, MUTED)
+                if len(rq):
+                    sdbar(rq, INK2)
+                if len(gq):
+                    gv = clip(gq.value.iloc[0])
+                    ax.plot([gv, ov], [y, y], color=AXIS, lw=2.0, solid_capstyle="round",
+                            zorder=2)
+                    ax.plot(gv, y, "o", ms=4.3, mfc="white", mec=MUTED, mew=0.9, zorder=3)
+                    lab = ABBR.get(gq.row.iloc[0], gq.row.iloc[0])
+                    up = m == "auc"
+                    ax.text(gv, y + (0.08 if up else -0.08), lab, ha="center",
+                            va="bottom" if up else "top", fontsize=4.4, color=MUTED,
+                            zorder=6)
+                if len(rq):
+                    ax.plot(clip(rq.value.iloc[0]), y, "D", ms=4.5, mfc="none", mec=INK2,
+                            mew=0.8, zorder=4)
+                dq = d[(d.generator == g) & (d.group == "designed")]
+                if len(dq) and dq.row.iloc[0] != o.row.iloc[0]:
+                    dc = FAMILY_COLOR[dq.family.iloc[0]]
+                    sdbar(dq, dc)
+                    ax.plot(clip(dq.value.iloc[0]), y, FAMILY_MARKER[dq.family.iloc[0]],
+                            ms=6, mfc=dc, mec="white", mew=0.7, zorder=4.8)
                 fam = o.family.iloc[0]
-                ax.plot(ov, y, FAMILY_MARKER[fam], ms=6, mfc=FAMILY_COLOR[fam], mec="white",
-                        mew=0.7, zorder=5)
-                n = o.n_splits.iloc[0]
-                if n < 5:
-                    ax.text(hi, y, f"* {n} of 5 splits", ha="right",
-                            va="center", fontsize=5.5, color=MUTED)
-            ax.set_xlim(lo, hi)
-            if log:
-                ax.set_xscale("log")
-                ax.set_xticks([0.01, 0.03, 0.1, 0.3, 1.0])
-                ax.set_xticklabels(["0.01", "0.03", "0.1", "0.3", "1"])
-                ax.minorticks_off()
-            else:
-                ax.set_xticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
-                ax.set_xticklabels(["0.5", "0.6", "0.7", "0.8", "0.9", "1.0"])
-            ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
-            ax.set_axisbelow(True)
-            for s in ("top", "right", "left"):
-                ax.spines[s].set_visible(False)
-            ax.axhline(n_dp - 0.25, color=AXIS, lw=0.5)  # DP generators below
-            ax.set_ylim(-0.6, len(gens) + 0.1)
-            if r == 0:
-                ax.set_title(COHORTS[ds], fontweight="bold", color=INK, loc="left")
-            ax.set_xlabel("AUC" if m == "auc" else "TPR at 1% FPR (log scale)")
-            if k == 0:
-                ax.set_yticks([ypos[g] for g in gens])
-                ax.set_yticklabels([GENERATORS[g] for g in gens])
-            ax.text(chance, len(gens) + 0.05, "chance", ha="center", va="bottom",
-                    fontsize=5.5, color=MUTED)
-    ours = [Line2D([], [], ls="", marker=FAMILY_MARKER[f], ms=6, mfc=FAMILY_COLOR[f], mec="white",
-                   label=f) for f in FAMILY_COLOR]
-    others = [Line2D([], [], ls="", marker="D", ms=5.5, mfc="none", mec=INK2, label="RedSigma"),
-              Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec=MUTED,
-                     label="strongest generic attack (CAMDA 2025 kit)")]
-    kw = dict(frameon=False, handletextpad=0.3, columnspacing=1.2, title_fontsize=6.5,
-              alignment="left", loc="lower left")
-    leg = fig.legend(handles=ours, ncol=3, title="Strongest of our attacks, by family",
-                     bbox_to_anchor=(0.12, 0.965), **kw)
+                sd = o.sd.iloc[0]            # our own bar is drawn a touch heavier
+                if np.isfinite(sd) and sd > 0:
+                    v = o.value.iloc[0]
+                    a, b = clip(v - sd), min(v + sd, hi)
+                    ax.plot([a, b], [y, y], color=FAMILY_COLOR[fam], lw=0.8, zorder=4.5)
+                    for e in (a, b):
+                        ax.plot([e, e], [y - 0.06, y + 0.06], color=FAMILY_COLOR[fam],
+                                lw=0.8, zorder=4.5)
+                ax.plot(ov, y, FAMILY_MARKER[fam], ms=5, mfc=FAMILY_COLOR[fam],
+                        mec="white", mew=0.6, zorder=5)
+            ax.set_xticks(ticks)
+            ax.set_xticklabels([("%g" % x) for x in ticks], fontsize=5.8)
+        axa.tick_params(axis="x", pad=1, length=2)
+        axt.tick_params(axis="x", pad=1, length=2)
+        for s in ("right", "left"):
+            axt.spines[s].set_visible(False)
+            axa.spines[s].set_visible(False)
+        axa.spines["bottom"].set_visible(False)
+        axt.spines["top"].set_visible(False)
+        axa.spines["top"].set_visible(True)
+        for ax in (axt, axa):
+            ax.axhline(n_dp - 0.35, color=AXIS, lw=0.5)   # DP generators below
+        axt.set_ylim(-0.55, len(gens) + 0.05)
+        axt.set_xlabel("TPR at 1% FPR", fontsize=6, labelpad=1.5)
+        axa.set_xlabel("AUC", fontsize=6, labelpad=1.5)
+        axa.set_title(COHORTS[ds], fontweight="bold", color=INK, loc="left", pad=2,
+                      fontsize=7)
+        if k == 0:
+            yt, yl = [], []
+            for g in gens:
+                yt += [ypos[g] + OFF, ypos[g] - OFF]
+                yl += ["AUC", "TPR"]
+            axt.set_yticks(yt)
+            axt.set_yticklabels(yl, fontsize=5, color=MUTED)
+            for g in gens:
+                axt.text(-0.2, ypos[g], GENERATORS[g], transform=axt.get_yaxis_transform(),
+                         ha="right", va="center", fontsize=6.8, color=INK)
+    ours = [Line2D([], [], ls="", marker=FAMILY_MARKER[f], ms=5, mfc=FAMILY_COLOR[f],
+                   mec="white", label=f) for f in FAMILY_COLOR]
+    others = [Line2D([], [], ls="", marker="D", ms=4.5, mfc="none", mec=INK2,
+                     label="RedSigma"),
+              Line2D([], [], ls="", marker="o", ms=4.3, mfc="white", mec=MUTED,
+                     label="strongest generic attack (code)")]
+    kw = dict(frameon=False, handletextpad=0.3, columnspacing=1.2, title_fontsize=6.3,
+              alignment="left", loc="lower left", fontsize=6.3)
+    leg = fig.legend(handles=ours, ncol=3, title="Our attacks, by family",
+                     bbox_to_anchor=(0.10, 0.99), **kw)
     fig.add_artist(leg)
-    fig.legend(handles=others, ncol=2, title="Comparison", bbox_to_anchor=(0.50, 0.965), **kw)
+    fig.legend(handles=others, ncol=2, title="Comparison", bbox_to_anchor=(0.50, 0.99),
+               **kw)
     save(fig, name, t.drop(columns=["family"]).assign(generator=t.generator.map(GENERATORS)))
+    plt.close(fig)
+
+
+# ---- Figure: what the adversary knows -------------------------------------------
+# Steven's 2026-12-28 heat map, folded in from ~/claude_scratch/fig/heat_adv.py: it
+# replaces table tab:adversary, and its numbers are that table's, written out here
+# rather than recomputed -- they come from several perturbation studies whose own
+# scripts (scripts/perturb/, scripts/whitebox/) each own their CSV.
+ADVERSARY = [
+    ("The adversary knows more about the model", [
+        ("The trained generator (white box)", "MeLoMIA, TabSyn, TCGA-BRCA",
+         .79, 1.00, np.nan, None),
+        ("The trained generator (white box)", "MeLoMIA, CVAE, TCGA-COMBINED",
+         .87, 1.00, np.nan, None),
+        ("The trained generator (white box)", "MahalaMIA, TabSyn, TCGA-BRCA",
+         .69, .86, np.nan, None),
+        ("The trained generator (white box)", "MAMA-MIA, DP-PGM, TCGA-COMBINED",
+         .65, .69, np.nan, None),
+        ("The generator\u2019s own bin edges", "MAMA-MIA, DP-PGM, TCGA-BRCA",
+         .76, .77, np.nan, None)]),
+    ("Auxiliary data", [
+        ("No auxiliary set", "MahalaMIA, NoisyDiffusion, TCGA-COMBINED",
+         .84, .62, np.nan, None),
+        ("No auxiliary set", "MahalaMIA, MVN, TCGA-COMBINED",
+         1.00, .92, np.nan, None),
+        ("Auxiliary set in TPM, not VST (case b)", "MahalaMIA, NoisyDiffusion, TCGA-COMBINED",
+         .84, .62, .83, None)]),
+    ("The attacked profile", [
+        ("Another pipeline (UCSC TOIL, TPM)", "MahalaMIA, MVN, TCGA-BRCA",
+         1.00, .54, .90, None),
+        ("Another pipeline, then the challenge\u2019s VST recipe", "MahalaMIA, MVN, TCGA-BRCA",
+         1.00, .84, .99, None),
+        ("Another normalisation or pipeline", "MAMA-MIA, DP-PGM, TCGA-COMBINED",
+         .65, .51, .51, "0.50\u20130.52"),
+        ("A separate tumour sample of the donor", "MahalaMIA, MVN, TCGA-COMBINED",
+         .99, .68, np.nan, None),
+        ("Matched normal tissue of the donor", "MahalaMIA, MVN, TCGA-COMBINED",
+         .99, .52, np.nan, None),
+        ("Unexposed skin (trained on sun-exposed)", "MahalaMIA, MVN, GTEx",
+         1.00, .65, np.nan, None),
+        ("Subcutaneous fat", "MahalaMIA, MVN, GTEx", 1.00, .63, np.nan, None),
+        ("Whole blood", "MahalaMIA, MVN, GTEx", 1.00, .50, np.nan, None),
+        ("The 98 most variable genes of the 978", "MahalaMIA, MVN, TCGA-BRCA",
+         1.00, .69, np.nan, None),
+        ("100 random genes of the 978", "MahalaMIA, MVN, TCGA-BRCA",
+         1.00, .68, np.nan, None),
+        ("100 random genes of the 978", "GAN-leaks, TabSyn, TCGA-BRCA",
+         .77, .76, np.nan, None)]),
+]
+
+
+def fig_adversary(name="adversary") -> None:
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap, Normalize
+    from matplotlib.patches import Rectangle
+
+    cmap = LinearSegmentedColormap.from_list("seq", SEQ)
+    norm = Normalize(.5, 1, clip=True)
+    nrow = sum(len(r) for _, r in ADVERSARY)
+    HDR = 0.85                               # height of a section heading, in rows
+    H = nrow + HDR * len(ADVERSARY)
+    rh = 0.136                               # inches per row
+    fig = plt.figure(figsize=(7.1, rh * H + 0.45))
+    ax = fig.add_axes([0.0, 0.08, 1.0, 0.86])
+    X0, CW = 4.75, 0.62                      # where the cells start, and their width
+    ax.set_xlim(0, X0 + 3 * CW + 0.05)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    for j, h in enumerate(["Default", "Changed", "Aligned"]):
+        ax.text(X0 + (j + .5) * CW, H + 0.25, h, ha="center", va="bottom", fontsize=6.8,
+                fontweight="bold", color=INK)
+    ax.text(0.02, H + 0.25, "What changes", ha="left", va="bottom", fontsize=6.8,
+            fontweight="bold", color=INK)
+    ax.text(2.45, H + 0.25, "Attack, generator, cohort", ha="left", va="bottom",
+            fontsize=6.8, fontweight="bold", color=INK)
+    rows_out = []
+    y = H
+    for title, rows in ADVERSARY:
+        y -= HDR
+        ax.text(0.02, y + 0.3, title, ha="left", va="center", fontsize=6.6, style="italic",
+                color=INK2)
+        for what, who, *vals, lab in rows:
+            y -= 1
+            ax.text(0.02, y + .5, what, ha="left", va="center", fontsize=6.4, color=INK)
+            ax.text(2.45, y + .5, who, ha="left", va="center", fontsize=6.0, color=INK2)
+            rows_out.append(dict(section=title, change=what, cell=who, default=vals[0],
+                                 changed=vals[1], aligned=vals[2], changed_label=lab))
+            for j, v in enumerate(vals):
+                x = X0 + j * CW
+                if np.isnan(v):
+                    ax.add_patch(Rectangle((x, y), CW, 1, facecolor="white",
+                                           edgecolor="white", lw=1.2))
+                    continue
+                rgba = cmap(norm(v))
+                ax.add_patch(Rectangle((x, y), CW, 1, facecolor=rgba, edgecolor="white",
+                                       lw=1.2))
+                lum = .2126 * rgba[0] + .7152 * rgba[1] + .0722 * rgba[2]
+                txt = lab if (lab and j > 0) else f"{v:.2f}"
+                ax.text(x + CW / 2, y + .47, txt, ha="center", va="center", fontsize=6.2,
+                        color="white" if lum < .5 else INK)
+    cax = fig.add_axes([0.62, 0.025, 0.36, 0.018])
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax,
+                      orientation="horizontal")
+    cb.set_ticks([.5, .6, .7, .8, .9, 1])
+    cb.set_ticklabels(["0.5 (chance)", "0.6", "0.7", "0.8", "0.9", "1.0"])
+    cb.outline.set_visible(False)
+    cb.ax.tick_params(labelsize=5.8, length=2, color=AXIS, pad=1.5)
+    cb.set_label("AUC", fontsize=6.2, color=INK2, labelpad=1)
+    save(fig, name, pd.DataFrame(rows_out))
     plt.close(fig)
 
 
@@ -655,7 +844,8 @@ def main() -> None:
                     help="print the rows of the appendix's extended table and stop")
     args = ap.parse_args()
 
-    c = cells(load_runs())
+    runs = load_runs()
+    c = cells(runs)
     if args.latex:
         print(latex_grid(c))
         return
@@ -663,7 +853,8 @@ def main() -> None:
         style()
         fig_attack_grid(c, gens=MAIN_GENERATORS)
         fig_attack_grid(c, rows=HEAT_ROWS, name="attack_grid_backends", width=5.6)
-        fig_exposure(c, gens=MAIN_GENERATORS)
+        fig_exposure(c, runs, gens=MAIN_GENERATORS)
+        fig_adversary()
         fig_cohort_size()
         fig_epsilon()
         return
