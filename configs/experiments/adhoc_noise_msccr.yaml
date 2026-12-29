@@ -1,0 +1,75 @@
+name: adhoc_noise_msccr
+dataset: MSCCR
+notes: post-hoc perturbation of a finished release (scripts/adhoc_noise.py); no retraining, no accounting
+device: cuda
+generators:
+- mvn@release_noise=gaussian:0.1
+- mvn@release_noise=gaussian:0.25
+- mvn@release_noise=gaussian:0.5
+- mvn@release_noise=gaussian:1
+- mvn@release_noise=gaussian:2
+- mvn@release_noise=shuffle:0.1
+- mvn@release_noise=shuffle:0.25
+- mvn@release_noise=shuffle:0.5
+- mvn@release_noise=shuffle:0.75
+- mvn@release_noise=shuffle:1
+- mvn@release_noise=knn:2
+- mvn@release_noise=knn:3
+- mvn@release_noise=knn:5
+- mvn@release_noise=knn:10
+- mvn@release_noise=knn:25
+- cvae@release_noise=gaussian:0.1
+- cvae@release_noise=gaussian:0.25
+- cvae@release_noise=gaussian:0.5
+- cvae@release_noise=gaussian:1
+- cvae@release_noise=gaussian:2
+- cvae@release_noise=shuffle:0.1
+- cvae@release_noise=shuffle:0.25
+- cvae@release_noise=shuffle:0.5
+- cvae@release_noise=shuffle:0.75
+- cvae@release_noise=shuffle:1
+- cvae@release_noise=knn:2
+- cvae@release_noise=knn:3
+- cvae@release_noise=knn:5
+- cvae@release_noise=knn:10
+- cvae@release_noise=knn:25
+splits:
+- 1
+- 2
+- 3
+- 4
+- 5
+attacks:
+  mahalamia:
+    class: mahalamia
+    params:
+      use_reference: true
+      covariance: ridge
+      ridge_alpha: 0.0001
+      class_shrink: 0.5
+  mamamia_v2:
+    class: mamamia_v2
+    params:
+      cliques: public
+      edges: auto
+      class_centre: true
+  redsigma:
+    class: redsigma
+    params:
+      rule: auto
+  generic_mc:
+    class: generic
+    params:
+      method: mc
+  generic_gan_leaks:
+    class: generic
+    params:
+      method: gan_leaks
+  generic_conf_lr:
+    class: generic
+    params:
+      method: conf_lr
+  generic_conf_rf:
+    class: generic
+    params:
+      method: conf_rf
