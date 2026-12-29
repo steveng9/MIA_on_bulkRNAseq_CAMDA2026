@@ -1,0 +1,380 @@
+# New experiments, and where each one could go in the paper
+
+A working ledger for the experiments finished after the 2026-12-20 draft, kept
+so that Steven and I can go through them one at a time and decide what goes in,
+where, and in what form.  Nothing here has been written into `paper/main.tex`
+(Overleaf is canonical); the figures listed under "artifacts" are in
+`paper/Fig/` and compile, but only `exposure`, `adversary` and `attack_grid`
+are referenced by the current draft.
+
+Each block has the same fields, so it can be read in any order:
+
+- **Question** -- the thing the experiment answers, in one sentence.
+- **What was run** -- the grid, so the Methods sentence can be written from it.
+- **Headline** -- the claim, with the numbers that support it.
+- **Artifacts** -- script, result file, figure, log.
+- **Candidate home** -- section label in `main.tex`, and what form it takes.
+- **Decisions for Steven** -- what I cannot settle alone.
+- **Still missing** -- what would have to run before it is quotable.
+
+Status key: **ready** (numbers complete, could be written up today),
+**partial** (a gap that is filling), **open** (approved, not started).
+
+Last updated 2026-12-29.
+
+---
+
+## 1. DP-CVAE: a second DP mechanism on the same epsilon ladder -- ready
+
+**Question.** Is the DP-PGM result ("MAMA-MIA still reads the noisy
+marginals") a fact about differential privacy, or a fact about *marginal-based*
+differential privacy?
+
+**What was run.** `dpcvae@epsilon=E,preprocess=fixed:0:24,private_labels=True`,
+a conditional VAE trained with DP-SGD (Opacus; PRV accountant to epsilon=100,
+RDP beyond), at nine epsilons `{0.1, 0.3, 1, 3, 10, 30, 100, 300, 1000}`, five
+splits, on all five cohorts -- 225 releases.  Seven shadow-free attacks per
+release: MahalaMIA, MAMA-MIA v1 and v2, RedSigma, and four generic baselines
+(MC, GAN-leaks, Conf-LR, Conf-RF).  MeLoMIA was deliberately left out; its
+shadow stack costs more than the whole ladder and the ladder is already at
+chance.
+
+**Headline.** **DP-CVAE is at chance everywhere.** Over all five cohorts, nine
+epsilons and seven attacks, the strongest attack of the suite reads
+0.500-0.534, and the single highest cell in the whole 315-cell grid is 0.534
+(ALS, epsilon=30, Conf-LR).  Raising epsilon by four orders of magnitude does
+not move it.
+
+The fidelity run says why, and it is the interesting half.  On ALS, as epsilon
+goes from 0.3 to 1000 the per-gene marginals come back -- Wasserstein distance
+20.3 -> 0.51, against 0.17 for the non-private CVAE -- while the gene-gene
+structure never does: correlation MAE stays at 0.468-0.482 the whole way,
+against 0.051 non-private.  Inspection of the released matrices confirms this
+is the mechanism and not a bug: at epsilon=1000 the release has sd 2.11 and max
+16.59, essentially the plain CVAE's 2.15 / 16.43; at epsilon=10 it saturates
+the 0-24 clipping bounds; at epsilon=0.1 it is noise.
+
+So the two mechanisms fail in opposite ways, and the sentence that ties the
+section together is: **each mechanism leaks through whatever it manages to
+preserve.**  DP-PGM measures marginals, preserves marginals, and leaks through
+MAMA-MIA.  DP-SGD preserves marginals too but never recovers the covariance, so
+it leaks nothing -- and cannot support any analysis that needs gene-gene
+structure, which for bulk RNA-seq is most of them.  This dovetails with
+experiment 3 below, where covariance is the CVAE's dominant leakage channel at
+0.924 AUC.
+
+**Artifacts.** `configs/experiments/dpcvae_eps_{brca,combined,gtex,msccr,als}.yaml`;
+`mia/generators/dpcvae.py` (two fixes, see 7); `scripts/dp_ladders.py`;
+`results/dp_ladders.csv`, `results/DP_LADDERS.md`;
+`paper/Fig/dp_epsilon_both.{pdf,png}`, `paper/Fig/dp_frontier.{pdf,png}`;
+logs under `logs/dp_study/dpcvae_*.log`.
+
+**Candidate home.** The result belongs in `sec:noise`, as the second mechanism
+on the epsilon figure.  The *interpretation* is the answer to
+`sec:gov-dp` ("Is differential privacy appropriate for genomic data?"), which
+is currently a section with a question and no evidence -- this gives it the
+evidence, and the answer is a qualified no for anything covariance-shaped.
+Probably one paragraph in each, sharing one figure.
+
+**Decisions for Steven.** (a) Does DP-CVAE go in the generator table
+`tab:generators`, or stay a Section-\ref{sec:noise}-only mechanism?  (b) Is the
+"each mechanism leaks through what it preserves" line a Results sentence or a
+Discussion sentence?  I think it is the thesis of the DP section and should be
+stated once, early, in `sec:noise`.  (c) How hard to press the negative result
+-- it is a clean finding, but a reviewer may read "we tried DP-SGD and it was
+useless" as a weak baseline rather than as a statement about the mechanism.
+The defence is the fidelity decomposition, which is why it should be in the
+same figure.
+
+**Still missing.** Fidelity for the four non-ALS cohorts (running as of
+2026-12-29 17:45, `logs/dp_study/fidelity_dpcvae_queue.log`); until it lands,
+only ALS has a utility axis, so only ALS appears on the frontier plot.  The
+privacy numbers are complete for all five.
+
+---
+
+## 2. The DP-PGM epsilon ladder on all five cohorts -- ready
+
+**Question.** How does the privacy-utility frontier of the challenge's own DP
+generator move with cohort size?
+
+**What was run.** `pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16`
+at the same nine epsilons, five splits, five cohorts, with MahalaMIA, MAMA-MIA
+v1 and MAMA-MIA v2.  The three new cohorts were swept directly
+(`scripts/pgm_eps_sweep.py`); BRCA's and COMBINED's v2 numbers already existed
+in `results/index.csv` under the paper's tag and were read from there, so the
+five-cohort ladder cost no extra compute beyond the three new cohorts.
+
+**Headline.** **The smaller the cohort, the more it leaks at the same epsilon**,
+and only one cohort has an operating point that is both usable and safe.
+Strongest-attack AUC / utility ratio at epsilon=10 and epsilon=1000:
+
+| cohort | donors trained on (median split) | eps=10 | eps=1000 |
+|---|---|---|---|
+| ALS | 501 | 0.729 / 0.82 | 0.946 / 0.84 |
+| MSCCR | 1018 | 0.779 / 0.71 | 0.969 / 0.85 |
+| TCGA-BRCA | 871 | 0.756 / 0.70 | 0.971 / 0.86 |
+| GTEx | 2798 | 0.648 / 0.98 | 0.675 / 0.99 |
+| TCGA-COMBINED | 3458 | 0.649 / 0.92 | 0.673 / 0.95 |
+
+The three cohorts under ~1100 donors all go above 0.94 by epsilon=1000 while
+utility is still climbing; the two above ~2700 never pass 0.68 at any epsilon.  The
+practical reading for `sec:gov-release` is that **epsilon alone is not a
+release criterion** -- the same epsilon buys very different exposure on a
+500-donor cohort and a 3500-donor one, and the quantity that matters is
+epsilon *per donor*, which no accountant reports.
+
+**Artifacts.** `scripts/pgm_eps_sweep.py` (one change, see 7),
+`results/pgm_eps_sweep.csv`, and the same ladder/frontier figures as 1.
+
+**Candidate home.** `sec:noise` as the main result, replacing or absorbing the
+existing single-cohort `epsilon_curve` figure; the cohort-size reading goes to
+`sec:gov-release` as a recommendation with a number attached.
+
+**Decisions for Steven.** The existing `epsilon_curve.pdf` is BRCA-only.  Keep
+both (one clean cohort in the main text, five in the supplement), or replace it
+with the five-cohort `dp_epsilon_both` and drop the old one?  I lean toward
+replacing, because the cohort-size effect is the finding and a single cohort
+hides it.
+
+**Still missing.** Nothing.
+
+---
+
+## 3. Leakage channels: the attack grid read as mechanism -- ready
+
+**Question.** Steven's own framing: use the full attack x generator grid as a
+probe of which statistics each generator family actually preserves.
+
+**What was run.** No new fits.  Every attack in the grid is labelled with the
+statistic it reads -- covariance (MahalaMIA), per-gene scale (RedSigma),
+marginals (MAMA-MIA v2), loss surface (MeLoMIA), nearest neighbour
+(MC / GAN-leaks), density ratio (DOMIAS / GAN-leaks cal.), discriminator
+(LOGAN / Conf-LR / Conf-RF) -- and the grid is read down its columns: for each
+cohort x generator, the best AUC reachable through each channel.
+
+**Headline.** **A generator's own channel is its strongest in only 67% of the
+30 cohort x generator cells** (mean 0.851 AUC through the own channel).  The
+exceptions are the informative part: the CVAE's own channel is the loss surface
+(0.862 on the pooled read) but it leaks most through *covariance* (0.924);
+Noisy-Diffusion leaks through the loss surface on BRCA (0.969) but through
+covariance on COMBINED (0.839); TabSyn's strongest channel is the loss surface
+(0.752) with nearest neighbour and density ratio close behind (0.763, 0.768),
+which is a copying signature rather than an overfitting one.  DP-PGM is the one
+clean case -- marginals 0.712, every other channel within 0.015 of chance.
+
+**Artifacts.** `scripts/leakage_channels.py`, `results/leakage_channels.csv`,
+`results/LEAKAGE_CHANNELS.md`.
+
+**Candidate home.** This reframes `sec:grid` and gives `fig:heatmap` a thesis
+rather than a description.  Two forms are possible and I would like a steer:
+either a short paragraph in `sec:grid` pointing at the existing heat map, or a
+sixth-row/seventh-row channel table of its own.  It also supplies the
+transition into `sec:noise`, because "leaks through what it preserves" is the
+same sentence at generator scale and at mechanism scale.
+
+**Decisions for Steven.** (a) Is the channel labelling defensible as written?
+It is a claim about each attack, and a reviewer could argue that MeLoMIA reads
+more than the loss surface.  The honest framing is "the statistic the attack
+was designed to read", not "the only statistic it can see", and the text should
+say so.  (b) Main text or supplement.
+
+**Still missing.** Nothing, though it will shift slightly when MeLoMIA-TabSyn
+lands on GTEx and MSCCR (experiment 8), since those two cells currently fall
+back to MeLoMIA-ND.
+
+---
+
+## 4. Post-hoc perturbation of a finished release -- ready
+
+**Question.** If a data owner will not accept DP's utility cost, do the obvious
+ad-hoc knobs -- add noise, average records together, shuffle -- buy anything?
+And which of them actually attacks the channel the leak uses?
+
+**What was run.** `scripts/adhoc_noise.py` takes a finished non-private release
+and perturbs it, then re-attacks it as an ordinary target variant
+(`mvn@release_noise=shuffle:0.5`), so every attack and the fidelity scorer
+treat it like any other release.  Three perturbations: Gaussian noise at
+{0.1, 0.25, 0.5, 1, 2} standard deviations; k-NN averaging over
+{2, 3, 5, 10, 25} neighbours; and a per-gene row shuffle of a
+{0.1, 0.25, 0.5, 0.75, 1.0} fraction of rows, which permutes rows
+*independently within each gene* and so preserves every one-way marginal
+exactly while destroying the joint structure.  Two cohorts (ALS, MSCCR), two
+bases (MVN, CVAE), seven attacks, five splits -- 60 perturbed releases, 2100
+scored runs, with fidelity on all of them.
+
+**Headline.** Three findings, in increasing order of interest.
+
+*k-NN averaging does not hide anyone.*  On MVN, MahalaMIA reads **1.000 at
+every level on both cohorts**, including averaging over 25 neighbours, while
+utility falls to 0.72-0.82.  Averaging records preserves the covariance almost
+exactly, and the covariance is what the attack reads.  This is the cleanest
+demonstration in the paper that a defence has to target the channel: it is pure
+utility loss for no privacy at all.
+
+*The row shuffle is the knob that works.*  Shuffling 75% of rows per gene takes
+ALS/CVAE from 0.999 to **0.544 at utility 0.83**, and MSCCR/CVAE to 0.519 at
+0.74.  It is the only perturbation that attacks the covariance directly, and it
+is also the one that leaves the marginals untouched -- which is the mirror
+image of DP-CVAE, where the marginals survive and the covariance does not.
+
+*Gaussian noise is middling and expensive.*  Two standard deviations are needed
+to reach AUC 0.56-0.61, at utility 0.61-0.86 and with correlation MAE blown out
+to 0.22-0.39.
+
+The comparison that should probably be the point of the section: on ALS/CVAE
+the shuffle at 0.75 sits at **0.544 AUC / 0.83 utility**, while DP-PGM at the
+same utility (epsilon=10, 0.82) reads **0.729**.  An unaccounted heuristic
+dominates the accounted mechanism on the empirical frontier, and carries no
+guarantee whatsoever.  That tension is worth stating plainly rather than
+resolving.
+
+**Artifacts.** `scripts/adhoc_noise.py`,
+`configs/experiments/adhoc_noise_{als,msccr}.yaml`, the post-hoc section of
+`results/DP_LADDERS.md`, the `adhoc:*` rows of `results/dp_ladders.csv`, and
+the ad-hoc series on `paper/Fig/dp_frontier`.
+
+**Candidate home.** `sec:noise` as a third subsection, or `sec:gov-release` as
+the "if you will not use DP" paragraph.  The frontier figure already carries
+all three mechanisms, so it may need no new float.
+
+**Decisions for Steven.** (a) How prominent?  I think the k-NN result deserves
+a sentence in the main text wherever we discuss defences, because "averaging
+records protects people" is a belief a reader may arrive with.  (b) Do we
+extend to the three larger cohorts and the DP-PGM base?  The script has
+`--prune` for the disk cost; it is a few hours of CPU per cohort.  (c) Does the
+"heuristic beats DP on the frontier" comparison go in, given it invites a
+reviewer to ask why we recommend DP at all?  My view is yes, with the guarantee
+asymmetry stated in the same breath.
+
+**Still missing.** BRCA, COMBINED and GTEx; the DP-PGM and the SOTA generators
+as bases.  Nothing blocking.
+
+---
+
+## 5. Prevalence sweep, with the metric fixed -- ready
+
+**Question.** The challenge evaluates on a balanced candidate pool.  What
+happens to a realistic one, where members are rare?
+
+**What was run.** Candidate pools at prevalence {0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.8} built from the
+stored per-record scores of the existing grid, for every cohort and the
+strongest attack per generator, reporting AUC, TPR at 1% FPR, PPV, AUPR, and
+TPR at a precision floor of 50% and of 90%.
+
+**Headline.** AUC and TPR-at-fixed-FPR are *mathematically invariant* to pool
+prevalence -- they are computed within each class, so diluting the non-members
+changes neither.  Only the precision-based metrics fall, and they fall hard.
+The honest way to report a realistic pool is therefore **TPR at 90%
+precision**, and at 1% prevalence MahalaMIA on ALS/CVAE still identifies 0.997
+of members at that precision while MAMA-MIA on GTEx/DP-PGM identifies 0.002.
+
+**Artifacts.** `scripts/prevalence_sweep.py`, `paper/Fig/prevalence.{pdf,png}`,
+`paper/Fig/data/prevalence.csv`.
+
+**Candidate home.** `sec:exp-threat`, one paragraph plus the figure; or the
+supplement with a sentence in the main text.  The invariance argument is short
+enough to state in the text and saves a reviewer the objection.
+
+**Decisions for Steven.** Figure or sentence?  The invariance half is a
+one-liner; the TPR-at-90%-precision half wants the figure.
+
+**Still missing.** Nothing.
+
+---
+
+## 6. The adversary heat map -- ready (figure applied)
+
+Steven's `heat_adv.py`, folded into `scripts/paper_figures.py` as
+`fig_adversary()`.  Replaces `tab:adversary` with a heat map of the same 18
+rows; the numbers are hard-coded from the table and round-trip identically.
+Lives at `paper/Fig/adversary.{pdf,png}` with its data CSV.  `attack_grid`
+moved to the supplement, label `fig:grid` unchanged.
+
+**One concern to look at.**  In the exposure figure, the 2026-12-28 23:32 edit
+made the designed-for marker filled in the family colour.  Whenever the
+designed-for attack and the strongest of our attacks are both MeLoMIA -- which
+is most cells -- the two markers are now the same filled shape in the same
+colour and cannot be told apart, in the panel or in the legend.
+
+---
+
+## 7. Three fixes that changed what can be run -- ready
+
+Small, but each one unblocked a result and each needs a Methods footnote at
+most.
+
+- `mia/attacks/generic.py`: the two confidence attacks now return a constant
+  score when the release carries a single label, instead of raising.  A DP
+  label histogram is a noisy count, and on a small or unbalanced cohort the
+  noise can wipe out every class but one; sklearn refuses to fit, which used to
+  stop the whole sweep.  A constant score is chance, which is the honest
+  reading.  This cannot have changed any stored number, because the old code
+  raised.
+- `mia/generators/dpcvae.py`: Opacus would not calibrate the noise for the
+  private label histogram below about epsilon=30, and the accountant needed
+  switching from PRV to RDP above epsilon=100.
+- `scripts/pgm_eps_sweep.py`: grids with no `mamamia_v2` block borrow the
+  standard one, since every config in the repo that defines it gives it the
+  same parameters.  In the end this was not needed -- the numbers were read
+  from `results/index.csv` instead -- but it is harmless and left in.
+
+---
+
+## 8. MeLoMIA-TabSyn on the three new cohorts -- partial
+
+**Question.** Fills the last hole in the attack grid: the shadow-based attack
+against the strongest generator, on the cohorts that never had it.
+
+**State as of 2026-12-29 17:45.** ALS is closed at K=10 (AUC 0.843) and is
+reported in the figures.  GTEx and MSCCR still fall back to MeLoMIA-ND in
+`fig:exposure` (0.620 and 0.637), which the caption notes.  One GPU, three
+workers (four exhausted the card at 11.3 GB per fit), stage order MSCCR K=10 ->
+ALS K=20 -> GTEx K=10 -> MSCCR K=20 -> GTEx K=20, nothing rebuilt.  MSCCR K=10
+is about 18 hours in with its base shadows done and the synth-shadows building.
+GTEx K=10 is about five days behind it.
+
+**Candidate home.** `tab:grid` and `fig:exposure`, which already have the
+slots.  No new prose beyond removing the fallback sentence from the caption.
+
+**Decisions for Steven.** If GTEx K=10 does not land in time, do we ship the
+MeLoMIA-ND fallback with the caption as it stands, or leave the cell blank?
+
+---
+
+## 9. Approved, not started -- open
+
+Four analyses Steven approved in an earlier session.  A, B and D read stored
+per-record `scores.csv` files and need no GPU.
+
+- **A, who leaks.** Per-record score agreement across attacks and generators,
+  then exposure against outlyingness, class rarity, library size and samples
+  per donor.  Likely home: a new subsection of `sec:exp-ablations`, or
+  `sec:gov-release` if the answer is actionable.
+- **B, rare classes.** Exposure by stratum against stratum size.  Likely home:
+  alongside A; it is the cohort-size result at within-cohort scale, so it may
+  share a figure with the DP-PGM cohort-size finding in 2.
+- **C, which genes carry it.** Per-gene attribution and whether the implicated
+  genes are biologically coherent.  Needs new compute.  Likely home:
+  `sec:quality`, next to the DE and co-expression results.
+- **D, copy or covariance.** Nearest-synthetic-record distance for training
+  versus held-out donors.  Likely home: `sec:grid`, as the direct test of the
+  copying signature that experiment 3 infers from TabSyn's channel profile.
+
+(E, leave-one-donor-out, was offered and not selected.)
+
+---
+
+## 10. The preprocessing gap -- open, needs a decision before any run
+
+Diagnosed in an earlier session, nothing launched.  The release-preprocessing
+ablation in `results/preprocess_ablation.csv` covers only TCGA, and only the
+neural generators -- it has no MVN, no Noisy-Diffusion, neither DP-PGM, and no
+TabPFN, and no cohort outside TCGA.  The normalisation arm of the mismatch grid
+*is* extensible to the three new cohorts from raw counts.
+
+`sec:preprocessing` is a section of the paper with a thin experimental basis,
+so this is worth a decision rather than a drift.  The question for Steven is
+whether to (a) extend the ablation to the missing generators on TCGA only,
+(b) extend the normalisation arm to all five cohorts, or (c) narrow what
+`sec:preprocessing` claims to what has actually been measured.  (c) is free.
