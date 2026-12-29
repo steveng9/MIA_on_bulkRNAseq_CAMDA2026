@@ -45,23 +45,40 @@ epsilons and seven attacks, the strongest attack of the suite reads
 (ALS, epsilon=30, Conf-LR).  Raising epsilon by four orders of magnitude does
 not move it.
 
-The fidelity run says why, and it is the interesting half.  On ALS, as epsilon
-goes from 0.3 to 1000 the per-gene marginals come back -- Wasserstein distance
-20.3 -> 0.51, against 0.17 for the non-private CVAE -- while the gene-gene
-structure never does: correlation MAE stays at 0.468-0.482 the whole way,
-against 0.051 non-private.  Inspection of the released matrices confirms this
-is the mechanism and not a bug: at epsilon=1000 the release has sd 2.11 and max
-16.59, essentially the plain CVAE's 2.15 / 16.43; at epsilon=10 it saturates
-the 0-24 clipping bounds; at epsilon=0.1 it is noise.
+The fidelity run says why, and it is the interesting half.  **No epsilon buys
+the utility back.**  Even at epsilon=1000, where the zCDP bound is vacuous and
+the release is effectively unprotected, the utility ratio tops out at GTEx
+0.751, COMBINED 0.640, BRCA 0.561, ALS 0.532, MSCCR 0.489 -- against 0.96-0.99
+for the same CVAE trained without DP.  Correlation MAE at that epsilon is 0.193
+to 0.468, against 0.045 to 0.072 non-private, so the gene-gene structure is
+three to ten times further off than the non-private generator's even when the
+guarantee has been given away entirely.
 
-So the two mechanisms fail in opposite ways, and the sentence that ties the
-section together is: **each mechanism leaks through whatever it manages to
-preserve.**  DP-PGM measures marginals, preserves marginals, and leaks through
-MAMA-MIA.  DP-SGD preserves marginals too but never recovers the covariance, so
-it leaks nothing -- and cannot support any analysis that needs gene-gene
-structure, which for bulk RNA-seq is most of them.  This dovetails with
-experiment 3 below, where covariance is the CVAE's dominant leakage channel at
-0.924 AUC.
+The clean comparison is against the other mechanism at the same epsilon.  At
+epsilon=1000, DP-PGM reaches utility 0.84-0.99 and leaks at 0.673-0.971; DP-CVAE
+reaches 0.49-0.75 and leaks at 0.504-0.511.  **DP-SGD is dominated on utility at
+every epsilon on every cohort, and gives chance-level leakage in exchange.**
+Whether that is a good trade is the policy question; that it is the trade on
+offer is now measured.
+
+One caveat on how the ALS result was read earlier.  On ALS the correlation MAE
+is flat at 0.468-0.482 across the whole ladder -- the covariance genuinely never
+returns -- and that single-cohort reading was the basis of the "marginals come
+back, covariance never does" line.  Across five cohorts it does not hold in that
+form: on BRCA, COMBINED and MSCCR the correlation MAE *rises* with epsilon
+(BRCA 0.178 to 0.296), on GTEx it falls (0.253 to 0.193), and the Wasserstein
+distance collapses on all five.  The survivable claim is the weaker and more
+useful one: the marginals recover and the gene-gene structure does not recover
+to anything near the non-private generator, on any cohort, at any epsilon.  ALS
+is the extreme case and should be named as such rather than generalised from.
+
+What does carry across is the mechanism-level sentence: **each mechanism leaks
+through whatever it manages to preserve.**  DP-PGM measures marginals, preserves
+marginals, and leaks through MAMA-MIA.  DP-SGD preserves marginals too but never
+recovers the covariance, so it leaks nothing, and cannot support any analysis
+that needs gene-gene structure, which for bulk RNA-seq is most of them.  This
+dovetails with experiment 3 below, where covariance is the CVAE's dominant
+leakage channel at 0.924 AUC.
 
 **Artifacts.** `configs/experiments/dpcvae_eps_{brca,combined,gtex,msccr,als}.yaml`;
 `mia/generators/dpcvae.py` (two fixes, see 7); `scripts/dp_ladders.py`;
@@ -86,10 +103,9 @@ useless" as a weak baseline rather than as a statement about the mechanism.
 The defence is the fidelity decomposition, which is why it should be in the
 same figure.
 
-**Still missing.** Fidelity for the four non-ALS cohorts (running as of
-2026-12-29 17:45, `logs/dp_study/fidelity_dpcvae_queue.log`); until it lands,
-only ALS has a utility axis, so only ALS appears on the frontier plot.  The
-privacy numbers are complete for all five.
+**Still missing.** Nothing.  Fidelity for the four non-ALS cohorts landed
+2026-12-29 18:57, so all five cohorts now carry a utility axis and all five
+appear on the frontier plot.
 
 ---
 
