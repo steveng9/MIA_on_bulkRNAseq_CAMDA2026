@@ -1,0 +1,27 @@
+{
+  "run_id": "MSCCR__generic__mvn@release_noise=gaussian:0.25__s4__039f0105",
+  "timestamp": "2026-12-29T00:45:13+00:00",
+  "dataset": "MSCCR",
+  "attack": "generic",
+  "generator": "mvn@release_noise=gaussian:0.25",
+  "split": 4,
+  "tag": "gan_leaks",
+  "experiment": "adhoc_noise_msccr",
+  "variant": "generic_gan_leaks",
+  "notes": "post-hoc perturbation of a finished release (scripts/adhoc_noise.py); no retraining, no accounting",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "gan_leaks",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "f3bce0ddc05e9691",
+    "params": {
+      "release_noise": "gaussian:0.25"
+    },
+    "seed": null,
+    "source": "post-hoc perturbation of a finished release"
+  }
+}

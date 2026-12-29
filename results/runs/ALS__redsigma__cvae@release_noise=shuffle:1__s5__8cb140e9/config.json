@@ -1,0 +1,28 @@
+{
+  "run_id": "ALS__redsigma__cvae@release_noise=shuffle:1__s5__8cb140e9",
+  "timestamp": "2026-12-29T00:01:07+00:00",
+  "dataset": "ALS",
+  "attack": "redsigma",
+  "generator": "cvae@release_noise=shuffle:1",
+  "split": 5,
+  "tag": "auto",
+  "experiment": "adhoc_noise_als",
+  "variant": "redsigma",
+  "notes": "post-hoc perturbation of a finished release (scripts/adhoc_noise.py); no retraining, no accounting",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "redsigma",
+    "rule": "auto",
+    "use_labels": false,
+    "attack": "redsigma"
+  },
+  "target": {
+    "fingerprint": "90fecb77e8a4e72d",
+    "params": {
+      "release_noise": "shuffle:1"
+    },
+    "seed": null,
+    "source": "post-hoc perturbation of a finished release"
+  }
+}

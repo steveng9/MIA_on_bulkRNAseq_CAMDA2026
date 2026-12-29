@@ -1,0 +1,14 @@
+{
+  "n": 625,
+  "n_members": 499,
+  "prevalence": 0.7984,
+  "auc": 0.9998568565702834,
+  "aupr": 0.9999639832169359,
+  "accuracy_at_median": 0.7008,
+  "tpr_at_fpr_0.001": 0.9919839679358717,
+  "tpr_at_fpr_0.01": 0.9939879759519038,
+  "tpr_at_fpr_0.05": 1.0,
+  "tpr_at_fpr_0.1": 1.0,
+  "tpr_at_fpr_0.2": 1.0,
+  "precision_at_5pct": 1.0
+}

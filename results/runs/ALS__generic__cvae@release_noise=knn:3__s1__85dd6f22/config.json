@@ -1,0 +1,27 @@
+{
+  "run_id": "ALS__generic__cvae@release_noise=knn:3__s1__85dd6f22",
+  "timestamp": "2026-12-29T00:03:21+00:00",
+  "dataset": "ALS",
+  "attack": "generic",
+  "generator": "cvae@release_noise=knn:3",
+  "split": 1,
+  "tag": "mc",
+  "experiment": "adhoc_noise_als",
+  "variant": "generic_mc",
+  "notes": "post-hoc perturbation of a finished release (scripts/adhoc_noise.py); no retraining, no accounting",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "mc",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "b5a18da8c58f26c2",
+    "params": {
+      "release_noise": "knn:3"
+    },
+    "seed": null,
+    "source": "post-hoc perturbation of a finished release"
+  }
+}

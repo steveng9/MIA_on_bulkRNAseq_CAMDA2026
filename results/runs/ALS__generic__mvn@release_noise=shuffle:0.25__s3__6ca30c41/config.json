@@ -1,0 +1,27 @@
+{
+  "run_id": "ALS__generic__mvn@release_noise=shuffle:0.25__s3__6ca30c41",
+  "timestamp": "2026-12-29T00:06:08+00:00",
+  "dataset": "ALS",
+  "attack": "generic",
+  "generator": "mvn@release_noise=shuffle:0.25",
+  "split": 3,
+  "tag": "conf_lr",
+  "experiment": "adhoc_noise_als",
+  "variant": "generic_conf_lr",
+  "notes": "post-hoc perturbation of a finished release (scripts/adhoc_noise.py); no retraining, no accounting",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "conf_lr",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "f71e68e2e9629844",
+    "params": {
+      "release_noise": "shuffle:0.25"
+    },
+    "seed": null,
+    "source": "post-hoc perturbation of a finished release"
+  }
+}

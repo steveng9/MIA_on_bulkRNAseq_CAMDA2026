@@ -1,0 +1,53 @@
+{
+  "run_id": "BRCA__generic__dpcvae@epsilon=0.3,preprocess=fixed:0:24,private_labels=True__s1__039f0105",
+  "timestamp": "2026-12-29T02:09:32+00:00",
+  "dataset": "BRCA",
+  "attack": "generic",
+  "generator": "dpcvae@epsilon=0.3,preprocess=fixed:0:24,private_labels=True",
+  "split": 1,
+  "tag": "gan_leaks",
+  "experiment": "dpcvae_eps_brca",
+  "variant": "generic_gan_leaks",
+  "notes": "DP-SGD privacy curve: the same epsilon ladder as pgm_eps_sweep.py, on a gradient-based DP generator instead of a marginal-based one, so the paper's DP conclusions rest on two mechanism families rather than on private-PGM alone",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "gan_leaks",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "7463ddb97179ea17",
+    "params": {
+      "seed": 1574,
+      "device": "cuda",
+      "verbose": true,
+      "name": "dpcvae",
+      "z_dim": 64,
+      "beta": 0.001,
+      "transform": "none",
+      "condition_type": "onehot",
+      "disease_embed_dim": 20,
+      "preprocess": "fixed:0:24",
+      "batch_size": 64,
+      "num_iters": 10000,
+      "epochs": null,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "optimizer": "adam",
+      "scheduler": "none",
+      "early_stopping": false,
+      "patience": 50,
+      "min_delta": 0.0001,
+      "condition_mode": null,
+      "epsilon": 0.3,
+      "delta": 1e-05,
+      "max_grad_norm": 0.1,
+      "accountant": "auto",
+      "private_labels": true,
+      "label_budget": 0.05
+    },
+    "seed": 1574,
+    "source": "trained"
+  }
+}

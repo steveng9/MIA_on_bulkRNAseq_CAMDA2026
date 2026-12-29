@@ -1,0 +1,40 @@
+{
+  "run_id": "MSCCR__mamamia_v2__mvn@release_noise=gaussian:0.25__s4__da5e31f5",
+  "timestamp": "2026-12-29T00:39:52+00:00",
+  "dataset": "MSCCR",
+  "attack": "mamamia_v2",
+  "generator": "mvn@release_noise=gaussian:0.25",
+  "split": 4,
+  "tag": "cl-public_ed-auto_cc",
+  "experiment": "adhoc_noise_msccr",
+  "variant": "mamamia_v2",
+  "notes": "post-hoc perturbation of a finished release (scripts/adhoc_noise.py); no retraining, no accounting",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "mamamia_v2",
+    "cliques": "public",
+    "edges": "auto",
+    "families": [
+      "1way",
+      "gl",
+      "tree"
+    ],
+    "class_centre": true,
+    "alpha": 0.5,
+    "calibrate": true,
+    "n_shadows": 20,
+    "shadow_frac": 0.8,
+    "n_bins": 16,
+    "synth": "release",
+    "attack": "mamamia_v2"
+  },
+  "target": {
+    "fingerprint": "f3bce0ddc05e9691",
+    "params": {
+      "release_noise": "gaussian:0.25"
+    },
+    "seed": null,
+    "source": "post-hoc perturbation of a finished release"
+  }
+}

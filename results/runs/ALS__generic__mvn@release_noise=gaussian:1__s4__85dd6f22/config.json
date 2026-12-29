@@ -1,0 +1,27 @@
+{
+  "run_id": "ALS__generic__mvn@release_noise=gaussian:1__s4__85dd6f22",
+  "timestamp": "2026-12-29T00:01:40+00:00",
+  "dataset": "ALS",
+  "attack": "generic",
+  "generator": "mvn@release_noise=gaussian:1",
+  "split": 4,
+  "tag": "mc",
+  "experiment": "adhoc_noise_als",
+  "variant": "generic_mc",
+  "notes": "post-hoc perturbation of a finished release (scripts/adhoc_noise.py); no retraining, no accounting",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "mc",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "cb171fc97f495d86",
+    "params": {
+      "release_noise": "gaussian:1"
+    },
+    "seed": null,
+    "source": "post-hoc perturbation of a finished release"
+  }
+}

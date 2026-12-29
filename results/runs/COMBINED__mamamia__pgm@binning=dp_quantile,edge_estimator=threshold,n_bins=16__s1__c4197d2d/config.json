@@ -1,6 +1,6 @@
 {
   "run_id": "COMBINED__mamamia__pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16__s1__c4197d2d",
-  "timestamp": "2026-11-12T01:51:47+00:00",
+  "timestamp": "2026-12-29T03:24:02+00:00",
   "dataset": "COMBINED",
   "attack": "mamamia",
   "generator": "pgm@binning=dp_quantile,edge_estimator=threshold,n_bins=16",
@@ -8,7 +8,7 @@
   "tag": "k4_1w_2w",
   "experiment": "pgm_eps_sweep",
   "variant": "mamamia",
-  "notes": "epsilon=10.0",
+  "notes": "epsilon=10",
   "params": {
     "seed": 42,
     "device": "cpu",
