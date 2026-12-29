@@ -37,6 +37,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import math
+
 import numpy as np
 import torch
 from torch.utils.data import DataLoader, TensorDataset
@@ -82,9 +84,17 @@ class DPCVAEGenerator(CVAEGenerator):
             eps_train = self.epsilon - eps_lab
             # Gaussian mechanism on the label histogram; add/remove-one
             # neighbours change one count by 1, so L2 sensitivity is 1.
-            from opacus.accountants.utils import get_noise_multiplier
-            sigma = get_noise_multiplier(target_epsilon=eps_lab, target_delta=self.delta / 2,
-                                         sample_rate=1.0, steps=1, accountant="rdp")
+            # Opacus's accountant searches for sigma and gives up ("the privacy
+            # budget is too low") once eps_lab is small, which it is for every
+            # epsilon below about 30.  A one-shot Gaussian needs no search: the
+            # repo's own zCDP conversion gives rho, and sigma = sensitivity /
+            # sqrt(2 rho).  This is also the accounting DP-PGM uses, so the two
+            # mechanisms the paper compares are now on one convention.
+            from mia.generators.pgm import _import_upstream
+            _import_upstream()
+            from pgm_fitter import rho_from_eps_delta
+            rho_lab = rho_from_eps_delta(eps_lab, self.delta / 2)
+            sigma = 1.0 / math.sqrt(2.0 * rho_lab)
             rng = np.random.default_rng(self.seed + 7)
             counts = np.bincount(y, minlength=self.n_classes) + rng.normal(0, sigma, self.n_classes)
             p = np.clip(counts, 0, None)

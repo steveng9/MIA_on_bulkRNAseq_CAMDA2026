@@ -60,6 +60,15 @@ def gan_leaks(X_test: np.ndarray, X_G: np.ndarray) -> np.ndarray:
 
 
 def confidence(X_test, X_G, y_G, model_type: str, seed: int = 42) -> np.ndarray:
+    # A DP release can carry a single label: the private label histogram is a
+    # noisy count, and on a small or unbalanced cohort the noise can wipe out
+    # every class but one.  A classifier fitted on one class predicts that class
+    # with probability 1 for every candidate, so the attack's score is constant
+    # and its AUC is exactly chance.  Returning that constant is the honest
+    # reading, and it is also what sklearn would give if it did not refuse to
+    # fit.  (Until 2026-12-28 this raised, which stopped the whole sweep.)
+    if len(np.unique(y_G)) < 2:
+        return np.ones(len(X_test))
     if model_type == "lr":
         clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=1000, random_state=seed)
     else:
