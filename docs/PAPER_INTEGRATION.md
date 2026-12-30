@@ -340,13 +340,32 @@ most.
 **Question.** Fills the last hole in the attack grid: the shadow-based attack
 against the strongest generator, on the cohorts that never had it.
 
-**State as of 2026-12-29 17:45.** ALS is closed at K=10 (AUC 0.843) and is
-reported in the figures.  GTEx and MSCCR still fall back to MeLoMIA-ND in
-`fig:exposure` (0.620 and 0.637), which the caption notes.  One GPU, three
-workers (four exhausted the card at 11.3 GB per fit), stage order MSCCR K=10 ->
-ALS K=20 -> GTEx K=10 -> MSCCR K=20 -> GTEx K=20, nothing rebuilt.  MSCCR K=10
-is about 18 hours in with its base shadows done and the synth-shadows building.
-GTEx K=10 is about five days behind it.
+**State as of 2026-12-30 22:15.**  Two of the five stages are closed and the
+third is running on both cards.
+
+| cohort | K | AUC | TPR at 1% FPR | replaces a fallback of |
+|---|---|---|---|---|
+| ALS | 10 | 0.8427 +- 0.017 | 0.540 | MeLoMIA-ND 0.660 |
+| ALS | 20 | 0.8499 +- 0.015 | 0.578 | -- |
+| MSCCR | 10 | 0.8165 +- 0.006 | 0.558 | MeLoMIA-ND 0.637 |
+| BRCA | 10 / 30 | 0.6965 / 0.7059 | 0.370 / 0.383 | -- |
+| COMBINED | 10 / 20 | 0.8048 / 0.8165 | 0.259 / 0.298 | -- |
+
+Two readings are now firm enough to put in prose.  **The family-matched attack
+is worth its cost on the new cohorts**: it gains about +0.18 AUC over the
+MeLoMIA-ND substitution on both ALS and MSCCR, which is the opposite of what
+BRCA predicted and is the same size of jump twice.  **K is close to saturated at
+10**: K=20 wins on every cohort that has both stacks, by +0.007 (ALS), +0.012
+(COMBINED) and +0.009 (BRCA at K=30), each within one standard deviation over
+splits -- so a cohort reported at K=10 is not materially weaker, which is the
+argument for shipping GTEx at K=10 if that is all that lands.
+
+Only GTEx still falls back to MeLoMIA-ND in `fig:exposure` (0.620); MSCCR's
+fallback can come out of the caption now.  GTEx K=10 is on its last base shadows
+(5, 6, 8 on GPU 0, 7 on GPU 1).  Both cards have been in use since 22:11 on
+2026-12-30, with GPU 1 on the K=20 label so the two cards claim disjoint
+shadows: it builds 20 and 19, which only the K=20 stage needs, and prepays that
+stage while GPU 0 finishes K=10.
 
 **Candidate home.** `tab:grid` and `fig:exposure`, which already have the
 slots.  No new prose beyond removing the fallback sentence from the caption.
