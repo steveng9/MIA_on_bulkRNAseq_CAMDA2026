@@ -1,0 +1,53 @@
+{
+  "run_id": "ALS__generic__dpcvae@epsilon=100,max_grad_norm=1,preprocess=fixed:0:24,private_labels=True__s1__d79406db",
+  "timestamp": "2026-12-29T23:47:20+00:00",
+  "dataset": "ALS",
+  "attack": "generic",
+  "generator": "dpcvae@epsilon=100,max_grad_norm=1,preprocess=fixed:0:24,private_labels=True",
+  "split": 1,
+  "tag": "conf_rf",
+  "experiment": "dpcvae_clip_als",
+  "variant": "generic_conf_rf",
+  "notes": "Clipping norm against attack AUC and utility at a fixed, correctly accounted epsilon; the clip is free in epsilon because sensitivity and noise scale together, so this is a pure bias-versus-noise trade inside one budget",
+  "params": {
+    "seed": 42,
+    "device": "cuda",
+    "name": "generic",
+    "method": "conf_rf",
+    "attack": "generic"
+  },
+  "target": {
+    "fingerprint": "cf6be9840bf2d53e",
+    "params": {
+      "seed": 1574,
+      "device": "cuda",
+      "verbose": true,
+      "name": "dpcvae",
+      "z_dim": 64,
+      "beta": 0.001,
+      "transform": "none",
+      "condition_type": "onehot",
+      "disease_embed_dim": 20,
+      "preprocess": "fixed:0:24",
+      "batch_size": 64,
+      "num_iters": 10000,
+      "epochs": null,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "optimizer": "adam",
+      "scheduler": "none",
+      "early_stopping": false,
+      "patience": 50,
+      "min_delta": 0.0001,
+      "condition_mode": null,
+      "epsilon": 100,
+      "delta": 1e-05,
+      "max_grad_norm": 1,
+      "accountant": "auto",
+      "private_labels": true,
+      "label_budget": 0.05
+    },
+    "seed": 1574,
+    "source": "trained"
+  }
+}

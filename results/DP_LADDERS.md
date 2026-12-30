@@ -289,6 +289,36 @@ Opacus calibrates sigma from (epsilon, delta, sample rate, epochs) and
 never sees the clip.  Each arm below spends the epsilon in its name.
 This is the bias-versus-noise trade inside one budget, not a privacy axis.
 
+### ALS, epsilon = 10
+
+| clip | strongest attack | AUC | utility | W1 | corr MAE |
+|---|---|---|---|---|---|
+| 0.1 | generic conf_lr | 0.511 | 0.366 | 16.344 | 0.481 |
+| 0.3 | generic conf_rf | 0.508 | 0.366 | 16.808 | 0.481 |
+| 1 | generic conf_rf | 0.507 | 0.366 | 17.411 | 0.481 |
+| 3 | generic conf_rf | 0.507 | 0.366 | 18.076 | 0.482 |
+| 10 | generic gan_leaks | 0.502 | 0.366 | 18.803 | 0.482 |
+
+### ALS, epsilon = 100
+
+| clip | strongest attack | AUC | utility | W1 | corr MAE |
+|---|---|---|---|---|---|
+| 0.1 | generic conf_lr | 0.508 | 0.366 | 1.472 | 0.478 |
+| 0.3 | generic conf_lr | 0.544 | 0.365 | 2.003 | 0.477 |
+| 1 | generic conf_rf | 0.512 | 0.366 | 10.575 | 0.477 |
+| 3 | generic conf_rf | 0.504 | 0.366 | 15.528 | 0.480 |
+| 10 | generic conf_rf | 0.504 | 0.366 | 17.072 | 0.481 |
+
+### ALS, epsilon = 1000
+
+| clip | strongest attack | AUC | utility | W1 | corr MAE |
+|---|---|---|---|---|---|
+| 0.1 | mamamia_v2 | 0.511 | 0.532 | 0.507 | 0.468 |
+| 0.3 | generic conf_lr | 0.511 | 0.412 | 0.727 | 0.476 |
+| 1 | generic conf_rf | 0.507 | 0.366 | 2.109 | 0.476 |
+| 3 | generic conf_rf | 0.506 | 0.366 | 11.569 | 0.477 |
+| 10 | generic conf_rf | 0.511 | 0.366 | 15.847 | 0.481 |
+
 ### ALS, epsilon = 1e+06
 
 | clip | strongest attack | AUC | utility | W1 | corr MAE |

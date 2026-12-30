@@ -474,8 +474,30 @@ to keep the figure at 0.1-1000 and put 3000-10^6 in the supplement with a
 sentence in the main text.  (b) Is the clip result worth a figure, or does the
 footnote carry it?
 
-**Still missing.** The clip sweep at epsilon 10, 100 and 1000, which tests
-whether the ordering holds at realistic budgets -- at low epsilon the noise term
-dominates and a small clip should win even more clearly, but that is a
-prediction and the last one was wrong.  Only ALS and GTEx have the high rungs;
-the other three cohorts stop at 1000.
+**The clip sweep at realistic budgets landed 2026-12-29 23:57, and the ordering
+holds everywhere.**  On ALS, C=0.1 is best or tied-best at epsilon 10, 100 and
+1000, and the degradation as the clip rises is monotone in fidelity at every
+budget: Wasserstein distance goes 16.3 -> 18.8 across C=0.1..10 at epsilon=10,
+**1.47 -> 2.00 -> 10.6 -> 15.5 -> 17.1 at epsilon=100**, and 0.51 -> 0.73 ->
+2.11 -> 11.6 -> 15.8 at epsilon=1000, where the utility ratio also falls 0.532
+-> 0.412 -> 0.366 and then stays pinned at ALS's floor.  At epsilon=10 the
+utility ratio is already at that floor for every clip, so only W1 can see the
+difference -- and it still does.  Nothing in the sweep suggests a better clip
+exists; the baseline's untuned 0.1 is the right end of the range on this data,
+at every budget tested.
+
+**One cell to be honest about.**  The highest attack reading anywhere in the
+whole DP-CVAE study is **0.544**, at ALS / epsilon=100 / C=0.3, from Conf-LR
+(splits 0.505, 0.508, 0.548, 0.574, 0.583; SE 0.016, so 2.75 SE above chance).
+It is above the 0.534 ceiling quoted elsewhere in this ledger, so that figure
+should be stated as 0.544 once the clip arms are counted.  Three reasons not to
+read much into it, and one reason to check: it does not reproduce at the
+neighbouring clips (0.508 at C=0.1, 0.512 at C=1) or at the neighbouring
+epsilons; the clip arms contribute roughly 140 attack x arm cells, in which a
+single 2.75-SE excursion is about what chance produces; and the zCDP bound at
+epsilon=100 is already 1.000, so nothing is violated.  But if the paper wants to
+quote a hard empirical ceiling for DP-SGD, that one cell deserves a
+confirmation run at more splits rather than a footnote.
+
+**Still missing.** Only ALS and GTEx have the high rungs, and only ALS has the
+clip sweep; the other three cohorts stop at epsilon=1000 at the shipped clip.
